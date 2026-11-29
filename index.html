@@ -679,6 +679,10 @@
   .jr-d{margin-top:6px; font-size:11.5px; color:var(--bone-dim); line-height:1.5;}
 
   /* ---- 웨이팅 ---- */
+  .wait-art{position:relative; height:clamp(280px,44vw,640px); background:var(--ink,#0c0c0d); border-top:1px solid var(--line); overflow:hidden;}
+  .wait-art canvas{position:absolute; inset:0; width:100%; height:100%; display:block;}
+  .wait-art + .wait{border-top:none;}
+  @media (max-width:640px){.wait-art{height:clamp(300px,92vw,460px);}}
   .wait{border-top:1px solid var(--line); padding:clamp(80px,12vw,160px) clamp(20px,5vw,56px);
     max-width:1100px; margin:0 auto;}
   .wait-h{font-family:'Bebas Neue',sans-serif; text-transform:uppercase;
@@ -1649,6 +1653,7 @@
     </div>
   </section>
 
+  <div class="wait-art" aria-hidden="true"><canvas id="waitArt"></canvas></div>
   <section class="wait" id="waitlist">
     <h2 class="wait-h">Join the<br>Waitlist</h2>
     <p class="wait-p">오픈 소식, 프로그램 미리보기, 커뮤니티 초대를 가장 먼저 받아보세요.</p>
@@ -3496,6 +3501,80 @@ ${pts}
     }
     requestAnimationFrame(tick);
   })();
+</script>
+<script>
+/* WAIT-ART: two thin brushes, fast passes, lines accumulate into planes. Live, responsive, pauses offscreen. */
+(function(){
+  var cv=document.getElementById('waitArt'); if(!cv) return;
+  var box=cv.parentElement, ctx=cv.getContext('2d');
+  var BG='12,12,13', INK='rgba(244,242,237,', W=0,H=0,DPR=1,S=1;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function rnd(a,b){return a+Math.random()*(b-a);}
+  function gauss(){return (Math.random()+Math.random()+Math.random()-1.5)/1.5;}
+  function resize(){
+    DPR=Math.min(window.devicePixelRatio||1,2);
+    var r=box.getBoundingClientRect(); W=Math.max(1,r.width); H=Math.max(1,r.height);
+    cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR);
+    ctx.setTransform(DPR,0,0,DPR,0,0); ctx.lineCap='round'; ctx.lineJoin='round';
+    ctx.fillStyle='rgb('+BG+')'; ctx.fillRect(0,0,W,H);
+    S=Math.min(W,H*1.9)/1280*1.9;        // scale brushes to the band
+  }
+  function Brush(o){
+    this.w=o.w; this.a=o.a; this.amp=o.amp; this.sweep=o.sweep; this.speed=o.speed;
+    this.ph=[rnd(0,6.3),rnd(0,6.3),rnd(0,6.3),rnd(0,6.3),rnd(0,6.3),rnd(0,6.3)];
+    this.f=o.f; this.q=0; this.dir=1; this.newPass();
+  }
+  Brush.prototype.newPass=function(){
+    this.A=this.amp*rnd(0.45,1.2); this.O=this.amp*0.35*gauss(); this.C=gauss()*0.22;
+    this.lift=Math.random()<0.16; this.q=0; this.dir*=-1;
+  };
+  Brush.prototype.pos=function(t,q){
+    var p=this.ph, f=this.f, cx=W*0.5+W*0.30*(Math.sin(t*f[0]+p[0])+0.3*Math.sin(t*f[1]+p[1]))/1.3,
+        cy=H*0.5+H*0.27*(Math.sin(t*f[2]+p[2])+0.3*Math.sin(t*f[3]+p[3]))/1.3,
+        th=0.7*Math.sin(t*0.11+p[4])+0.35*Math.sin(t*0.27+p[5])+p[0],
+        A=this.A*S, along=(q-0.5)*2*this.dir,
+        sw=this.sweep*S*(Math.sin(t*0.9+p[1])+0.4*Math.sin(t*0.37)),
+        cu=this.C*A*(1-along*along), tr=Math.sin(t*23+p[2])*1.2+Math.sin(t*41)*0.8,
+        c=Math.cos(th), s=Math.sin(th), a=A*along+this.O*S, b=sw+cu+tr;
+    return [cx+c*a-s*b, cy+s*a+c*b];
+  };
+  var brushes=[], t=0, frame=0, last=null;
+  function build(){
+    var mob=W<640;
+    brushes=[new Brush({w:1.8,a:0.13,amp:190,sweep:120,speed:0.055,f:[0.05,0.11,0.07,0.16]})];
+    if(!mob) brushes.push(new Brush({w:1.0,a:0.11,amp:120,sweep:80,speed:0.08,f:[0.09,0.05,0.06,0.13]}));
+  }
+  function step(n){
+    for(var k=0;k<n;k++){
+      t+=0.0016;
+      for(var i=0;i<brushes.length;i++){
+        var b=brushes[i], q0=b.q, q1=q0+b.speed;
+        var p0=b.pos(t,q0); if(q1>=1){q1=1;}
+        var p1=b.pos(t,q1), pr=Math.pow(Math.sin(Math.PI*((q0+q1)/2)),0.6);
+        if(!b.lift && pr>0.04){
+          ctx.strokeStyle=INK+(b.a*(0.35+0.65*pr))+')';
+          ctx.lineWidth=b.w*(0.4+0.9*pr)*Math.max(0.7,Math.min(1.2,S));
+          ctx.beginPath(); ctx.moveTo(p0[0],p0[1]); ctx.lineTo(p1[0],p1[1]); ctx.stroke();
+        }
+        b.q=q1; if(b.q>=1) b.newPass();
+      }
+    }
+    frame++;
+    if(frame%8===0){ ctx.fillStyle='rgba('+BG+',0.06)'; ctx.fillRect(0,0,W,H); }   // slow fade so planes breathe
+  }
+  var running=false, visible=false, raf=0;
+  function loop(){ if(!running) return; step(110); raf=requestAnimationFrame(loop); }
+  function start(){ if(running||reduce) return; running=true; raf=requestAnimationFrame(loop); }
+  function stop(){ running=false; cancelAnimationFrame(raf); }
+  function still(){ for(var i=0;i<420;i++) step(110); }
+  resize(); build();
+  if(reduce){ still(); }
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ visible=es[0].isIntersecting; (visible&&!document.hidden)?start():stop(); },{rootMargin:'120px'}).observe(box);
+  } else { start(); }
+  document.addEventListener('visibilitychange',function(){ (document.hidden||!visible)?stop():start(); });
+  var rt; window.addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(function(){ var w0=W; resize(); build(); if(reduce||Math.abs(W-w0)>2) {if(reduce) still();} },150); });
+})();
 </script>
 </body>
 </html>
