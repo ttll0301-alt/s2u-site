@@ -681,6 +681,7 @@
   /* ---- 웨이팅 ---- */
   .wait-art{position:relative; height:clamp(280px,44vw,640px); background:var(--ink,#0c0c0d); border-top:1px solid var(--line); overflow:hidden;}
   .wait-art canvas{position:absolute; inset:0; width:100%; height:100%; display:block;}
+  .wait-art .wa-stars{mix-blend-mode:screen;}
   .wait-art .wa-glow{filter:blur(7px) brightness(1.6) saturate(1.3); opacity:1; mix-blend-mode:screen;}
   .wait-art::after{content:""; position:absolute; inset:0; pointer-events:none; opacity:.10; mix-blend-mode:soft-light;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
@@ -1656,7 +1657,7 @@
     </div>
   </section>
 
-  <div class="wait-art" aria-hidden="true"><canvas id="waitArt"></canvas><canvas class="wa-glow" id="waitGlow"></canvas></div>
+  <div class="wait-art" aria-hidden="true"><canvas id="waitArt"></canvas><canvas class="wa-glow" id="waitGlow"></canvas><canvas class="wa-stars" id="waitStars"></canvas></div>
   <section class="wait" id="waitlist">
     <h2 class="wait-h">Join the<br>Waitlist</h2>
     <p class="wait-p">오픈 소식, 프로그램 미리보기, 커뮤니티 초대를 가장 먼저 받아보세요.</p>
@@ -3584,6 +3585,76 @@ ${pts}
   } else { start(); }
   document.addEventListener('visibilitychange',function(){ (document.hidden||!visible)?stop():start(); });
   var rt; window.addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(function(){ resize(); build(); if(reduce) still(); },150); });
+})();
+</script>
+<script>
+/* WAIT-STARS: soft mint six-point stars with motion smear — they fly, fall, then scatter, in a slow cycle. */
+(function(){
+  var cv=document.getElementById('waitStars'); if(!cv) return;
+  var box=cv.parentElement, ctx=cv.getContext('2d'), W=0,H=0,DPR=1,S=1, spr=null, sprB=null, SP=128;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function rnd(a,b){return a+Math.random()*(b-a);}
+  function sprite(bl){
+    var c=document.createElement('canvas'); c.width=c.height=SP; var g=c.getContext('2d');
+    g.translate(SP/2,SP/2); g.filter='blur('+bl+'px)'; g.fillStyle='rgb(122,242,214)';
+    g.beginPath();
+    for(var i=0;i<12;i++){ var r=(i%2?0.19:0.4)*SP, a=-Math.PI/2+i*Math.PI/6; g.lineTo(Math.cos(a)*r,Math.sin(a)*r); }
+    g.closePath(); g.fill(); return c;
+  }
+  function resize(){
+    DPR=Math.min(window.devicePixelRatio||1,2);
+    var r=box.getBoundingClientRect(); W=Math.max(1,r.width); H=Math.max(1,r.height);
+    cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR); ctx.setTransform(DPR,0,0,DPR,0,0);
+    S=Math.max(0.55,Math.min(1.25,W/1280));
+  }
+  var stars=[], t=0, CYC=18, lastPhase=-1;
+  function phase(){ return Math.floor((t%CYC)/(CYC/3)); }      // 0 fly, 1 fall, 2 scatter
+  function make(){ return {x:rnd(-0.1,1.1)*W,y:rnd(0,1)*H,vx:0,vy:0,sz:rnd(46,130),rot:rnd(0,6.3),vr:rnd(-0.02,0.02),seed:rnd(0,100),tr:[]}; }
+  function reenter(st,ph){
+    if(ph===0){ st.x=rnd(-0.25,-0.05)*W; st.y=rnd(0.15,1.05)*H; st.vx=rnd(3,6)*S; st.vy=rnd(-1.6,-0.4)*S; }
+    else if(ph===1){ st.x=rnd(0,1)*W; st.y=rnd(-0.35,-0.08)*H; st.vx=rnd(-0.6,0.6)*S; st.vy=rnd(1,2.5)*S; }
+    st.tr=[];
+  }
+  function burst(){
+    var cx=W*rnd(0.35,0.65), cy=H*rnd(0.35,0.6);
+    stars.forEach(function(st){ var a=rnd(0,6.3), v=rnd(2,7)*S; st.x=cx+rnd(-30,30)*S; st.y=cy+rnd(-20,20)*S; st.vx=Math.cos(a)*v; st.vy=Math.sin(a)*v*0.75; st.vr=rnd(-0.06,0.06); st.tr=[]; });
+  }
+  function build(){ stars=[]; var n=W<640?6:11; for(var i=0;i<n;i++){ var st=make(); reenter(st,0); st.x=rnd(0,1)*W; stars.push(st);} }
+  function step(){
+    t+=1/60; var ph=phase();
+    if(ph!==lastPhase){ if(ph===2) burst(); lastPhase=ph; }
+    ctx.globalCompositeOperation='destination-out'; ctx.fillStyle='rgba(0,0,0,0.22)'; ctx.fillRect(0,0,W,H);
+    ctx.globalCompositeOperation='source-over';
+    for(var i=0;i<stars.length;i++){
+      var st=stars[i], k=st.seed;
+      if(ph===0){ st.vy+=Math.sin(t*1.3+k)*0.05*S; st.vx+=(5*S-st.vx)*0.01; }            // fly: sweep right on a wave
+      else if(ph===1){ st.vy+=0.06*S; st.vx+=Math.sin(t*2.1+k)*0.08*S; st.vy=Math.min(st.vy,7*S); st.vx*=0.98; }  // fall with flutter
+      else { st.vx*=0.985; st.vy=st.vy*0.985+0.012*S; st.vx+=Math.sin(t*0.9+k)*0.03*S; } // scatter: drift outward and settle
+      st.x+=st.vx; st.y+=st.vy; st.rot+=st.vr+st.vx*0.002;
+      var sz=st.sz*S, sp=Math.hypot(st.vx,st.vy)+0.3, n=12;
+      for(var j=n;j>=1;j--){                       // motion smear: soft ghosts trailing behind the star
+        var f=j/n, gx=st.x-st.vx*j*2.4, gy=st.y-st.vy*j*2.4+Math.sin(j*0.6+k)*sp*0.8;
+        ctx.globalAlpha=0.11*(1-f)+0.02;
+        var sc=sz*(1+0.35*f);
+        ctx.save(); ctx.translate(gx,gy); ctx.rotate(st.rot-j*st.vr*1.5); ctx.drawImage(sprB,-sc/2,-sc/2,sc,sc); ctx.restore();
+      }
+      ctx.globalAlpha=0.85; ctx.save(); ctx.translate(st.x,st.y); ctx.rotate(st.rot); ctx.drawImage(spr,-sz/2,-sz/2,sz,sz); ctx.restore();
+      var out=st.x>W+sz*2||st.x<-W*0.4||st.y>H+sz*2||st.y<-H*0.5;
+      if(out && ph!==2) reenter(st,ph);
+    }
+    ctx.globalAlpha=1; ctx.globalCompositeOperation='source-over';
+  }
+  var running=false, visible=false, raf=0;
+  function loop(){ if(!running) return; step(); raf=requestAnimationFrame(loop); }
+  function start(){ if(running||reduce) return; running=true; raf=requestAnimationFrame(loop); }
+  function stop(){ running=false; cancelAnimationFrame(raf); }
+  spr=sprite(2.5); sprB=sprite(7); resize(); build();
+  if(reduce){ for(var i=0;i<90;i++) step(); }
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ visible=es[0].isIntersecting; (visible&&!document.hidden)?start():stop(); },{rootMargin:'120px'}).observe(box);
+  } else { start(); }
+  document.addEventListener('visibilitychange',function(){ (document.hidden||!visible)?stop():start(); });
+  var rt; window.addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(function(){ resize(); build(); },150); });
 })();
 </script>
 </body>
