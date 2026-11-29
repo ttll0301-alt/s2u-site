@@ -23,6 +23,11 @@
   main{max-width:560px; margin:0 auto; padding:0 20px 80px;}
   .hero{margin:0 -20px 24px; aspect-ratio:4/3; background:var(--black-2) center/cover no-repeat;}
   .hero:empty{display:none}
+  .gal{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; margin:-14px -20px 24px;}
+  .gal figure{margin:0; position:relative; aspect-ratio:4/3; overflow:hidden; background:var(--black-2);}
+  .gal img{width:100%; height:100%; object-fit:cover; display:block;}
+  .gal figcaption{position:absolute; left:10px; bottom:8px; font-size:11px; font-weight:700; letter-spacing:0.12em; color:#f4f2ed; text-shadow:0 1px 6px rgba(0,0,0,.6);}
+  .gal-note{margin:-18px 0 24px; font-size:11px; color:var(--bone-dim);}
   h1{font-family:'Bebas Neue','Pretendard',sans-serif; font-weight:400; font-size:clamp(40px,11vw,60px); line-height:0.98; letter-spacing:0.02em; margin:28px 0 10px; word-break:keep-all;}
   .by{font-size:12px; letter-spacing:0.1em; color:var(--bone-dim); text-transform:uppercase;}
   dl.facts{margin:22px 0; border-top:1px solid var(--line);}
@@ -123,10 +128,17 @@
     render();
   }
 
+  function gallery() {
+    const g = (ev.gallery || []).filter(x => safeUrl(x && x.src));
+    if (!g.length) return '';
+    return `<div class="gal">${g.map(x => `<figure><img src="${esc(safeUrl(x.src))}" alt="${esc(x.alt || '')}" loading="lazy">${x.label ? `<figcaption>${esc(x.label)}</figcaption>` : ''}</figure>`).join('')}</div>${ev.gallery_note ? '' : ''}<p class="gal-note">이미지는 세션 무드 참고용입니다.</p>`;
+  }
+
   function head() {
     const sessions = ev.sessions || [];
     return `
       <div class="hero" style="${safeUrl(ev.hero_image) ? `background-image:url('${esc(safeUrl(ev.hero_image))}')` : ''}">${safeUrl(ev.hero_image) ? '' : ''}</div>
+      ${gallery()}
       <h1>${esc(ev.title)}</h1>
       <div class="by">${esc([ev.hosts, ev.partners].filter(Boolean).join(' × '))}</div>
       <dl class="facts">
