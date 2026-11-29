@@ -3523,7 +3523,7 @@ ${pts}
     DPR=Math.min(window.devicePixelRatio||1,2);
     var r=box.getBoundingClientRect(); W=Math.max(1,r.width); H=Math.max(1,r.height);
     cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR); ctx.setTransform(DPR,0,0,DPR,0,0);
-    S=Math.max(0.55,Math.min(1.25,W/1280));
+    S=Math.max(0.8,Math.min(1.25,W/1280));
   }
   var stars=[], t=0, CYC=18, lastPhase=-1;
   function phase(){ return Math.floor((t%CYC)/(CYC/3)); }      // 0 fly, 1 fall, 2 scatter
@@ -3537,7 +3537,7 @@ ${pts}
     var cx=W*rnd(0.35,0.65), cy=H*rnd(0.35,0.6);
     stars.forEach(function(st){ var a=rnd(0,6.3), v=rnd(2,7)*S; st.x=cx+rnd(-30,30)*S; st.y=cy+rnd(-20,20)*S; st.vx=Math.cos(a)*v; st.vy=Math.sin(a)*v*0.75; st.vr=rnd(-0.06,0.06); st.tr=[]; });
   }
-  function build(){ stars=[]; var n=W<640?6:11; for(var i=0;i<n;i++){ var st=make(); reenter(st,0); st.x=rnd(0,1)*W; stars.push(st);} }
+  function build(){ stars=[]; var n=W<640?11:13; for(var i=0;i<n;i++){ var st=make(); reenter(st,0); st.x=rnd(0,1)*W; stars.push(st);} }
   function step(){
     t+=1/60; var ph=phase();
     if(ph!==lastPhase){ if(ph===2) burst(); lastPhase=ph; }
