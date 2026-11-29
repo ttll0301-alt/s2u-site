@@ -22,7 +22,7 @@
   .top small{font-size:11px; letter-spacing:0.14em; color:var(--bone-dim);}
   main{max-width:560px; margin:0 auto; padding:0 20px 80px;}
   .hero{margin:0 -20px 24px; aspect-ratio:4/3; background:var(--black-2) center/cover no-repeat;}
-  .hero:empty{display:none}
+  .hero.none{display:none}
   .gal{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; margin:-14px -20px 24px;}
   .gal figure{margin:0; position:relative; aspect-ratio:4/3; overflow:hidden; background:var(--black-2);}
   .gal img{width:100%; height:100%; object-fit:cover; display:block;}
@@ -137,7 +137,7 @@
   function head() {
     const sessions = ev.sessions || [];
     return `
-      <div class="hero" style="${safeUrl(ev.hero_image) ? `background-image:url('${esc(safeUrl(ev.hero_image))}')` : ''}">${safeUrl(ev.hero_image) ? '' : ''}</div>
+      <div class="hero${safeUrl(ev.hero_image) ? '' : ' none'}" style="${safeUrl(ev.hero_image) ? `background-image:url('${esc(safeUrl(ev.hero_image))}')` : ''}">${safeUrl(ev.hero_image) ? '' : ''}</div>
       ${gallery()}
       <h1>${esc(ev.title)}</h1>
       <div class="by">${esc([ev.hosts, ev.partners].filter(Boolean).join(' × '))}</div>
