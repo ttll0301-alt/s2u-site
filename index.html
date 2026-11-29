@@ -681,6 +681,9 @@
   /* ---- 웨이팅 ---- */
   .wait-art{position:relative; height:clamp(280px,44vw,640px); background:var(--ink,#0c0c0d); border-top:1px solid var(--line); overflow:hidden;}
   .wait-art canvas{position:absolute; inset:0; width:100%; height:100%; display:block;}
+  .wait-art .wa-glow{filter:blur(7px) brightness(1.6) saturate(1.3); opacity:1; mix-blend-mode:screen;}
+  .wait-art::after{content:""; position:absolute; inset:0; pointer-events:none; opacity:.10; mix-blend-mode:soft-light;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
   .wait-art + .wait{border-top:none;}
   @media (max-width:640px){.wait-art{height:clamp(300px,92vw,460px);}}
   .wait{border-top:1px solid var(--line); padding:clamp(80px,12vw,160px) clamp(20px,5vw,56px);
@@ -1653,7 +1656,7 @@
     </div>
   </section>
 
-  <div class="wait-art" aria-hidden="true"><canvas id="waitArt"></canvas></div>
+  <div class="wait-art" aria-hidden="true"><canvas id="waitArt"></canvas><canvas class="wa-glow" id="waitGlow"></canvas></div>
   <section class="wait" id="waitlist">
     <h2 class="wait-h">Join the<br>Waitlist</h2>
     <p class="wait-p">오픈 소식, 프로그램 미리보기, 커뮤니티 초대를 가장 먼저 받아보세요.</p>
@@ -3506,7 +3509,7 @@ ${pts}
 /* WAIT-ART: thin brushes flowing along a slow-moving current; strokes taper, split into hairs and gather into planes. Live, responsive, pauses offscreen. */
 (function(){
   var cv=document.getElementById('waitArt'); if(!cv) return;
-  var box=cv.parentElement, ctx=cv.getContext('2d');
+  var box=cv.parentElement, ctx=cv.getContext('2d'), gv=document.getElementById('waitGlow'), gx=gv?gv.getContext('2d'):null;
   var BG='12,12,13', W=0,H=0,DPR=1,S=1;
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   function rnd(a,b){return a+Math.random()*(b-a);}
@@ -3514,6 +3517,7 @@ ${pts}
     DPR=Math.min(window.devicePixelRatio||1,2);
     var r=box.getBoundingClientRect(); W=Math.max(1,r.width); H=Math.max(1,r.height);
     cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR);
+    if(gv){ gv.width=Math.round(W/3); gv.height=Math.round(H/3); }
     ctx.setTransform(DPR,0,0,DPR,0,0); ctx.lineCap='butt'; ctx.lineJoin='round';
     ctx.fillStyle='rgb('+BG+')'; ctx.fillRect(0,0,W,H);
     S=Math.max(0.6,Math.min(1.3,W/1280));
@@ -3547,7 +3551,7 @@ ${pts}
       for(var k=0;k<3;k++){                       // thin brush splits into a few hairs
         var off=(k-1)*w*0.9, al=o.a*pr*ink*this.hair[k];
         if(al<0.01) continue;
-        ctx.strokeStyle='rgba(244,242,237,'+al+')'; ctx.lineWidth=Math.max(0.5,w*(k===1?1:0.55));
+        ctx.strokeStyle=(o.col||'rgba(150,255,226,')+al+')'; ctx.lineWidth=Math.max(0.5,w*(k===1?1:0.55));
         ctx.beginPath(); ctx.moveTo(this.x+c*off,this.y+s*off); ctx.lineTo(nx+c*off,ny+s*off); ctx.stroke();
       }
     }
@@ -3560,11 +3564,14 @@ ${pts}
     brushes=[new Brush({w:1.5,a:0.30,speed:5.5,len:460,spread:190,f:[0.021,0.047,0.033,0.061]}),
              new Brush({w:0.9,a:0.26,speed:6.5,len:340,spread:150,f:[0.029,0.019,0.041,0.053]})];
     if(!mob) brushes.push(new Brush({w:1.1,a:0.24,speed:6,len:560,spread:240,f:[0.017,0.039,0.025,0.071]}));
+    brushes.push(new Brush({w:16,a:0.045,speed:7,len:620,spread:220,f:[0.023,0.031,0.037,0.049],col:'rgba(110,240,210,'}));   // soft smeared ribbon
+    brushes[0].o.col='rgba(225,255,246,';   // brightest hairline, almost white mint
   }
   function tick(n){
     for(var k=0;k<n;k++){ T+=0.0045; for(var i=0;i<brushes.length;i++) brushes[i].step(); }
     frame++;
     if(frame%8===0){ ctx.fillStyle='rgba('+BG+',0.055)'; ctx.fillRect(0,0,W,H); }
+    if(gx&&frame%2===0){ gx.globalCompositeOperation='copy'; gx.drawImage(cv,0,0,gv.width,gv.height); gx.globalCompositeOperation='difference'; gx.fillStyle='rgb('+BG+')'; gx.fillRect(0,0,gv.width,gv.height); }
   }
   var running=false, visible=false, raf=0;
   function loop(){ if(!running) return; tick(64); raf=requestAnimationFrame(loop); }
