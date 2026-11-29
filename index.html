@@ -681,7 +681,7 @@
   /* ---- 웨이팅 ---- */
   .wait-art{position:relative; height:clamp(280px,44vw,640px); background:var(--ink,#0c0c0d); border-top:1px solid var(--line); overflow:hidden;}
   .wait-art canvas{position:absolute; inset:0; width:100%; height:100%; display:block;}
-  .wait-art .wa-stars{mix-blend-mode:screen;}
+  .wait-art video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block;}
   .wait-art::after{content:""; position:absolute; inset:0; pointer-events:none; opacity:.10; mix-blend-mode:soft-light;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
   .wait-art + .wait{border-top:none;}
@@ -1656,7 +1656,7 @@
     </div>
   </section>
 
-  <div class="wait-art" aria-hidden="true"><canvas class="wa-stars" id="waitStars"></canvas></div>
+  <div class="wait-art" aria-hidden="true"><video id="waitFilm" src="s2u-wait-film.mp4" poster="s2u-wait-film.jpg" muted loop playsinline autoplay preload="metadata"></video></div>
   <section class="wait" id="waitlist">
     <h2 class="wait-h">Join the<br>Waitlist</h2>
     <p class="wait-p">오픈 소식, 프로그램 미리보기, 커뮤니티 초대를 가장 먼저 받아보세요.</p>
@@ -3506,163 +3506,10 @@ ${pts}
   })();
 </script>
 <script>
-/* WAIT-SCENES: three mint scenes in one slow loop — stars in flight → glowing fingertips → glossy hair curls — cross-dissolving. Live, responsive, pauses offscreen. */
-(function(){
-  var cv=document.getElementById('waitStars'); if(!cv) return;
-  var box=cv.parentElement, ctx=cv.getContext('2d'), W=0,H=0,DPR=1,S=1;
-  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var MINT='122,242,214', TIP='170,255,244', DEEP='40,140,120';
-  function rnd(a,b){return a+Math.random()*(b-a);}
-  function off(){ var c=document.createElement('canvas'); return {c:c,g:c.getContext('2d')}; }
-  var L=[off(),off(),off()];
-  function sprite(bl,SP){ var c=document.createElement('canvas'); c.width=c.height=SP; var g=c.getContext('2d');
-    g.translate(SP/2,SP/2); g.filter='blur('+bl+'px)'; g.fillStyle='rgb('+MINT+')'; g.beginPath();
-    for(var i=0;i<12;i++){ var r=(i%2?0.19:0.4)*SP, a=-Math.PI/2+i*Math.PI/6; g.lineTo(Math.cos(a)*r,Math.sin(a)*r); }
-    g.closePath(); g.fill(); return c; }
-  function blob(col,bl,wf,hf,round){ var c=document.createElement('canvas'); c.width=128; c.height=192; var g=c.getContext('2d');
-    g.filter='blur('+bl+'px)'; g.fillStyle='rgb('+col+')'; g.beginPath();
-    if(round) g.ellipse(64,96,64*wf,96*hf,0,0,6.3); else g.roundRect(64-40*wf,96-90*hf,80*wf,180*hf,30*wf); g.fill(); return c; }
-  var bodyS=blob(DEEP,16,0.55,0.62,true), ghostS=blob(MINT,9,0.45,0.5,false);
-  function resize(){
-    DPR=Math.min(window.devicePixelRatio||1,2);
-    var r=box.getBoundingClientRect(); W=Math.max(1,r.width); H=Math.max(1,r.height);
-    [cv].concat(L.map(function(l){return l.c;})).forEach(function(c){ c.width=Math.round(W*DPR); c.height=Math.round(H*DPR); });
-    ctx.setTransform(DPR,0,0,DPR,0,0); L.forEach(function(l){ l.g.setTransform(DPR,0,0,DPR,0,0); });
-    S=Math.max(0.8,Math.min(1.25,W/1280));
-    paper=null; inkStarted=-1; buildHand(); buildHair();
-  }
-  /* ---- scene 1: heavy black brushstrokes on hanji (ink loads, presses, runs dry) ---- */
-  var paper=null, strokes=[], inkStarted=-1, nextAt=0;
-  function buildPaper(){
-    paper=document.createElement('canvas'); paper.width=Math.round(W*DPR); paper.height=Math.round(H*DPR);
-    var g=paper.getContext('2d'); g.fillStyle='rgb(236,232,223)'; g.fillRect(0,0,paper.width,paper.height);
-    var id=g.getImageData(0,0,paper.width,paper.height), d=id.data;
-    for(var i=0;i<d.length;i+=4){ var n=(Math.random()-0.5)*14; d[i]+=n; d[i+1]+=n; d[i+2]+=n*0.9; }
-    g.putImageData(id,0,0);
-    g.globalAlpha=0.05; g.strokeStyle='rgb(150,140,120)';           // a few long fibres
-    for(var k=0;k<160;k++){ var x=Math.random()*paper.width,y=Math.random()*paper.height; g.lineWidth=Math.random()*1.5;
-      g.beginPath(); g.moveTo(x,y); g.bezierCurveTo(x+rnd(-40,40),y+rnd(-40,40),x+rnd(-80,80),y+rnd(-60,60),x+rnd(-120,120),y+rnd(-90,90)); g.stroke(); }
-  }
-  function newStroke(){
-    var horiz=Math.random()<0.65, R=rnd(38,92)*S, x0,y0,x3,y3;
-    if(horiz){ x0=rnd(-0.05,0.45)*W; y0=rnd(0.15,0.85)*H; x3=x0+rnd(0.35,0.7)*W; y3=y0+rnd(-0.25,0.25)*H; }
-    else { x0=rnd(0.1,0.9)*W; y0=rnd(-0.1,0.2)*H; x3=x0+rnd(-0.25,0.25)*W; y3=y0+rnd(0.6,1.0)*H; }
-    var c1=[x0+(x3-x0)*0.3+rnd(-80,80)*S, y0+(y3-y0)*0.3+rnd(-70,70)*S], c2=[x0+(x3-x0)*0.7+rnd(-80,80)*S, y0+(y3-y0)*0.7+rnd(-70,70)*S];
-    var B=72, hairs=[]; for(var k=0;k<B;k++) hairs.push({o:(k/(B-1)-0.5)*2+rnd(-0.02,0.02), ink:rnd(0.85,1.25), rate:rnd(0.5,1.9), w:rnd(0.6,1.5), n:0, end:rnd(0.72,1)});
-    return {p:[[x0,y0],c1,c2,[x3,y3]], R:R, hairs:hairs, t:0, dur:rnd(1.1,1.8), last:null};
-  }
-  function bez(P,t){ var u=1-t; return [u*u*u*P[0][0]+3*u*u*t*P[1][0]+3*u*t*t*P[2][0]+t*t*t*P[3][0], u*u*u*P[0][1]+3*u*u*t*P[1][1]+3*u*t*t*P[2][1]+t*t*t*P[3][1]]; }
-  function paintStroke(g,st,dt){
-    var t0=st.t, t1=Math.min(1,st.t+dt/st.dur); st.t=t1;
-    var steps=Math.max(2,Math.round((t1-t0)*260));
-    g.lineCap='butt';
-    for(var k=1;k<=steps;k++){
-      var ta=t0+(t1-t0)*(k-1)/steps, tb=t0+(t1-t0)*k/steps;
-      var ea=0.5-0.5*Math.cos(Math.PI*ta), eb=0.5-0.5*Math.cos(Math.PI*tb);
-      var A=bez(st.p,ea), Bp=bez(st.p,eb), dx=Bp[0]-A[0], dy=Bp[1]-A[1], L=Math.hypot(dx,dy)+1e-6, nx=-dy/L, ny=dx/L;
-      var press=Math.pow(Math.min(1,tb/0.03),0.35)*(1-0.45*Math.pow(Math.max(0,(tb-0.55)/0.45),1.4)), R=st.R*press, speed=Math.sin(Math.PI*tb);
-      var rich=0;
-      for(var h=0;h<st.hairs.length;h++){
-        var hr=st.hairs[h]; if(tb>hr.end) continue; hr.ink-=hr.rate*L*0.0009*(0.5+speed); rich+=Math.max(0,hr.ink);
-        hr.n=(hr.n||0)*0.86+(Math.random()-0.5)*0.5;                       // slowly varying grain per hair -> streaky dry brush
-        var a=(hr.ink-0.25+hr.n*0.35)*1.4; if(a<=0.02) continue;
-        g.globalAlpha=Math.min(0.8,a*0.7); g.strokeStyle='rgb(14,13,12)'; g.lineWidth=Math.max(0.7,R*2/st.hairs.length*2.2*hr.w);
-        g.beginPath(); g.moveTo(A[0]+nx*hr.o*R,A[1]+ny*hr.o*R); g.lineTo(Bp[0]+nx*hr.o*R,Bp[1]+ny*hr.o*R); g.stroke();
-      }
-      rich/=st.hairs.length;
-      if(rich>0.4){ g.globalAlpha=Math.min(0.5,(rich-0.4)*0.9); g.lineWidth=R*1.7; g.strokeStyle='rgb(14,13,12)';   // wet ink body while the brush is loaded
-        g.beginPath(); g.moveTo(A[0],A[1]); g.lineTo(Bp[0],Bp[1]); g.stroke(); }
-    }
-    g.globalAlpha=1;
-  }
-  function drawInk(g,t,u,dt){
-    var cycleId=Math.floor(T/CYC);
-    if(inkStarted!==cycleId || !paper){ if(!paper) buildPaper(); g.setTransform(1,0,0,1,0,0); g.drawImage(paper,0,0); g.setTransform(DPR,0,0,DPR,0,0); strokes=[]; nextAt=0; inkStarted=cycleId; }
-    if(u>=nextAt && u<0.9){ strokes.push(newStroke()); nextAt=u+rnd(0.16,0.24); }
-    for(var i=0;i<strokes.length;i++){ if(strokes[i].t<1) paintStroke(g,strokes[i],dt); }
-  }
-  /* ---- scene 2: glowing fingertips sliding down, bodies dissolving into teal smear ---- */
-  var tips=[];
-  function buildHand(){ tips=[]; for(var i=0;i<5;i++) tips.push({ph:i*0.9+rnd(0,0.4), len:[0.9,1.05,1.1,1.0,0.75][i], hist:[]}); }
-  function drawHand(g,t,u){
-    g.clearRect(0,0,W,H);
-    var cx=W*(0.5+0.06*Math.sin(t*0.35)), cy=H*(0.42+0.12*u), span=Math.min(W*0.42,520*S);
-    for(var i=0;i<5;i++){
-      var tp=tips[i], fx=(i-2)/2, x=cx+fx*span*0.5+Math.sin(t*0.9+tp.ph)*14*S, y=cy+H*0.18*tp.len-Math.abs(fx)*H*0.08+Math.sin(t*1.2+tp.ph)*10*S;
-      var ang=fx*0.22+Math.sin(t*0.7+tp.ph)*0.08;
-      tp.hist.push([x,y,ang]); if(tp.hist.length>34) tp.hist.shift();
-      // finger body: soft teal smear reaching up and back
-      for(var j=0;j<14;j++){ var f=j/14, bx=x-Math.sin(ang)*f*H*0.55+Math.sin(f*3+t+tp.ph)*16*S, by=y-Math.cos(ang)*f*H*0.55;
-        g.globalAlpha=0.16*(1-f*0.55); var bw=96*S*(1+f*0.5), bh=150*S;
-        g.save(); g.translate(bx,by); g.rotate(ang); g.drawImage(bodyS,-bw/2,-bh/2,bw,bh); g.restore(); }
-      // motion ghosts of the tip
-      for(var h=0;h<tp.hist.length;h+=3){ var p=tp.hist[h], a=h/tp.hist.length; g.globalAlpha=0.09*a;
-        g.save(); g.translate(p[0],p[1]); g.rotate(p[2]); g.drawImage(ghostS,-40*S,-60*S,80*S,120*S); g.restore(); }
-      // the glowing nail
-      g.save(); g.translate(x,y); g.rotate(ang); g.globalAlpha=0.95; g.fillStyle='rgb('+TIP+')';
-      g.drawImage(ghostS,-34*S,-52*S,68*S,104*S); g.beginPath(); g.moveTo(-16*S,-42*S); g.lineTo(16*S,-42*S); g.lineTo(12*S,42*S); g.quadraticCurveTo(0,50*S,-12*S,42*S); g.closePath(); g.fill(); g.restore();
-    }
-    g.globalAlpha=1; g.filter='none';
-  }
-  /* ---- scene 3: glossy hair curling around rollers, a light band sweeping across ---- */
-  var strands=[], rollers=[];
-  function buildHair(){
-    rollers=[[0.28,0.42,90],[0.62,0.3,70],[0.78,0.72,80],[0.12,0.8,60]].map(function(r){return {x:r[0]*W,y:r[1]*H,r:r[2]*S};});
-    strands=[]; var n=W<640?260:460;
-    for(var i=0;i<n;i++){
-      var x=rnd(-0.1,1.1)*W, y=rnd(-0.1,1.1)*H, pts=[[x,y]], hd=rnd(-0.6,0.6)+0.4;
-      for(var k=0;k<70;k++){
-        var fx=Math.cos(hd), fy=Math.sin(hd);
-        for(var q=0;q<rollers.length;q++){ var R=rollers[q], dx=x-R.x, dy=y-R.y, d=Math.hypot(dx,dy)+1, w=Math.exp(-Math.pow((d-R.r*1.15)/(R.r*0.9),2));
-          fx+=(-dy/d)*w*1.4; fy+=(dx/d)*w*1.4; }
-        var a=Math.atan2(fy,fx), dh=Math.atan2(Math.sin(a-hd),Math.cos(a-hd)); hd+=dh*0.35+rnd(-0.03,0.03);
-        x+=Math.cos(hd)*7*S; y+=Math.sin(hd)*7*S; pts.push([x,y]);
-      }
-      strands.push({p:pts,w:rnd(0.6,2.0),b:rnd(0.3,1)});
-    }
-  }
-  function drawHair(g,t,u){
-    g.clearRect(0,0,W,H);
-    var band=(t*0.09)%1.6-0.3;                       // gloss band position (0..1 across, diagonal)
-    g.lineCap='round'; g.lineJoin='round';
-    for(var i=0;i<strands.length;i++){
-      var s=strands[i], m=s.p[35], pos=(m[0]/W*0.7+m[1]/H*0.3), gl=Math.exp(-Math.pow((pos-band)/0.2,2));
-      g.globalAlpha=Math.min(0.95,0.1+0.85*gl*s.b); g.strokeStyle='rgb('+MINT+')'; g.lineWidth=s.w*S;
-      g.beginPath(); g.moveTo(s.p[0][0],s.p[0][1]);
-      var sway=Math.sin(t*0.6+i)*2*S;
-      for(var k=1;k<s.p.length;k++) g.lineTo(s.p[k][0]+sway*k/70,s.p[k][1]);
-      g.stroke();
-    }
-    for(var q=0;q<rollers.length;q++){ var R=rollers[q], pos=(R.x/W*0.7+R.y/H*0.3), gl=Math.exp(-Math.pow((pos-band)/0.15,2));
-      g.globalAlpha=0.06+0.4*gl; g.strokeStyle='rgb('+TIP+')'; g.lineWidth=9*S;
-      g.beginPath(); g.ellipse(R.x,R.y,R.r*0.5,R.r*0.38,0.5,0.4,5.2); g.stroke(); }
-    g.globalAlpha=1;
-  }
-  /* ---- timeline ---- */
-  var SCN=8, FADE=1.6, T=0, CYC=SCN*3;
-  function w(i,tt){ var d=((tt-i*SCN+FADE/2)%CYC+CYC)%CYC;     // weight of scene i: fade in, hold, fade out
-    if(d<FADE) return d/FADE; if(d<SCN) return 1; if(d<SCN+FADE) return 1-(d-SCN)/FADE; return 0; }
-  var lastNow=0;
-  function frame(now){
-    now=now||performance.now(); var dt=lastNow?Math.min(0.1,(now-lastNow)/1000):1/60; lastNow=now; T+=dt; var tt=T%CYC; ctx.clearRect(0,0,W,H);
-    var fns=[drawInk,drawHand,drawHair];
-    for(var i=0;i<3;i++){ var a=Math.max(0,Math.min(1,w(i,tt))); if(a<=0.001) continue;
-      var u=(((tt-i*SCN+FADE/2)%CYC+CYC)%CYC)/(SCN+FADE); fns[i](L[i].g,T,Math.min(1,u),dt);
-      var e=a*a*(3-2*a);
-      if(i===0){ ctx.globalAlpha=1; ctx.drawImage(L[0].c,0,0,W,H); if(e<1){ ctx.globalAlpha=1-e; ctx.fillStyle='rgb(12,12,13)'; ctx.fillRect(0,0,W,H); } }   // paper dims to black instead of washing grey
-      else { ctx.globalAlpha=e; ctx.drawImage(L[i].c,0,0,W,H); } }
-    ctx.globalAlpha=1;
-  }
-  var running=false, visible=false, raf=0;
-  function loop(now){ if(!running) return; frame(now); raf=requestAnimationFrame(loop); }
-  function start(){ if(running||reduce) return; running=true; raf=requestAnimationFrame(loop); }
-  function stop(){ running=false; lastNow=0; cancelAnimationFrame(raf); }
-  resize(); if(reduce){ for(var i=0;i<240;i++){ frame(performance.now()+i*16); } }
-  if('IntersectionObserver' in window){
-    new IntersectionObserver(function(es){ visible=es[0].isIntersecting; (visible&&!document.hidden)?start():stop(); },{rootMargin:'120px'}).observe(box);
-  } else { start(); }
-  document.addEventListener('visibilitychange',function(){ (document.hidden||!visible)?stop():start(); });
-  var rt; window.addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(resize,150); });
+/* WAIT-FILM: play only while on screen; respect reduced motion (poster only). */
+(function(){ var v=document.getElementById('waitFilm'); if(!v) return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){ v.removeAttribute('autoplay'); v.pause(); return; }
+  if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ es[0].isIntersecting ? v.play().catch(function(){}) : v.pause(); },{rootMargin:'120px'}).observe(v); }
 })();
 </script>
 </body>
