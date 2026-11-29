@@ -3648,7 +3648,9 @@ ${pts}
     var fns=[drawInk,drawHand,drawHair];
     for(var i=0;i<3;i++){ var a=Math.max(0,Math.min(1,w(i,tt))); if(a<=0.001) continue;
       var u=(((tt-i*SCN+FADE/2)%CYC+CYC)%CYC)/(SCN+FADE); fns[i](L[i].g,T,Math.min(1,u),dt);
-      ctx.globalAlpha=a*a*(3-2*a); ctx.drawImage(L[i].c,0,0,W,H); }
+      var e=a*a*(3-2*a);
+      if(i===0){ ctx.globalAlpha=1; ctx.drawImage(L[0].c,0,0,W,H); if(e<1){ ctx.globalAlpha=1-e; ctx.fillStyle='rgb(12,12,13)'; ctx.fillRect(0,0,W,H); } }   // paper dims to black instead of washing grey
+      else { ctx.globalAlpha=e; ctx.drawImage(L[i].c,0,0,W,H); } }
     ctx.globalAlpha=1;
   }
   var running=false, visible=false, raf=0;
