@@ -531,6 +531,7 @@
   .ip-card.r .ip-code{color:var(--recover-blue);}
   .ip-name{font-family:'Bebas Neue',sans-serif; font-size:22px; letter-spacing:0.08em; margin-top:10px;}
   .ip-card{display:flex; flex-direction:column;}
+  @supports (grid-template-rows:subgrid){.ip-grid{grid-auto-rows:auto;} .ip-card{display:grid; grid-row:span 5; grid-template-rows:subgrid; row-gap:0; align-content:start;} .ip-card .ip-tag{margin-top:0; align-self:start;}}
   .ip-sub{font-size:14.5px; font-weight:600; color:var(--bone); margin-top:14px; line-height:1.5;}
   .ip-desc{font-size:14px; line-height:1.75; color:var(--bone-dim); margin-top:10px;}
   .ip-tag{font-size:11.5px; font-weight:700; letter-spacing:0.12em; color:var(--move-red); margin-top:auto; padding-top:18px;}
