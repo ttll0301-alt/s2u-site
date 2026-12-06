@@ -1,0 +1,113 @@
+{
+  "_readme": "profile/index.html #sessions가 저널의 원본입니다. overrides: 소개서에 없는 값(인스타 링크·장소 등)을 제목 기준으로 채움. manual: 소개서에 없는 지난 FYF 기록.",
+  "overrides": {
+    "RUNMATE CAMP · 1:1 RUNNING COACHING": {
+      "ig": "https://www.instagram.com/reel/De1G8pwCA3L/",
+      "place": "T팩토리 성수"
+    },
+    "서울공예박물관 나이트 세션": {
+      "place": "서울공예박물관"
+    },
+    "FIRST RUCK SESSION": {
+      "place": "더템플짐 해방촌"
+    },
+    "ITAEWON COMMUNITY RUN": {
+      "ig": "https://www.instagram.com/reel/Da5OSyCggqE/",
+      "place": "이태원"
+    },
+    "FILA × ARC FLOAT TR9 2.0": {
+      "cat": "BRAND COLLAB",
+      "w": "FILA · 에이알씨(ARC) · 온유어마크",
+      "ig": "https://www.instagram.com/reel/DXtZR8GAEi0/",
+      "long": "에이알씨, 온유어마크와 함께 진행한 러닝 세션입니다. 협업 제품이 지향하는 퍼포먼스와 안정감을 바탕으로, 서로 다른 공간에서 하나의 리듬으로 달린 기록입니다.",
+      "date": "2026.04.29"
+    },
+    "nothing Running Trial": {
+      "cat": "BRAND COLLAB",
+      "w": "nothing.kr · eyesmag · wellness mate",
+      "ig": "https://www.instagram.com/reel/DRUU7S2ktw9/",
+      "long": "nothing.kr, 아이즈매거진, 웰니스메이트와 함께한 러닝 트라이얼 세션입니다.",
+      "date": "2025.11.21"
+    },
+    "PAPER SEOUL 미니록스": {
+      "cat": "BRAND COLLAB",
+      "w": "PAPER SEOUL",
+      "ig": "https://www.instagram.com/reel/DPa7XkngFok/",
+      "long": "페이퍼서울과 함께한 미니록스(MINIROX) 프로젝트입니다.",
+      "date": "2025.10.05"
+    },
+    "S2:U × GORUCK DJ": {
+      "cat": "BRAND COLLAB",
+      "w": "GORUCK",
+      "long": "GORUCK 럭킹 라이브 DJ 세션 영상입니다."
+    }
+  },
+  "manual": [
+    {
+      "v": "",
+      "cat": "BRAND COLLAB",
+      "t": "THE NORTH FACE",
+      "date": "2026.08.29",
+      "place": "",
+      "w": "THE NORTH FACE",
+      "ig": "https://www.instagram.com/reel/DcnMirQAvAI/",
+      "d": "노스페이스와 함께한 나이트 러닝 세션",
+      "long": "해가 진 뒤 헤드램프를 켜고 달린 세션입니다. 노스페이스와 함께했습니다."
+    },
+    {
+      "v": "",
+      "cat": "BRAND COLLAB",
+      "t": "WORLD CUP RUNNING SESSION",
+      "date": "2026.06.23",
+      "place": "",
+      "w": "OVER THE PITCH · ONYOURMARK · A RUNNING CLUB · PUMA",
+      "ig": "https://www.instagram.com/reel/DZ6fHCERy_E/",
+      "d": "월드컵 트라이얼 러닝 세션 · with 오버더피치, 온유어마크, 에이알씨, 푸마",
+      "long": "월드컵의 열기를 함께 즐기기 위해 기획한 세션입니다. 오버더피치, 온유어마크, 에이알씨의 콜라보 의류와 푸마 러닝화를 직접 신어보는 트라이얼 러닝에 월드컵 응원 프로그램을 붙였습니다. 러닝과 축구, 서로 다른 문화가 하나의 리듬 안에서 만났습니다."
+    },
+    {
+      "v": "fyf-animal-flow.mp4",
+      "cat": "TRAINING",
+      "t": "애니멀 플로우",
+      "date": "2025.10.09",
+      "place": "",
+      "w": "lululemon Korea",
+      "ig": "https://www.instagram.com/reel/DPlt-mdkq0S/",
+      "d": "동물의 움직임에서 영감을 받은 본연의 감각 회복 트레이닝",
+      "long": "애니멀 플로우는 동물처럼 움직이는 운동이 아닙니다. 동물의 움직임에서 영감을 받아, 인간 본연의 기능과 감각을 회복하는 트레이닝입니다. 손과 발이 지면에 닿으며 감각이 깨어나고, 몸은 스스로 반응하며 새로운 연결을 만들어냅니다. 룰루레몬 코리아와 함께했습니다."
+    },
+    {
+      "v": "fyf-balansa-tee.mp4",
+      "cat": "BRAND COLLAB",
+      "t": "BALANSA × ONYOURMARK",
+      "date": "",
+      "place": "",
+      "w": "BALANSA · ONYOURMARK",
+      "ig": "",
+      "d": "부산 스트릿 브랜드 협업 티셔츠",
+      "long": "부산 기반 스트릿 브랜드 발란사, 온유어마크와 함께 만든 협업 티셔츠입니다."
+    },
+    {
+      "v": "fyf-sunday-yoaakim-1.mp4",
+      "cat": "COMMUNITY",
+      "t": "Sunday Morning",
+      "date": "",
+      "place": "",
+      "w": "yoaakim",
+      "ig": "",
+      "d": "with yoaakim",
+      "long": "요아킴과 함께한 일요일 아침 커뮤니티 세션입니다."
+    },
+    {
+      "v": "fyf-21day-challenge.mp4",
+      "cat": "COMMUNITY",
+      "t": "21일간의 도전",
+      "date": "",
+      "place": "",
+      "w": "",
+      "ig": "",
+      "d": "Find Your Flow 21일 프로젝트, 그 마무리",
+      "long": "21일 동안 매일 움직이는 것을 목표로 한 Find Your Flow 프로젝트의 마지막 기록입니다."
+    }
+  ]
+}
