@@ -253,6 +253,9 @@
   .cm-cover::after{content:'\25B6'; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:16px; color:#fff; background:rgba(0,0,0,0.35); opacity:0; transition:opacity 0.2s;}
   .cm-cover:hover::after{opacity:1;}
   .thumb.has-cover{background-size:cover; background-position:center;}
+  .thumb{overflow:hidden;}
+  .thumb .thumb-vid{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0;}
+  .thumb.has-vid::after{content:''; position:absolute; inset:0; z-index:0; background:linear-gradient(180deg, rgba(10,10,10,0) 45%, rgba(10,10,10,0.85)); pointer-events:none;}
   .card-rsvp{display:inline-block; margin-top:14px; padding:9px 18px; border-radius:999px; background:var(--bone); color:var(--off-black); font-family:'Bebas Neue'; font-size:16px; letter-spacing:0.05em;}
   .card-rsvp::after{content:' →';}
 
@@ -1904,23 +1907,28 @@
         {part:'ENERGY BUILD-UP', dj:'COMY', time:'19:00 – 20:00', genre:'Afro House / Deep House / Funky House', link:'https://www.youtube.com/watch?v=mdUCvBGHWgg', linkLabel:"Soulful Social Grooves / Comy's Recorded mix series #02"},
         {part:'MAIN TIME', dj:'UNGKIM', time:'20:00 – 22:30', genre:'Tech House / Bass House / House & All-Kind', link:'https://on.soundcloud.com/e6iOuoS1skqxvTxS9C', linkLabel:'SoundCloud mix'},
       ]},
-    {cat:'collab', date:'2026.10.20', title:'RUNMATE CAMP · 1:1 RUNNING COACHING', desc:'SK텔레콤 런메이트 캠프에서 프라이빗 세션과 1:1 러닝 코칭을 맡았습니다. 피지컬 테스트와 AI 러닝 분석으로 자세·착지·리듬을 확인하고, S2:U 코치진이 11일간 1:1 코칭을 이어갑니다.', with:'S2:U × SK TELECOM · T팩토리 성수', letter:'S', participants:0},
-    {cat:'collab', date:'2026.10.19', title:"RUNNER'S HOUSE · MOVV URBAN 5K RUN", desc:'MOVV와 S2:U의 첫 번째 어반 러닝 세션입니다. 발과 발목을 중심으로 몸을 준비하고, MOVV 러닝화를 신고 도심 속 5km를 함께 달린 뒤 더샵갤러리의 리커버리 시설에서 회복까지 이어갔습니다.', with:'MOVV × THE SHARP GALLERY', letter:'M', participants:0},
-    {cat:'collab', date:'2026.10.05', title:'FIRST RUCK SESSION', desc:'더템플짐 해방촌에서 출발해 웨이트 베스트를 메고 동네와 숲길을 함께 걷고 오른 S2:U의 첫 럭킹 세션입니다. 15명을 초대했습니다.', with:'S2:U × GORUCK', letter:'G', participants:15},
-    {cat:'collab', date:'2026.10.03', title:'SUNN FESTIVAL 고성', desc:'고성 세계잼버리수련장에서 열린 SUNN 페스티벌의 웰니스 세션 전체를 기획하고 이틀간 운영했습니다. 숲에서 달리고, 몸을 깨우고, 호흡을 고른 뒤 사우나로 마무리하는 흐름입니다.', with:'SEALING SERVICE · SUNN', letter:'S', participants:0},
-    {cat:'collab', date:'2026.10', title:'서울공예박물관 나이트 세션', desc:'해가 진 박물관 마당에 매트와 무드등을 깔고, 움직임에서 이완까지 이어지는 야간 웰니스 세션을 열었습니다.', with:'SEOUL MUSEUM OF CRAFT ART', letter:'C', participants:0},
-    {cat:'collab', date:'2026.09', title:'헤아림 〈모닝 웰니스〉', desc:'빠르고 자극적인 일상에서 잠시 벗어나, 천천히 움직이고 호흡하며 몸과 마음을 살펴보는 이틀간의 아침 프로그램입니다.', with:'S2:U × OUR SYMBOL', letter:'H', participants:0},
-    {cat:'collab', date:'2026.08', title:'FILA × ARC Float TR9', desc:'FILA와 ARC(a running club)가 함께한 러닝 세션. 새 러닝화 Float TR9의 실제 착화 테스트를 겸했습니다.', with:'FILA · ARC · ONYOURMARK', letter:'F', participants:22},
-    {cat:'collab', date:'2026.08', title:'Nothing Running Trial', desc:'테크 브랜드 nothing.kr과 함께한 러닝 트라이얼 세션. eyesmag, wellness mate와 공동 기획.', with:'nothing.kr · eyesmag · wellness mate', letter:'N', participants:16},
-    {cat:'collab', date:'2026.07', title:'FYF × PAPER SEOUL', desc:'페이퍼서울과 함께한 미니록스(MINIROX) 협업 세션.', with:'PAPER SEOUL', letter:'P', participants:10},
-    {cat:'collab', date:'2026.07', title:'BALANSA × ONYOURMARK', desc:'부산 베이스의 스트릿 브랜드 발란사와 온유어마크의 협업 티셔츠 런칭과 함께한 세션.', with:'BALANSA · ONYOURMARK', letter:'B', participants:14},
+    {cat:'collab', date:'2026.11.14', title:'MBN MARATHON · SHAKEOUT RUN', desc:'MBN 마라톤을 앞두고 함께 달린 쉐이크아웃 런입니다. 가볍게 몸을 깨운 뒤, 브레스워크와 아로마로 움직임과 회복을 잇는 시간을 가졌습니다.', with:'MBN MARATHON × S2:U · ONDO AROMA', letter:'M', participants:0, cover:'profile/media/s/mbn-shakeout-1.jpg', video:'profile/media/s2u-mbn-shakeout.mp4'},
+    {cat:'collab', date:'2026.11.10', title:'GARMIN ACTIVE:RUN · 판교 나이트 런', desc:'현대백화점 판교점에서 열린 가민 러닝 세션입니다. 도심을 함께 달리며 움직임의 즐거움을 나누고, 러닝으로 서로의 에너지를 연결했습니다.', with:'GARMIN × 현대백화점 판교점', letter:'G', participants:0, cover:'profile/media/s/garmin-pangyo-1.jpg', video:'profile/media/s2u-garmin-pangyo.mp4'},
+    {cat:'collab', date:'2026.10.31', title:'MUSINSA RUN · 가민 커뮤니티 세션', desc:'무신사 런 매장에서 출발해 함께 달리고, 스틱 모빌리티와 브레스워크로 회복한 뒤 매장으로 돌아오는 러닝 커뮤니티 세션입니다.', with:'MUSINSA RUN × GARMIN', letter:'M', participants:0, cover:'profile/media/s/musinsa-1.jpg'},
+    {cat:'collab', date:'2026.07.17', title:'ITAEWON COMMUNITY RUN', desc:'가민 플래그십 스토어 이태원의 그랜드 오프닝 위크 첫 러닝입니다. 스토어에서 출발해 이태원 거리를 함께 달리며 새 공간의 시작을 열었습니다.', with:'GARMIN FLAGSHIP STORE ITAEWON · RUN PM', letter:'G', participants:0, cover:'profile/media/s/garmin-1.jpg'},
+    {cat:'collab', date:'2026.01.12', title:'BANDITRUNNING TRIAL SESSION', desc:'뉴욕 러닝 브랜드 밴디트의 국내 트라이얼 세션입니다. 한겨울 아침, 러닝 크루들과 함께 제품을 입고 달렸습니다.', with:'BANDIT · ONYOURMARK · DOWNBEAT RUNNING', letter:'B', participants:0, cover:'profile/media/s/bandit-1.jpg'},
+    {cat:'collab', date:'2026.10.20', title:'RUNMATE CAMP · 1:1 RUNNING COACHING', desc:'SK텔레콤 런메이트 캠프에서 프라이빗 세션과 1:1 러닝 코칭을 맡았습니다. 피지컬 테스트와 AI 러닝 분석으로 자세·착지·리듬을 확인하고, S2:U 코치진이 11일간 1:1 코칭을 이어갑니다.', with:'S2:U × SK TELECOM · T팩토리 성수', letter:'S', participants:0, cover:'profile/media/s2u-skt-runmate.jpg', video:'profile/media/s2u-skt-runmate.mp4'},
+    {cat:'collab', date:'2026.10.19', title:"RUNNER'S HOUSE · MOVV URBAN 5K RUN", desc:'MOVV와 S2:U의 첫 번째 어반 러닝 세션입니다. 발과 발목을 중심으로 몸을 준비하고, MOVV 러닝화를 신고 도심 속 5km를 함께 달린 뒤 더샵갤러리의 리커버리 시설에서 회복까지 이어갔습니다.', with:'MOVV × THE SHARP GALLERY', letter:'M', participants:0, cover:'profile/media/s/movv-1.jpg', video:'profile/media/s2u-movv.mp4'},
+    {cat:'collab', date:'2026.10.05', title:'FIRST RUCK SESSION', desc:'더템플짐 해방촌에서 출발해 웨이트 베스트를 메고 동네와 숲길을 함께 걷고 오른 S2:U의 첫 럭킹 세션입니다. 15명을 초대했습니다.', with:'S2:U × GORUCK', letter:'G', participants:15, cover:'profile/media/s/goruck-1.jpg', video:'profile/media/s2u-goruck.mp4'},
+    {cat:'collab', date:'2026.10.03', title:'SUNN FESTIVAL 고성', desc:'고성 세계잼버리수련장에서 열린 SUNN 페스티벌의 웰니스 세션 전체를 기획하고 이틀간 운영했습니다. 숲에서 달리고, 몸을 깨우고, 호흡을 고른 뒤 사우나로 마무리하는 흐름입니다.', with:'SEALING SERVICE · SUNN', letter:'S', participants:0, cover:'profile/media/s/sunn-2.jpg'},
+    {cat:'collab', date:'2026.10', title:'서울공예박물관 나이트 세션', desc:'해가 진 박물관 마당에 매트와 무드등을 깔고, 움직임에서 이완까지 이어지는 야간 웰니스 세션을 열었습니다.', with:'SEOUL MUSEUM OF CRAFT ART', letter:'C', participants:0, cover:'profile/media/s/craft-1.jpg', video:'profile/media/s2u-craft-night.mp4'},
+    {cat:'collab', date:'2026.09', title:'헤아림 〈모닝 웰니스〉', desc:'빠르고 자극적인 일상에서 잠시 벗어나, 천천히 움직이고 호흡하며 몸과 마음을 살펴보는 이틀간의 아침 프로그램입니다.', with:'S2:U × OUR SYMBOL', letter:'H', participants:0, cover:'profile/media/s/hearim-1.jpg'},
+    {cat:'collab', date:'2026.08', title:'FILA × ARC Float TR9', desc:'FILA와 ARC(a running club)가 함께한 러닝 세션. 새 러닝화 Float TR9의 실제 착화 테스트를 겸했습니다.', with:'FILA · ARC · ONYOURMARK', letter:'F', participants:22, cover:'profile/media/s2u-fila-arc.jpg', video:'profile/media/s2u-fila-arc.mp4'},
+    {cat:'collab', date:'2026.08', title:'Nothing Running Trial', desc:'테크 브랜드 nothing.kr과 함께한 러닝 트라이얼 세션. eyesmag, wellness mate와 공동 기획.', with:'nothing.kr · eyesmag · wellness mate', letter:'N', participants:16, cover:'profile/media/s2u-nothing-trial.jpg', video:'profile/media/s2u-nothing-trial.mp4'},
+    {cat:'collab', date:'2026.07', title:'FYF × PAPER SEOUL', desc:'페이퍼서울과 함께한 미니록스(MINIROX) 협업 세션.', with:'PAPER SEOUL', letter:'P', participants:10, cover:'profile/media/s2u-paperseoul-minirox.jpg', video:'profile/media/s2u-paperseoul-minirox.mp4'},
+    {cat:'collab', date:'2026.07', title:'BALANSA × ONYOURMARK', desc:'부산 베이스의 스트릿 브랜드 발란사와 온유어마크의 협업 티셔츠 런칭과 함께한 세션.', with:'BALANSA · ONYOURMARK', letter:'B', participants:14, cover:'fyf-balansa-tee.jpg', video:'fyf-balansa-tee.mp4'},
     {cat:'collab', date:'2026.08.08', title:'Garmin × S2:U CrossFit', desc:'가민 브랜드샵 이태원 B2에서 진행한 크로스핏 세션. 가민 커넥트 연동을 시범 적용했습니다.', with:'Garmin Brand Shop Itaewon', letter:'G', participants:18},
     {cat:'own', date:'2026.11', title:'M:M · Hiking & Recovery', desc:'M:M(Movement Meets Movement) 정규 세션의 시작. 월스와일 무브먼트 서촌 플래그십을 거점으로 인왕산 하이킹, 감각 명상과 브레스워크 리커버리까지 진행했습니다.', with:'Worthwhile Movement · Garmin · Sierra Designs · FORM FLUX', letter:'M:M', participants:0, cover:'profile/media/s/mm-2.jpg'},
     {cat:'own', date:'2026.08.15', title:'S2: MOVE BETTER CLASS', desc:'발에서 시작해 코어까지 — Animal Flow 기반 모빌리티 & 코어 클래스.', with:'S2:U · Garmin Brand Shop Itaewon', letter:'M', participants:14},
     {cat:'own', date:'2026.08.12', title:'S2: 심쿵', desc:'S2:U 정규 프로그램.', with:'S2:U', letter:'S', participants:12},
-    {cat:'own', date:'2026.07', title:'Sunday Morning', desc:'yoaakim과 함께한 커뮤니티 러닝 세션. 흐름을 찾아가는 일요일 아침.', with:'FYF Community', letter:'S', participants:20},
-    {cat:'own', date:'2026.06', title:'21일간의 도전', desc:'Find Your Flow와 함께한 21일 프로젝트의 마무리.', with:'FYF Community', letter:'21', participants:35},
-    {cat:'own', date:'2026.06', title:'애니멀 플로우', desc:'동물의 움직임에서 영감을 받아 인간 본연의 기능과 감각을 회복하는 트레이닝 세션.', with:'S2:U', letter:'A', participants:9},
+    {cat:'own', date:'2026.07', title:'Sunday Morning', desc:'yoaakim과 함께한 커뮤니티 러닝 세션. 흐름을 찾아가는 일요일 아침.', with:'FYF Community', letter:'S', participants:20, cover:'fyf-sunday-yoaakim-1.jpg', video:'fyf-sunday-yoaakim-1.mp4'},
+    {cat:'own', date:'2026.06', title:'21일간의 도전', desc:'Find Your Flow와 함께한 21일 프로젝트의 마무리.', with:'FYF Community', letter:'21', participants:35, cover:'fyf-21day-challenge.jpg', video:'fyf-21day-challenge.mp4'},
+    {cat:'own', date:'2026.06', title:'애니멀 플로우', desc:'동물의 움직임에서 영감을 받아 인간 본연의 기능과 감각을 회복하는 트레이닝 세션.', with:'S2:U', letter:'A', participants:9, cover:'fyf-animal-flow.jpg', video:'fyf-animal-flow.mp4'},
   ];
   const grid = document.getElementById('grid');
   let currentSort = 'recent';
@@ -1933,7 +1941,7 @@
     });
     grid.innerHTML = sorted.map((e, i) => `
       <div class="card cat-${e.cat}" data-cat="${e.cat}" style="animation-delay:${i * 0.05}s">
-        <div class="thumb${e.cover ? ' has-cover' : ''}"${e.cover ? ` style="background-image:linear-gradient(180deg, rgba(10,10,10,0) 45%, rgba(10,10,10,0.85)), url('${e.cover}')"` : ''}>${e.cover ? '' : `<span class="big">${e.letter}</span>`}<span class="cat-tag">${e.cat === 'collab' ? 'Brand Session' : 'Community Session'}</span></div>
+        <div class="thumb${e.cover ? ' has-cover' : ''}${e.video ? ' has-vid' : ''}"${e.cover ? ` style="background-image:linear-gradient(180deg, rgba(10,10,10,0) 45%, rgba(10,10,10,0.85)), url('${e.cover}')"` : ''}>${e.cover ? '' : `<span class="big">${e.letter}</span>`}${e.video ? `<video class="thumb-vid" data-src="${e.video}" poster="${e.cover || ''}" muted loop playsinline preload="none" aria-hidden="true"></video>` : ''}<span class="cat-tag">${e.cat === 'collab' ? 'Brand Session' : 'Community Session'}</span></div>
         <div class="card-body">
           <div class="card-date">${e.date}${e.participants ? ' · 참여 ' + e.participants + '명' : ''}</div>
           <div class="card-title display">${e.title}</div>
@@ -1948,9 +1956,26 @@
       fetch('https://soundcloud.com/oembed?format=json&url=' + encodeURIComponent(img.dataset.sc))
         .then(r => r.json()).then(d => { if(d && d.thumbnail_url) img.src = d.thumbnail_url; }).catch(() => {});
     });
+    initThumbVideos();
     // re-apply active category filter after re-render
     const activeCat = document.querySelector('#filterBar .filter-btn.active')?.dataset.cat || 'all';
     document.querySelectorAll('.card').forEach(card => card.classList.toggle('hide', activeCat !== 'all' && card.dataset.cat !== activeCat));
+  }
+
+  /* Event card films: load + play only while the card is on screen; poster only for reduced motion. */
+  let thumbObs;
+  function initThumbVideos(){
+    if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if(!('IntersectionObserver' in window)) return;
+    if(thumbObs) thumbObs.disconnect();
+    thumbObs = new IntersectionObserver(entries => entries.forEach(en => {
+      const v = en.target;
+      if(en.isIntersecting){
+        if(!v.src) v.src = v.dataset.src;
+        const p = v.play(); if(p && p.catch) p.catch(() => {});
+      } else { v.pause(); }
+    }), {threshold:0.5});
+    grid.querySelectorAll('video.thumb-vid').forEach(v => thumbObs.observe(v));
   }
   renderEvents();
 
