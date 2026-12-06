@@ -10,7 +10,15 @@ Single-file static site (`index.html`) with data arrays inline. No build step. E
 | 운동 프로그램 반영 | `sessions` | around line 1443 |
 | 행사 추가/수정 | `events` | around line 1502 |
 | 사진 세션 | `photoSessions` | around line 1860 |
-| 영상/아카이브 (FYF 등) | `WORKS` | around line 2025 |
+| 영상/아카이브 (JOURNAL) | `WORKS` — **auto-generated, don't hand-edit** | see below |
+
+### JOURNAL is generated from the profile (소개서)
+
+`WORKS` in `index.html` is rebuilt by `scripts/sync-journal.py` from `profile/index.html` → `#sessions`
+(each `article.feature` = one entry; films attach to the matching feature or become their own entry).
+- New session / edit text → edit the profile only. The journal follows.
+- Values the profile doesn't have (Instagram link, place) or old FYF items not in the profile → `scripts/journal-extra.json` (`overrides` by profile title, `manual` list).
+- `.github/workflows/sync-journal.yml` runs the script on every push to `main` that touches those files and commits `index.html` if it changed. Locally: `python3 scripts/sync-journal.py`.
 
 Line numbers drift: `grep -n "const sessions\|const events\|const photoSessions\|const WORKS" index.html`.
 Copy an existing entry's shape exactly when adding one; keep date format `YYYY.MM.DD`.
