@@ -38,6 +38,19 @@
   .block{margin:30px 0;}
   .block h2{font-size:11px; letter-spacing:0.16em; color:var(--bone-dim); font-weight:600; margin-bottom:10px; text-transform:uppercase;}
   .block p, .block li{color:rgba(244,242,237,0.85); white-space:pre-line;}
+  .rich{color:rgba(244,242,237,0.85); white-space:normal;}
+  .rich > span{display:block;}
+  .rich .gap{height:12px;}
+  .rich .sub{font-family:'Bebas Neue','Pretendard',sans-serif; font-size:15px; letter-spacing:0.16em; color:var(--bone-dim); margin:22px 0 8px;}
+  .rich .sub:first-child{margin-top:0;}
+  .rich .li{position:relative; padding-left:18px; margin:4px 0;}
+  .rich .li::before{content:''; position:absolute; left:2px; top:0.85em; width:8px; height:1px; background:var(--bone-dim);}
+  .rich .tt{display:grid; grid-template-columns:58px 1fr; gap:8px; padding:9px 0; border-bottom:1px solid var(--line);}
+  .rich .sub + .tt{border-top:1px solid var(--line);}
+  .rich .tt b{font-weight:600; font-variant-numeric:tabular-nums; color:var(--bone);}
+  .rich .tt small{color:var(--bone-dim); font-size:13px; margin-left:6px;}
+  .rich .lead{font-size:20px; font-weight:700; color:var(--bone); letter-spacing:-0.01em;}
+  .rich .note{font-size:12px; color:var(--bone-dim); margin-top:8px;}
   .panel{border:1px solid var(--line-strong); border-radius:16px; padding:22px; background:var(--black-2); margin:26px 0;}
   .badge{display:inline-block; font-size:11px; letter-spacing:0.12em; padding:5px 12px; border-radius:999px; border:1px solid var(--line-strong); margin-bottom:12px;}
   .badge.ok{border-color:var(--ok); color:var(--ok);}
@@ -109,6 +122,20 @@
     return `${t.getUTCFullYear()}.${p(t.getUTCMonth()+1)}.${p(t.getUTCDate())} (${DOW[t.getUTCDay()]}) ${p(t.getUTCHours())}:${p(t.getUTCMinutes())}`; };
   const won = n => (n ?? 0).toLocaleString('ko-KR') + '원';
   const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '';
+  // 안내 문구 서식: 대문자 줄 = 소제목, '— ' 또는 '· ' = 목록, 'HH:MM 내용 · 부가' = 시간표, 첫 줄 = 리드
+  const fmt = (s, lead) => String(s ?? '').split('\n').map((line, i) => {
+    const t = line.trim();
+    if (!t) return '<span class="gap"></span>';
+    if (lead && i === 0) return `<span class="lead">${esc(t)}</span>`;
+    if (/^[A-Z0-9][A-Z0-9 .·&:'-]{2,}$/.test(t)) return `<span class="sub">${esc(t)}</span>`;
+    let m = t.match(/^(\d{1,2}:\d{2})\s+(.*)$/);
+    if (m) { const k = m[2].indexOf(' · '); const main = k > 0 ? m[2].slice(0, k) : m[2], extra = k > 0 ? m[2].slice(k + 3) : '';
+      return `<span class="tt"><b>${esc(m[1])}</b><span>${esc(main)}${extra ? `<small>${esc(extra)}</small>` : ''}</span></span>`; }
+    m = t.match(/^[—·]\s*(.*)$/);
+    if (m) return `<span class="li">${esc(m[1])}</span>`;
+    if (/^※|^시간은/.test(t)) return `<span class="note">${esc(t)}</span>`;
+    return `<span>${esc(t)}</span>`;
+  }).join('');
   // 노쇼방지비(보증금) 행사: 환불 안내에 '노쇼방지비'가 있으면 참가비 대신 이 이름으로 표시
   const isDeposit = () => /노쇼방지비/.test(ev?.refund_policy || '');
   const feeLabel = () => isDeposit() ? '노쇼방지비' : '참가비';
@@ -152,11 +179,11 @@
         ${ev.apply_deadline ? `<div><dt>CLOSE</dt><dd>${esc(kst(ev.apply_deadline))}</dd></div>` : ''}
       </dl>
       ${seatBoard()}
-      ${ev.intro ? `<div class="block"><p>${nl(ev.intro)}</p></div>` : ''}
+      ${ev.intro ? `<div class="block"><div class="rich">${fmt(ev.intro, true)}</div></div>` : ''}
       ${sessions.length ? `<div class="block"><h2>Program</h2>${sessions.map(s => `<p>· ${esc(s.label)}${s.starts_at ? ' — ' + esc(kst(s.starts_at)) : ''}</p>`).join('')}</div>` : ''}
-      ${ev.prep ? `<div class="block"><h2>준비물</h2><p>${nl(ev.prep)}</p></div>` : ''}
-      ${ev.guide ? `<div class="block"><h2>참여 안내</h2><p>${nl(ev.guide)}</p></div>` : ''}
-      ${ev.refund_policy ? `<div class="block"><h2>취소 · 환불</h2><p>${nl(ev.refund_policy)}</p></div>` : ''}
+      ${ev.prep ? `<div class="block"><h2>준비물</h2><div class="rich">${fmt(ev.prep)}</div></div>` : ''}
+      ${ev.guide ? `<div class="block"><h2>참여 안내</h2><div class="rich">${fmt(ev.guide)}</div></div>` : ''}
+      ${ev.refund_policy ? `<div class="block"><h2>${isDeposit() ? '노쇼방지비 · 취소' : '취소 · 환불'}</h2><div class="rich">${fmt(ev.refund_policy)}</div></div>` : ''}
       ${ev.contact ? `<div class="block"><h2>문의</h2><p>${nl(ev.contact)}</p></div>` : ''}`;
   }
 
