@@ -109,6 +109,9 @@
     return `${t.getUTCFullYear()}.${p(t.getUTCMonth()+1)}.${p(t.getUTCDate())} (${DOW[t.getUTCDay()]}) ${p(t.getUTCHours())}:${p(t.getUTCMinutes())}`; };
   const won = n => (n ?? 0).toLocaleString('ko-KR') + '원';
   const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '';
+  // 노쇼방지비(보증금) 행사: 환불 안내에 '노쇼방지비'가 있으면 참가비 대신 이 이름으로 표시
+  const isDeposit = () => /노쇼방지비/.test(ev?.refund_policy || '');
+  const feeLabel = () => isDeposit() ? '노쇼방지비' : '참가비';
 
   let sb, ev, reg, payInfo, editing = false, justJoined = false;
 
@@ -144,7 +147,7 @@
       <dl class="facts">
         <div><dt>DATE</dt><dd>${esc(kst(ev.starts_at))}${ev.ends_at ? ' – ' + esc(kst(ev.ends_at).slice(-5)) : ''}</dd></div>
         ${ev.venue ? `<div><dt>PLACE</dt><dd>${esc(ev.venue)}${safeUrl(ev.map_url) ? ` · <a href="${esc(safeUrl(ev.map_url))}" target="_blank" rel="noopener">지도</a>` : ''}</dd></div>` : ''}
-        <div><dt>FEE</dt><dd>${ev.is_paid ? esc(won(ev.fee)) : '무료'}</dd></div>
+        <div><dt>FEE</dt><dd>${ev.is_paid ? (isDeposit() ? `참가비 무료 · 노쇼방지비 ${esc(won(ev.fee))} (세션 종료 후 반환)` : esc(won(ev.fee))) : '무료'}</dd></div>
         ${ev.seats_left !== null ? `<div><dt>SEATS</dt><dd>${ev.seats_left > 0 ? `잔여 ${ev.seats_left}석` : '정원 마감 · 대기 신청 가능'}</dd></div>` : ''}
         ${ev.apply_deadline ? `<div><dt>CLOSE</dt><dd>${esc(kst(ev.apply_deadline))}</dd></div>` : ''}
       </dl>
@@ -186,7 +189,7 @@
       return `<div class="panel"><span class="badge warn">입금 대기 · 아직 확정 아님</span>
         <h3>신청이 접수되었습니다</h3>
         <p>입금이 확인되면 참여가 확정되고 확정 문자가 발송됩니다.</p>
-        ${payInfo ? `<div class="bank">참가비 <b>${esc(won(payInfo.fee))}</b><br>${esc([payInfo.bank_name, payInfo.bank_account].filter(Boolean).join(' '))}${payInfo.account_holder ? ` (${esc(payInfo.account_holder)})` : ''}<br>입금자명 <b>${esc(reg.depositor_name || reg.name)}</b>${payInfo.deadline ? `<br>입금 기한 ${esc(kst(payInfo.deadline))}` : ''}</div>` : ''}
+        ${payInfo ? `<div class="bank">${feeLabel()} <b>${esc(won(payInfo.fee))}</b><br>${esc([payInfo.bank_name, payInfo.bank_account].filter(Boolean).join(' '))}${payInfo.account_holder ? ` (${esc(payInfo.account_holder)})` : ''}<br>입금자명 <b>${esc(reg.depositor_name || reg.name)}</b>${payInfo.deadline ? `<br>입금 기한 ${esc(kst(payInfo.deadline))}` : ''}</div>` : ''}
         ${flagged ? `<p style="margin-top:12px;color:#ffb3a3">입금 내역을 확인 중입니다. 필요하면 운영진이 연락드립니다.</p>` : ''}
         ${claimed ? `<p style="margin-top:12px">입금 확인을 요청하셨습니다. 운영진이 입금 내역을 확인하면 확정됩니다.</p>`
                   : `<button class="cta ghost" id="claimBtn" type="button">입금했어요 (입금 확인 요청)</button>`}
