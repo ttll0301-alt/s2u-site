@@ -41,6 +41,8 @@
   .rich{color:rgba(244,242,237,0.85); white-space:normal;}
   .rich > span{display:block;}
   .rich .gap{height:12px;}
+  .rich .img{margin:12px 0 8px;}
+  .rich .img img{width:100%; height:auto; display:block; border-radius:2px;}
   .rich .sub{font-family:'Bebas Neue','Pretendard',sans-serif; font-size:15px; letter-spacing:0.16em; color:var(--bone-dim); margin:22px 0 8px;}
   .rich .sub:first-child{margin-top:0;}
   .rich .li{position:relative; padding-left:18px; margin:4px 0;}
@@ -128,6 +130,8 @@
     if (!t) return '<span class="gap"></span>';
     if (lead && i === 0) return `<span class="lead">${esc(t)}</span>`;
     if (/^[A-Z0-9][A-Z0-9 .·&:'-]{2,}$/.test(t)) return `<span class="sub">${esc(t)}</span>`;
+    let im = t.match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/);
+    if (im && safeUrl(im[2])) return `<span class="img"><img src="${esc(safeUrl(im[2]))}" alt="${esc(im[1])}" loading="lazy"></span>`;
     let m = t.match(/^(\d{1,2}:\d{2})\s+(.*)$/);
     if (m) { const k = m[2].indexOf(' · '); const main = k > 0 ? m[2].slice(0, k) : m[2], extra = k > 0 ? m[2].slice(k + 3) : '';
       return `<span class="tt"><b>${esc(m[1])}</b><span>${esc(main)}${extra ? `<small>${esc(extra)}</small>` : ''}</span></span>`; }
