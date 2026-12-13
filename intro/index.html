@@ -39,6 +39,7 @@ nav a{padding:12px 0}
 #enter{position:fixed;right:28px;bottom:30px;font:26px 'Bebas Neue',sans-serif;letter-spacing:3px;padding:12px 20px;border:1.5px solid var(--ink);background:rgba(12,12,13,.55);cursor:pointer;color:var(--ink)}
 #enter:hover{background:var(--red);border-color:var(--red);color:#0c0c0d}
 #enter{display:inline-block;text-decoration:none}
+@media(max-height:520px){#np,#hint,.tag{display:none}#mood{font-size:30px}#eq{height:22px}#hud{left:16px;bottom:14px}#snd{margin-top:6px;min-height:40px}#enter{font-size:18px;right:16px;bottom:14px;padding:9px 14px}header{padding:12px 16px}.logo{font-size:28px}}
 @media(max-width:640px){#mood{font-size:38px}#enter{font-size:20px;right:16px;bottom:18px}#hud{left:16px;bottom:80px}header{padding:14px 16px}.tag{display:none}}
 </style>
 <div id="stage" role="img" aria-label="S2:U 트레이닝 센터를 입체로 둘러보는 장면. 누를 때마다 음악 장르와 조명이 바뀝니다."></div>
@@ -130,6 +131,7 @@ const FS = `uniform sampler2D map; uniform float uR, uPulse, uShade, uSat, uExp,
     c += vec3(1., .95, .95) * uFlash * .07;
     float edge = smoothstep(uR - .35, uR, vD) * step(uR, 40.);
     c = mix(c, vec3(1., .24, .18), edge * .85);
+    c *= smoothstep(0., .07, vUv.y) * smoothstep(1., .93, vUv.y) * smoothstep(0., .035, vUv.x) * smoothstep(1., .965, vUv.x);
     gl_FragColor = vec4(c, 1.);
   }`;
 const mkMat = (map, shade = 1) => new T.ShaderMaterial({ uniforms: Object.assign({}, U, {map:{value:map}, uShade:{value:shade}}), vertexShader: VS, fragmentShader: FS });
@@ -167,8 +169,10 @@ const cam = new T.PerspectiveCamera(vfov * .9, 1, .05, 100);
 const pivot = new T.Vector3(0, -.48, -6), R0 = 6;
 function resize(){
   const w = innerWidth, h = innerHeight; renderer.setSize(w, h); cam.aspect = w / h;
-  // keep the scene covering the screen: narrow screens see the middle of the room
-  cam.fov = w / h < aspect ? vfov * .9 : 2 * Math.atan(Math.tan(vfov*.9*Math.PI/360) * aspect / (w/h)) * 180 / Math.PI;
+  const r = w / h, tv = Math.tan(vfov * .9 * Math.PI / 360);
+  if (r >= aspect) cam.fov = 2 * Math.atan(tv * aspect / r) * 180 / Math.PI;      // wider than the photo: fit its width
+  else if (r >= 1) cam.fov = vfov * .9;                                            // landscape: fit its height
+  else cam.fov = 2 * Math.atan(tv * aspect * .5 / r) * 180 / Math.PI;             // portrait: half the width, as a band
   cam.updateProjectionMatrix();
 }
 addEventListener('resize', resize); resize();
