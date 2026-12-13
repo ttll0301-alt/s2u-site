@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S2:U Training Center</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c0c0d;--ink:#f4f2ed;--dim:rgba(244,242,237,.66);--red:#ff3d2e;--blue:#6fa3e0}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.5 'Noto Sans KR',sans-serif;overflow:hidden}
+a{color:var(--ink);text-decoration:none}a:hover{color:var(--red)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#stage{position:fixed;inset:0;cursor:pointer;touch-action:none}
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,transparent 55%,rgba(0,0,0,.55))}
+#load{position:fixed;inset:0;display:grid;place-items:center;font:26px 'Bebas Neue',sans-serif;letter-spacing:4px;color:var(--dim);pointer-events:none;transition:opacity .6s}
+header{position:fixed;top:0;left:0;right:0;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding:20px 28px;pointer-events:none;text-shadow:0 1px 10px rgba(0,0,0,.8)}
+header>*{pointer-events:auto}
+.logo{font:34px/1 'Bebas Neue',sans-serif;letter-spacing:2px}
+.tag{margin:0;font-size:11px;letter-spacing:3px;color:var(--dim)}
+nav{display:flex;gap:22px;font-size:13px;font-weight:500}
+nav a{padding:12px 0}
+#hud{position:fixed;left:28px;bottom:26px;pointer-events:none;text-shadow:0 1px 14px #000}
+#np{margin:0 0 4px;font-size:11px;letter-spacing:3px;color:var(--dim)}
+#mood{margin:0;display:flex;align-items:center;gap:14px;font:52px/.9 'Bebas Neue',sans-serif;color:#f2b46b;transition:color .5s}
+#eq{display:flex;align-items:flex-end;gap:3px;height:34px}
+#eq i{width:5px;height:30%;background:currentColor;border-radius:1px}
+#hint{margin:8px 0 0;font-size:12px;letter-spacing:1px;color:var(--dim)}
+#sub{font:20px/1 'Bebas Neue',sans-serif;letter-spacing:2px;opacity:.85;align-self:flex-end;padding-bottom:4px}
+#snd{pointer-events:auto;margin-top:12px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;font:16px 'Bebas Neue',sans-serif;letter-spacing:2px;color:var(--ink);background:rgba(12,12,13,.55);border:1px solid rgba(244,242,237,.4);border-radius:999px;cursor:pointer}
+#snd:hover{border-color:var(--ink)}
+#enter{position:fixed;right:28px;bottom:30px;font:26px 'Bebas Neue',sans-serif;letter-spacing:3px;padding:12px 20px;border:1.5px solid var(--ink);background:rgba(12,12,13,.55);cursor:pointer;color:var(--ink)}
+#enter:hover{background:var(--red);border-color:var(--red);color:#0c0c0d}
+#enter{display:inline-block;text-decoration:none}
+@media(max-width:640px){#mood{font-size:38px}#enter{font-size:20px;right:16px;bottom:18px}#hud{left:16px;bottom:80px}header{padding:14px 16px}.tag{display:none}}
+</style>
+<div id="stage" role="img" aria-label="S2:U 트레이닝 센터를 입체로 둘러보는 장면. 누를 때마다 음악 장르와 조명이 바뀝니다."></div>
+<div id="load">SCANNING S2:U TRAINING CENTER…</div>
+<header>
+<a class="logo" href="/" data-enter="">S2:U</a>
+<p class="tag">S2:U TRAINING CENTER · SEOUL</p>
+<nav><a href="/#membership" data-enter="#membership">얼리 멤버십</a><a href="/" data-enter="">MENU</a></nav>
+</header>
+<div id="hud">
+<p id="np">NOW PLAYING · DJ BOOTH</p>
+<p id="mood"><span id="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span id="moodT">HOUSE</span><span id="sub">GOLDEN HOUR</span></p>
+<p id="hint" aria-live="polite">화면을 누르면 음악이 켜져요 — 누를 때마다 장르와 조명이 함께 바뀌어요</p>
+<button id="snd" type="button" aria-pressed="false">♪ SOUND OFF</button>
+</div>
+<a id="enter" href="/" data-enter="">ENTER S2:U →</a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(async () => {
+const T = THREE;
+const el = document.getElementById('stage');
+const loadEl = document.getElementById('load');
+const img = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+const [photo, bgImg, dimg] = await Promise.all([img('center.jpg'), img('bg.jpg'), img('depth.png')]);
+
+/* depth: 16-bit inverse depth packed in R (high) and G (low) */
+const DW = dimg.width, DH = dimg.height;
+const cv = document.createElement('canvas'); cv.width = DW; cv.height = DH;
+const cx = cv.getContext('2d'); cx.drawImage(dimg, 0, 0);
+const px = cx.getImageData(0, 0, DW, DH).data;
+
+/* original camera of the image */
+const IW = photo.width, IH = photo.height, F = 1000 / IW;  // focal as a fraction of width
+const aspect = IW / IH;
+const GX = 480, GY = Math.round(GX / aspect);
+const pos = new Float32Array((GX+1)*(GY+1)*3), uv = new Float32Array((GX+1)*(GY+1)*2);
+const VH = 390 / 941, NEAR = 1.4, FAR = 15, A = 1/NEAR - 1/FAR, B = 1/FAR;
+let k = 0, m = 0;
+for (let j = 0; j <= GY; j++) for (let i = 0; i <= GX; i++){
+  const u = i / GX, v = j / GY;
+  const sx = Math.min(DW-1, Math.round(u*(DW-1))), sy = Math.min(DH-1, Math.round(v*(DH-1)));
+  const o = (sy*DW + sx)*4, inv = (px[o]*256 + px[o+1]) / 65535;
+  const z = 1 / (inv*A + B);
+  pos[k++] = (u - .5) / F * z; pos[k++] = -(v - VH) / (F*aspect) * z; pos[k++] = -z;
+  uv[m++] = u; uv[m++] = 1 - v;
+}
+const idx = [];
+for (let j = 0; j < GY; j++) for (let i = 0; i < GX; i++){
+  const a = j*(GX+1)+i, b = a+1, c = a+GX+1, d = c+1; idx.push(a, c, b, b, c, d);
+}
+const geo = new T.BufferGeometry();
+geo.setAttribute('position', new T.BufferAttribute(pos, 3));
+geo.setAttribute('uv', new T.BufferAttribute(uv, 2));
+geo.setIndex(idx);
+
+const renderer = new T.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(2, devicePixelRatio));
+el.appendChild(renderer.domElement);
+const scene = new T.Scene(); scene.background = new T.Color(0x0c0c0d);
+const mkTex = im => { const t = new T.Texture(im); t.needsUpdate = true; t.minFilter = T.LinearFilter; t.anisotropy = 8; return t; };
+const tex = mkTex(bgImg), ptex = mkTex(photo);
+
+const V3 = (a, b, c) => new T.Vector3(a, b, c);
+const U = { uR:{value:0}, uPulse:{value:0}, uDJ:{value:new T.Vector2(.52,.62)}, uCol:{value:V3(1,.62,.3)},
+  uTint:{value:V3(1,1,1)}, uLift:{value:V3(0,0,0)}, uSat:{value:1}, uExp:{value:1}, uFlash:{value:0},
+  uLamp:{value:1}, uXL:{value:.5}, uSweep:{value:0}, uSweepP:{value:new T.Vector2(.5,.25)}, uSweepC:{value:V3(1,.6,.3)} };
+const VS = `varying vec2 vUv; varying float vD; void main(){ vUv = uv; vD = length(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }`;
+const FS = `uniform sampler2D map; uniform float uR, uPulse, uShade, uSat, uExp, uFlash, uLamp, uXL, uSweep; uniform vec2 uDJ, uSweepP; uniform vec3 uCol, uTint, uLift, uSweepC; varying vec2 vUv; varying float vD;
+  float spot(vec2 p, float r){ return exp(-pow(distance(vUv * vec2(1.78, 1.), p * vec2(1.78, 1.)) / r, 2.)); }
+  void main(){
+    if (vD > uR) discard;
+    vec3 c = texture2D(map, vUv).rgb * uShade;
+    // recolour the DJ alcove's own red lights (bar light + red wash on its walls) to the mood colour
+    vec2 q = (vUv - vec2(.51, .57)) / vec2(.08, .19);
+    float am = 1. - smoothstep(.75, 1.25, max(abs(q.x), abs(q.y)));
+    am *= smoothstep(.012, .03, distance(vUv * vec2(1.78, 1.), vec2(.464, .53) * vec2(1.78, 1.)));
+    float red = clamp((c.r - max(c.g, c.b)) * 2.6, 0., 1.);
+    float lum0 = dot(c, vec3(.299, .587, .114));
+    c = mix(c, uCol * (lum0 * 2.2 + c.r * .6), red * am);
+    // grade the whole room for the mood
+    float l = dot(c, vec3(.299, .587, .114));
+    c = mix(vec3(l), c, uSat) * uTint * uExp + uLift * (1. - l);
+    // practical lights: DJ booth, table lamp, X ceiling light, a moving beam on the floor
+    c += uCol * spot(uDJ, .16) * uPulse * .6;
+    c += vec3(1., .66, .3) * spot(vec2(.464, .53), .05) * uLamp * .35;
+    c += vec3(1., .97, .9) * spot(vec2(.718, .908), .09) * (uXL + uFlash * 1.6);
+    c += uSweepC * spot(uSweepP, .13) * uSweep;
+    c += vec3(1., .95, .95) * uFlash * .07;
+    float edge = smoothstep(uR - .35, uR, vD) * step(uR, 40.);
+    c = mix(c, vec3(1., .24, .18), edge * .85);
+    gl_FragColor = vec4(c, 1.);
+  }`;
+const mkMat = (map, shade = 1) => new T.ShaderMaterial({ uniforms: Object.assign({}, U, {map:{value:map}, uShade:{value:shade}}), vertexShader: VS, fragmentShader: FS });
+const mesh = new T.Mesh(geo, mkMat(tex));
+scene.add(mesh);
+/* pillars: solid boxes in front of the room, so the photo never stretches at their edges */
+const PIL = [{p:[[616,178],[729,178],[734,694],[622,694]], z:4.605}, {p:[[945,262],[1008,262],[1010,567],[947,567]], z:7.91}];
+const PF = 1000, PCX = 836, PVH = 390, DEP = .62;
+const P3 = (u, v, z) => [(u - PCX) / PF * z, -(v - PVH) / PF * z, -z];
+const UVp = (u, v) => [u / IW, 1 - v / IH];
+function quad(a, b, c, d, ua, ub, uc, ud, shade){
+  const g = new T.BufferGeometry();
+  g.setAttribute('position', new T.BufferAttribute(new Float32Array([...a, ...b, ...c, ...d]), 3));
+  g.setAttribute('uv', new T.BufferAttribute(new Float32Array([...ua, ...ub, ...uc, ...ud]), 2));
+  g.setIndex([0, 3, 1, 1, 3, 2]);
+  const m = new T.Mesh(g, mkMat(ptex, shade)); m.material.side = T.DoubleSide; scene.add(m); return m;
+}
+PIL.forEach(({p, z}) => {
+  const [tl, tr, br, bl] = p, F4 = [P3(...tl, z), P3(...tr, z), P3(...br, z), P3(...bl, z)], back = q => [q[0], q[1], q[2] - DEP];
+  quad(F4[0], F4[1], F4[2], F4[3], UVp(...tl), UVp(...tr), UVp(...br), UVp(...bl), 1);
+  quad(back(F4[0]), F4[0], F4[3], back(F4[3]), UVp(tl[0] + 3, tl[1]), UVp(tl[0] + 14, tl[1]), UVp(bl[0] + 14, bl[1]), UVp(bl[0] + 3, bl[1]), .72);
+  quad(F4[1], back(F4[1]), back(F4[2]), F4[2], UVp(tr[0] - 14, tr[1]), UVp(tr[0] - 3, tr[1]), UVp(br[0] - 3, br[1]), UVp(br[0] - 14, br[1]), .8);
+});
+// point cloud ahead of the scan front
+const pts = new T.Points(geo, new T.ShaderMaterial({
+  uniforms: {map:{value:tex}, uR:U.uR}, transparent: true, depthWrite: false,
+  vertexShader: `uniform float uR; varying float a; varying vec2 vUv; void main(){ vUv = uv; float d = length(position); a = (1. - smoothstep(uR, uR + 3.5, d)) * step(uR, d); vec4 mv = modelViewMatrix * vec4(position,1.); gl_PointSize = 2.2; gl_Position = projectionMatrix * mv; }`,
+  fragmentShader: `uniform sampler2D map; varying float a; varying vec2 vUv; void main(){ if (a < .01) discard; vec3 c = mix(vec3(.96,.95,.93), texture2D(map, vUv).rgb, .45); gl_FragColor = vec4(c, a * .7); }`
+}));
+scene.add(pts);
+
+/* camera: starts at the photo's viewpoint, then drifts round a pivot like a scan fly-through */
+const vfov = 2 * Math.atan(.5 / (F*aspect)) * 180 / Math.PI;
+const cam = new T.PerspectiveCamera(vfov * .9, 1, .05, 100);
+const pivot = new T.Vector3(0, -.48, -6), R0 = 6;
+function resize(){
+  const w = innerWidth, h = innerHeight; renderer.setSize(w, h); cam.aspect = w / h;
+  // keep the scene covering the screen: narrow screens see the middle of the room
+  cam.fov = w / h < aspect ? vfov * .9 : 2 * Math.atan(Math.tan(vfov*.9*Math.PI/360) * aspect / (w/h)) * 180 / Math.PI;
+  cam.updateProjectionMatrix();
+}
+addEventListener('resize', resize); resize();
+
+let mx = 0, my = 0, tmx = 0, tmy = 0;
+addEventListener('pointermove', e => { tmx = e.clientX / innerWidth - .5; tmy = e.clientY / innerHeight - .5; });
+
+/* heart rate */
+/* ---------- moods: each one is a genre and a lighting scene ---------- */
+const MOODS = [
+  {n:'HOUSE', sub:'GOLDEN HOUR', c:'#f2b46b', bpm:121, swing:.06,
+   L:{tint:[1.1,.94,.78], lift:[.035,.015,0], sat:1.12, exp:1.05, glow:[1,.62,.28], lamp:1, xl:.45, sweep:.28, sweepC:[1,.7,.35], drift:1}},
+  {n:'TECHNO', sub:'RED ROOM', c:'#ff3d2e', bpm:132, swing:0, strobe:1,
+   L:{tint:[1.05,.48,.42], lift:[.02,0,0], sat:1.25, exp:.74, glow:[1,.12,.08], lamp:.15, xl:0, sweep:0, sweepC:[1,.2,.1], drift:1.35}},
+  {n:'HIP-HOP', sub:'VIOLET NIGHT', c:'#c99bff', bpm:92, swing:.13,
+   L:{tint:[.9,.72,1.1], lift:[.03,0,.06], sat:1.05, exp:.9, glow:[.85,.25,1], lamp:.45, xl:.15, sweep:.4, sweepC:[.6,.3,1], drift:.8}},
+  {n:'JAZZ', sub:'GREEN ROOM', c:'#5fd3a8', bpm:118, swing:0,
+   L:{tint:[.86,.98,.9], lift:[0,.03,.022], sat:.82, exp:.82, glow:[.2,.9,.62], lamp:1, xl:0, sweep:.22, sweepC:[1,.8,.5], drift:.65}},
+  {n:'GUGAK', sub:'OBANGSAEK', c:'#f0c75e', bpm:75, swing:0, steps:12,
+   cycle:[[.25,.45,1], [1,.18,.12], [1,.8,.2], [1,.97,.92], [.25,.85,.55]],
+   L:{tint:[1,.94,.84], lift:[.02,.012,0], sat:.92, exp:.9, glow:[.25,.45,1], lamp:.8, xl:.1, sweep:.32, sweepC:[.25,.45,1], drift:.75}},
+  {n:'LO-FI', sub:'BLUE HOUR', c:'#7fb0e6', bpm:72, swing:.22,
+   L:{tint:[.74,.86,1.08], lift:[0,.012,.045], sat:.62, exp:.8, glow:[.35,.55,1], lamp:.55, xl:0, sweep:.1, sweepC:[.4,.6,1], drift:.5}}
+];
+const lerpL = (o, tgt, k) => { for (const key in tgt){ const v = tgt[key]; if (Array.isArray(v)) v.forEach((x, i) => o[key][i] += (x - o[key][i]) * k); else o[key] += (v - o[key]) * k; } };
+const LC = JSON.parse(JSON.stringify(MOODS[0].L));
+let mi = 0, beatT = 0, pulse = 0, flash = 0, dip = 0;
+const moodEl = document.getElementById('mood'), moodT = document.getElementById('moodT'), subEl = document.getElementById('sub'), hintEl = document.getElementById('hint'), sndBtn = document.getElementById('snd');
+const bars = [...document.querySelectorAll('#eq i')];
+
+/* ---------- audio: a small drum machine + synths, one pattern per genre ---------- */
+let AC = null, master, analyser, noiseBuf, send, cur = null, on = false;
+const hits = [];
+const m2f = m => 440 * Math.pow(2, (m - 69) / 12);
+function initAudio(){
+  AC = new (window.AudioContext || window.webkitAudioContext)();
+  const comp = AC.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 4;
+  master = AC.createGain(); master.gain.value = .0001;
+  analyser = AC.createAnalyser(); analyser.fftSize = 64; analyser.smoothingTimeConstant = .7;
+  master.connect(comp); comp.connect(analyser); analyser.connect(AC.destination);
+  noiseBuf = AC.createBuffer(1, AC.sampleRate, AC.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  const dl = AC.createDelay(1), fb = AC.createGain(), wet = AC.createGain(), lp = AC.createBiquadFilter();
+  dl.delayTime.value = .27; fb.gain.value = .32; wet.gain.value = .22; lp.type = 'lowpass'; lp.frequency.value = 2500;
+  send = AC.createGain(); send.connect(dl); dl.connect(lp); lp.connect(fb); fb.connect(dl); lp.connect(wet); wet.connect(master);
+  setInterval(tick, 25);
+}
+function env(g, t, a, peak, dec){ g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(.0001, t + a + dec); }
+function kick(t, out, f0 = 150, f1 = 44, dec = .42, vol = 1){
+  const o = AC.createOscillator(), g = AC.createGain(); o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + .11);
+  env(g, t, .004, vol, dec); o.connect(g); g.connect(out); o.start(t); o.stop(t + dec + .05); hits.push(t);
+}
+function noise(t, out, type, freq, q, dec, vol, toSend = 0){
+  const n = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain(); n.buffer = noiseBuf; n.loop = true;
+  f.type = type; f.frequency.value = freq; f.Q.value = q; env(g, t, .002, vol, dec); n.connect(f); f.connect(g); g.connect(out);
+  if (toSend){ const s2 = AC.createGain(); s2.gain.value = toSend; g.connect(s2); s2.connect(send); }
+  n.start(t, Math.random() * .5); n.stop(t + dec + .05);
+}
+const hat = (t, out, vol = .1, dec = .035) => noise(t, out, 'highpass', 7500, .7, dec, vol);
+function snare(t, out, vol = .6){ noise(t, out, 'bandpass', 1800, .8, .17, vol * .8, .25); const o = AC.createOscillator(), g = AC.createGain(); o.type = 'triangle'; o.frequency.value = 190; env(g, t, .002, vol * .5, .09); o.connect(g); g.connect(out); o.start(t); o.stop(t + .15); }
+function clap(t, out, vol = .5){ [0, .011, .022].forEach(d => noise(t + d, out, 'bandpass', 1500, 1.2, .025, vol * .6)); noise(t + .03, out, 'bandpass', 1400, 1, .16, vol, .35); }
+function synth(t, out, m, dur, vol, {type = 'sawtooth', cut = 1800, q = 1, cutEnv = 0, a = .005, detune = 0, toSend = 0} = {}){
+  const g = AC.createGain(), f = AC.createBiquadFilter(); f.type = 'lowpass'; f.Q.value = q;
+  f.frequency.setValueAtTime(cut + cutEnv, t); f.frequency.exponentialRampToValueAtTime(Math.max(60, cut), t + Math.min(dur, .25));
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + a); g.gain.setValueAtTime(vol, t + Math.max(a, dur * .6)); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  const os = (detune ? [-detune, detune] : [0]).map(dt2 => { const o = AC.createOscillator(); o.type = type; o.frequency.value = m2f(m); o.detune.value = dt2; o.connect(f); o.start(t); o.stop(t + dur + .05); return o; });
+  f.connect(g); g.connect(out); if (toSend){ const s2 = AC.createGain(); s2.gain.value = toSend; g.connect(s2); s2.connect(send); }
+}
+function keys(t, out, m, dur, vol){ // electric-piano-ish
+  [[1, 1], [2, .18], [3, .05]].forEach(([h, v]) => { const o = AC.createOscillator(), g = AC.createGain(); o.frequency.value = m2f(m) * h; env(g, t, .006, vol * v, dur); o.connect(g); g.connect(out); o.start(t); o.stop(t + dur + .05); });
+}
+const crackle = (t, out) => { if (Math.random() < .5) noise(t + Math.random() * .1, out, 'highpass', 3000, .5, .004, .05 + Math.random() * .06); };
+const PAT = {
+  'HOUSE'(st, t, bar, o, sd){ // deep house: soft kick, shuffled shaker, deep bass, minor-9th chords
+    const i = bar % 4, roots = [45, 41, 38, 40], ch = [[57, 60, 64, 67, 71], [53, 57, 60, 64, 67], [50, 53, 57, 60, 64], [52, 55, 59, 62, 67]][i];
+    if (st % 4 === 0) kick(t, o, 120, 47, .45, .85);
+    if (st === 4 || st === 12) noise(t, o, 'bandpass', 2400, 1.4, .06, .28, .45);
+    if (st % 4 === 2) hat(t, o, .1, .18);
+    noise(t, o, 'highpass', 9000, .6, .02, st % 4 === 3 ? .05 : .025);
+    if (st === 3 || st === 6 || st === 10 || st === 14) synth(t, o, roots[i] + (st === 10 ? 7 : 0), sd * 1.8, .32, {type:'triangle', cut:380, cutEnv:260});
+    if (st === 0) ch.forEach(m => synth(t, o, m, sd * 16, .022, {type:'triangle', cut:700, a:.6, detune:7, toSend:.3}));
+    if (st === 2 || st === 7 || (st === 10 && bar % 2)) ch.forEach(m => keys(t, o, m, .55, .038));
+  },
+  'TECHNO'(st, t, bar, o, sd){
+    const acid = [36, 36, 48, 36, 39, 36, 46, 36, 36, 43, 36, 48, 39, 36, 41, 36];
+    if (st % 4 === 0) kick(t, o, 160, 42, .5, 1);
+    if (st % 4 === 2){ const r = AC.createOscillator(), g = AC.createGain(); r.frequency.value = 46; env(g, t, .02, .22, .22); r.connect(g); g.connect(o); r.start(t); r.stop(t + .3); }
+    hat(t, o, st % 2 ? .05 : .1, .03); if (st % 4 === 2) hat(t, o, .12, .2);
+    if (st === 4 || st === 12) clap(t, o, bar % 2 ? .45 : .3);
+    const cut = 300 + 1500 * (.5 + .5 * Math.sin(bar * .9 + st * .25));
+    synth(t, o, acid[st], sd * .85, .14, {type:'sawtooth', cut, q:15, cutEnv:cut * 1.5, toSend:.15});
+  },
+  'HIP-HOP'(st, t, bar, o, sd){ // 80s-90s old school: boom-bap drums, booming 808, jazzy bass, horn hits, scratches
+    const i = bar % 4, ch = [[50, 53, 57, 60], [50, 53, 57, 60], [48, 52, 55, 58], [45, 48, 52, 55]][i];
+    const bassLine = {0:38, 3:41, 6:43, 10:45, 12:43};
+    if (st === 0 || st === 7 || st === 10 || (bar % 2 && st === 3)){ kick(t, o, 115, 44, .32, 1); noise(t, o, 'bandpass', 3500, 1, .01, .25); }
+    if (st === 0 && i === 0) kick(t, o, 60, 40, 1.1, .55);            // long 808 boom at the top of each phrase
+    if (st === 4 || st === 12){ snare(t, o, .85); noise(t, o, 'bandpass', 900, .6, .25, .2, .5); }
+    if (st % 2 === 0) hat(t, o, st % 4 ? .07 : .11, .04);
+    if (st === 14 && bar % 2) hat(t, o, .12, .22);
+    if (bassLine[st] !== undefined) synth(t, o, bassLine[st] - (i === 2 ? 2 : i === 3 ? 5 : 0), sd * 2.2, .3, {type:'triangle', cut:650, cutEnv:900});
+    if (st === 0) ch.forEach(m => keys(t, o, m, 1.6, .035));
+    if (st === 0 && i === 3) [62, 65, 69].forEach(m => synth(t, o, m, .22, .06, {type:'sawtooth', cut:1300, cutEnv:1600, detune:10, toSend:.3})); // horn hit
+    if (i === 3 && (st === 12 || st === 14)){ // record scratch
+      const sc = AC.createOscillator(), f2 = AC.createBiquadFilter(), g2 = AC.createGain(); sc.type = 'sawtooth';
+      sc.frequency.setValueAtTime(260, t); sc.frequency.exponentialRampToValueAtTime(1100, t + .06); sc.frequency.exponentialRampToValueAtTime(220, t + .13);
+      f2.type = 'bandpass'; f2.frequency.value = 1400; f2.Q.value = 2; env(g2, t, .005, .12, .13); sc.connect(f2); f2.connect(g2); g2.connect(o); sc.start(t); sc.stop(t + .16);
+    }
+    crackle(t, o);
+  },
+  'JAZZ'(st, t, bar, o, sd){ // swing trio: ride, brushes, walking bass, piano comping on ii-V-I-VI
+    const i = bar % 4, sw = sd * .67;
+    const walk = [[38, 41, 45, 48], [43, 47, 50, 49], [36, 40, 43, 45], [45, 49, 52, 51]][i];
+    const voic = [[53, 57, 60, 64], [53, 59, 64, 65], [52, 55, 59, 62], [55, 58, 61, 64]][i];
+    if (st % 4 === 0){
+      noise(t, o, 'bandpass', 6200, 1.6, .38, .09);                  // ride
+      noise(t, o, 'bandpass', 2400, .5, .22, .045);                  // brush sweep
+      kick(t, o, 90, 45, .25, .22);                                  // feathered bass drum
+      synth(t, o, walk[st / 4], sd * 3.4, .34, {type:'triangle', cut:850, cutEnv:700});
+    }
+    if (st === 4 || st === 12) hat(t, o, .08, .03);                 // hi-hat foot on 2 and 4
+    if (st === 6 || st === 14) noise(t + sw, o, 'bandpass', 6200, 1.6, .2, .06);   // swung "a" of the ride
+    if (st === 6 || (st === 14 && bar % 2)) voic.forEach(m => keys(t + sw, o, m, .5, .042));
+    if (st === 10 && Math.random() < .5) noise(t + sw, o, 'bandpass', 1900, 1, .08, .1);  // snare comp
+    if ((i === 1 || i === 3) && st % 2 === 0 && Math.random() < .45){
+      const sc = [62, 64, 65, 67, 69, 71, 72, 74]; keys(t + (st % 4 === 2 ? sw : 0), o, sc[Math.floor(Math.random() * sc.length)], .35, .04);
+    }
+  },
+  'GUGAK'(st, t, bar, o, sd){ // modern gugak: jajinmori-style 12/8 janggu, buk, jing, kkwaenggwari, gayageum, daegeum over a soft sub
+    const tone = (f0, f1, dec, vol) => { const x = AC.createOscillator(), g = AC.createGain(); x.frequency.setValueAtTime(f0, t); x.frequency.exponentialRampToValueAtTime(f1, t + .08); env(g, t, .003, vol, dec); x.connect(g); g.connect(o); x.start(t); x.stop(t + dec + .05); };
+    const deok = () => { noise(t, o, 'bandpass', 2600, 2, .05, .28); tone(420, 330, .07, .12); };   // chae side
+    const kung = () => tone(150, 82, .32, .5);                                                     // gungpyeon side
+    const jt = {0:'D', 2:'K', 3:'G', 4:'K', 6:'G', 8:'K', 9:'G', 10:'K'}[st];
+    if (jt === 'D'){ deok(); kung(); } else if (jt === 'K') deok(); else if (jt === 'G') kung();
+    if (st === 0 || st === 6){ kick(t, o, 95, 42, .55, st ? .5 : .8); noise(t, o, 'lowpass', 300, .7, .12, .25); }   // buk + sub
+    if (st === 0 && bar % 2 === 0){                                                                // jing
+      [[1, .3], [2.27, .1], [4.1, .04]].forEach(([h, v]) => { const x = AC.createOscillator(), g = AC.createGain(); x.frequency.value = 108 * h; x.detune.value = (Math.random() - .5) * 8; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .06); g.gain.exponentialRampToValueAtTime(.0001, t + 3.2); x.connect(g); g.connect(o); x.start(t); x.stop(t + 3.3); });
+    }
+    if ([0, 2, 3, 5, 6, 8, 9, 11].includes(st)) noise(t, o, 'bandpass', 3900, 7, .09, st % 3 === 0 ? .14 : .06);  // kkwaenggwari
+    const sc = [52, 57, 59, 62, 64, 69, 71, 74], i = bar % 4;
+    const line = [[0, 3, 5, 4], [2, 4, 6, 5], [1, 3, 4, 2], [5, 4, 2, 1]][i];
+    if (st % 3 === 0){                                                                             // gayageum
+      const m = sc[line[st / 3]], g = AC.createGain(), f = AC.createBiquadFilter(), x = AC.createOscillator(), lfo = AC.createOscillator(), lg = AC.createGain();
+      x.type = 'sawtooth'; x.frequency.value = m2f(m); f.type = 'lowpass'; f.frequency.setValueAtTime(3200, t); f.frequency.exponentialRampToValueAtTime(500, t + .5);
+      lfo.frequency.value = 5.5; lg.gain.setValueAtTime(0, t); lg.gain.linearRampToValueAtTime(st === 9 ? 10 : 3, t + .5); lfo.connect(lg); lg.connect(x.detune);
+      env(g, t, .003, .09, 1.1); x.connect(f); f.connect(g); g.connect(o); const s2 = AC.createGain(); s2.gain.value = .3; g.connect(s2); s2.connect(send);
+      x.start(t); lfo.start(t); x.stop(t + 1.2); lfo.stop(t + 1.2);
+    }
+    if (st === 0 && bar % 2 === 1){                                                                // daegeum: long breathy tone with growing vibrato
+      const m = [69, 71, 74, 76][(bar >> 1) % 4], dur = sd * 22, x = AC.createOscillator(), g = AC.createGain(), lfo = AC.createOscillator(), lg = AC.createGain();
+      x.type = 'sine'; x.frequency.value = m2f(m); x.detune.setValueAtTime(-80, t); x.detune.linearRampToValueAtTime(0, t + .35);
+      lfo.frequency.value = 5; lg.gain.setValueAtTime(0, t); lg.gain.linearRampToValueAtTime(18, t + dur * .7); lfo.connect(lg); lg.connect(x.detune);
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.07, t + .4); g.gain.setValueAtTime(.07, t + dur * .75); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+      x.connect(g); g.connect(o); const s2 = AC.createGain(); s2.gain.value = .4; g.connect(s2); s2.connect(send);
+      x.start(t); lfo.start(t); x.stop(t + dur + .05); lfo.stop(t + dur + .05);
+      noise(t, o, 'bandpass', m2f(m) * 2, 4, dur * .8, .025);
+    }
+  },
+  'LO-FI'(st, t, bar, o, sd){
+    const ch = [[53, 57, 60, 64], [52, 55, 59, 62], [50, 53, 57, 60], [48, 52, 55, 59]][bar % 4];
+    if (st === 0 || st === 10) kick(t, o, 110, 42, .35, .65);
+    if (st === 4 || st === 12) noise(t, o, 'bandpass', 3200, 2, .05, .3, .3);
+    if (st % 2 === 0) hat(t, o, .045, .03);
+    if (st === 0) ch.forEach(m => synth(t, o, m, sd * 16, .03, {type:'triangle', cut:900, a:.5, detune:6, toSend:.5}));
+    if ((st === 6 || st === 14) && Math.random() < .6) keys(t, o, ch[Math.floor(Math.random() * 4)] + 12, 1.2, .045);
+    crackle(t, o);
+  }
+};
+function startGenre(i){
+  if (!AC) return;
+  const t = AC.currentTime, g = AC.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(1, t + .6); g.connect(master);
+  if (cur){ const old = cur.g; old.gain.cancelScheduledValues(t); old.gain.setValueAtTime(old.gain.value || .0001, t); old.gain.exponentialRampToValueAtTime(.0001, t + .5); setTimeout(() => old.disconnect(), 900); }
+  hits.length = 0; cur = {m:MOODS[i], g, st:0, bar:0, next:t + .08};
+}
+function tick(){
+  if (!cur) return; const sd = 60 / cur.m.bpm / 4;
+  while (cur.next < AC.currentTime + .12){
+    const t = cur.next + (cur.st % 2 ? sd * cur.m.swing : 0);
+    PAT[cur.m.n](cur.st, t, cur.bar, cur.g, sd);
+    if (++cur.st === (cur.m.steps || 16)){ cur.st = 0; cur.bar++; } cur.next += sd;
+  }
+}
+function setSound(v){
+  on = v; if (v && !AC) initAudio(); if (!AC) return;
+  if (AC.state === 'suspended') AC.resume();
+  const t = AC.currentTime; master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(Math.max(.0001, master.gain.value), t); master.gain.exponentialRampToValueAtTime(v ? .85 : .0001, t + .4);
+  if (v && !cur) startGenre(mi);
+  sndBtn.textContent = v ? '♪ SOUND ON' : '♪ SOUND OFF'; sndBtn.setAttribute('aria-pressed', v);
+}
+function setMood(i){
+  mi = i % MOODS.length; const m = MOODS[mi]; moodT.textContent = m.n; subEl.textContent = m.sub; moodEl.style.color = m.c; dip = 1;
+  if (on) startGenre(mi);
+  hintEl.textContent = '누를 때마다 다음 장르로 — 음악과 조명이 함께 바뀌어요';
+}
+el.addEventListener('click', () => { if (!on && !AC){ setSound(true); hintEl.textContent = '누를 때마다 다음 장르로 — 음악과 조명이 함께 바뀌어요'; } else setMood(mi + 1); });
+sndBtn.addEventListener('click', e => { e.stopPropagation(); setSound(!on); });
+const fbins = new Uint8Array(32);
+/* leaving the intro: fade the music out, then hand over to the homepage underneath (or go to it, if opened on its own) */
+function enterSite(hash){
+  if (AC){ try { master.gain.cancelScheduledValues(AC.currentTime); master.gain.setTargetAtTime(.0001, AC.currentTime, .15); setTimeout(() => AC.close(), 600); } catch (e) {} }
+  if (window.parent !== window) window.parent.postMessage({s2u:'enter', hash}, location.origin);
+  else location.href = '/' + (hash || '');
+}
+document.querySelectorAll('[data-enter]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); enterSite(a.dataset.enter); }));
+addEventListener('keydown', e => { if (e.key === 'Escape') enterSite(''); });
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+loadEl.style.opacity = 0; setTimeout(() => loadEl.remove(), 700);
+const clock = new T.Clock(); let t = 0, phase = 0, lastHud = 0;
+const SCAN = reduce ? .01 : 3.2;
+function frame(){
+  const dt = Math.min(.05, clock.getDelta()); t += dt;
+  const m = MOODS[mi], beat = 60 / m.bpm;
+  // beat: from the real kick drum when sound is on, otherwise from the tempo
+  if (AC && on){ while (hits.length && hits[0] <= AC.currentTime){ hits.shift(); pulse = 1; if (m.strobe) flash = 1; } }
+  else { beatT += dt; if (beatT > beat){ beatT -= beat; pulse = 1; if (m.strobe) flash = 1; } }
+  pulse *= Math.exp(-dt * 5); flash *= Math.exp(-dt * 16); dip *= Math.exp(-dt * 3.5);
+  if (m.cycle){ const barN = AC && on && cur ? cur.bar : Math.floor(t / (60 / m.bpm / 4 * (m.steps || 16))); const col = m.cycle[Math.floor(barN / 2) % m.cycle.length]; m.L.glow = col; m.L.sweepC = col; }
+  lerpL(LC, m.L, 1 - Math.exp(-dt * 2.2)); const f = LC.drift;
+  U.uPulse.value = .25 + pulse; U.uCol.value.set(...LC.glow); U.uTint.value.set(...LC.tint); U.uLift.value.set(...LC.lift);
+  U.uSat.value = LC.sat; U.uExp.value = LC.exp * (1 - .55 * dip) * (1 + pulse * .04); U.uFlash.value = flash * (m.strobe ? 1 : 0);
+  U.uLamp.value = LC.lamp; U.uXL.value = LC.xl; U.uSweep.value = LC.sweep * (.75 + pulse * .5); U.uSweepC.value.set(...LC.sweepC);
+  U.uSweepP.value.set(.5 + .34 * Math.sin(t * .55 * f), .22 + .06 * Math.sin(t * .9 * f));
+  // scan reveal on load
+  U.uR.value = t < SCAN ? 1.2 + (t / SCAN) ** 1.4 * 20 : 99;
+  // drift: a slow arc that speeds up a little with the heart rate
+  phase += dt * (reduce ? .03 : .11) * f;
+  mx += (tmx - mx) * dt * 2; my += (tmy - my) * dt * 2;
+  const yaw = Math.sin(phase) * .13 + mx * .08, pitch = Math.sin(phase * .7) * .03 - my * .04;
+  const dolly = R0 - .5 - Math.sin(phase * .5) * .45;
+  cam.position.set(pivot.x + Math.sin(yaw) * dolly, pivot.y + .48 + Math.sin(pitch) * dolly, pivot.z + Math.cos(yaw) * dolly);
+  cam.lookAt(pivot.x, pivot.y, pivot.z);
+  if (t - lastHud > .05){
+    if (AC && on){ analyser.getByteFrequencyData(fbins); bars.forEach((b, i) => b.style.height = (12 + 88 * fbins[1 + i * 3] / 255) + '%'); }
+    else bars.forEach((b, i) => b.style.height = (14 + 30 * pulse * Math.abs(Math.sin(i * 1.7 + t))) + '%');
+    lastHud = t;
+  }
+  renderer.render(scene, cam);
+  requestAnimationFrame(frame);
+}
+frame();
+})();
+</script>
+</body>
+</html>

@@ -1158,6 +1158,9 @@
 </style>
 </head>
 <body>
+<!-- 3D intro (intro/): sits over the homepage on the first visit of a session; ENTER fades it away and the homepage below is unchanged -->
+<div id="s2u-intro" style="position:fixed;inset:0;z-index:2147483000;background:#0c0c0d;transition:opacity .9s ease"><iframe src="intro/" title="S2:U Training Center 3D 인트로" allow="autoplay" style="border:0;width:100%;height:100%;display:block"></iframe></div>
+<script>(function(){var o=document.getElementById('s2u-intro'),skip=false;try{skip=sessionStorage.getItem('s2uIntro')==='seen'||location.hash.length>1}catch(e){}if(skip){o.parentNode.removeChild(o);return}var de=document.documentElement;de.style.overflow='hidden';function close(h){if(!o.parentNode)return;try{sessionStorage.setItem('s2uIntro','seen')}catch(e){}o.style.opacity='0';o.style.pointerEvents='none';de.style.overflow='';setTimeout(function(){if(o.parentNode)o.parentNode.removeChild(o)},950);if(h){var t=document.querySelector(h);if(t){history.replaceState(null,'',h);t.scrollIntoView({behavior:'smooth'})}}}window.addEventListener('message',function(e){if(e.origin===location.origin&&e.data&&e.data.s2u==='enter')close(e.data.hash)});document.addEventListener('keydown',function(e){if(e.key==='Escape')close()})})();</script>
 
   <div class="promo-bar">
     <span>SEOUL · PERFORMANCE CULTURE BRAND</span>
