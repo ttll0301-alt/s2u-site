@@ -51,8 +51,8 @@ nav a{padding:12px 0}
 <div id="hud">
 <p id="np">NOW PLAYING · DJ BOOTH</p>
 <p id="mood"><span id="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span id="moodT">HOUSE</span><span id="sub">GOLDEN HOUR</span></p>
-<p id="hint" aria-live="polite">화면을 누르면 음악이 켜져요 — 누를 때마다 장르와 조명이 함께 바뀌어요</p>
-<button id="snd" type="button" aria-pressed="false">♪ SOUND OFF</button>
+<p id="hint" aria-live="polite">누를 때마다 다음 장르로 — 음악과 조명이 함께 바뀌어요</p>
+<button id="snd" type="button" aria-pressed="true">♪ SOUND ON</button>
 </div>
 <a id="enter" href="/" data-enter="">ENTER S2:U →</a>
 
@@ -362,8 +362,15 @@ function setMood(i){
   if (on) startGenre(mi);
   hintEl.textContent = '누를 때마다 다음 장르로 — 음악과 조명이 함께 바뀌어요';
 }
-el.addEventListener('click', () => { if (!on && !AC){ setSound(true); hintEl.textContent = '누를 때마다 다음 장르로 — 음악과 조명이 함께 바뀌어요'; } else setMood(mi + 1); });
-sndBtn.addEventListener('click', e => { e.stopPropagation(); setSound(!on); });
+/* sound starts ON: plays at once where the browser allows it, otherwise on the visitor's first touch, click or key */
+setSound(true);
+let unlocked = AC && AC.state === 'running';
+const unlock = () => { if (AC && AC.state === 'suspended') AC.resume(); unlocked = true; ['pointerdown', 'keydown', 'touchstart'].forEach(ev => removeEventListener(ev, unlock, true)); };
+if (!unlocked) ['pointerdown', 'keydown', 'touchstart'].forEach(ev => addEventListener(ev, unlock, true));
+el.addEventListener('click', () => { if (wasLocked){ wasLocked = false; return; } setMood(mi + 1); });
+let wasLocked = !unlocked;
+if (wasLocked) addEventListener('pointerdown', () => { setTimeout(() => { wasLocked = false; }, 400); }, {once:true, capture:true});
+sndBtn.addEventListener('click', e => { e.stopPropagation(); if (wasLocked){ wasLocked = false; return; } setSound(!on); });
 const fbins = new Uint8Array(32);
 /* leaving the intro: fade the music out, then hand over to the homepage underneath (or go to it, if opened on its own) */
 function enterSite(hash){
