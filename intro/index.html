@@ -59,6 +59,13 @@ nav a{padding:12px 0}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
+/* iPhone: play as media, so the ring/silent switch doesn't mute the music */
+try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+/* phones allow sound only when a finger lifts (not when it lands); a tap during loading already unlocks it */
+const GESTURES = ['pointerup', 'touchend', 'click', 'keydown'];
+let earlyAC = null;
+const earlyTap = () => { if (!earlyAC) earlyAC = new (window.AudioContext || window.webkitAudioContext)(); if (earlyAC.state !== 'running') earlyAC.resume(); };
+GESTURES.forEach(ev => addEventListener(ev, earlyTap, true));
 (async () => {
 const T = THREE;
 const el = document.getElementById('stage');
@@ -208,7 +215,7 @@ let AC = null, master, analyser, noiseBuf, send, cur = null, on = false;
 const hits = [];
 const m2f = m => 440 * Math.pow(2, (m - 69) / 12);
 function initAudio(){
-  AC = new (window.AudioContext || window.webkitAudioContext)();
+  AC = earlyAC || new (window.AudioContext || window.webkitAudioContext)();
   const comp = AC.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 4;
   master = AC.createGain(); master.gain.value = .0001;
   analyser = AC.createAnalyser(); analyser.fftSize = 64; analyser.smoothingTimeConstant = .7;
@@ -359,27 +366,38 @@ function setSound(v){
   if (AC.state === 'suspended') AC.resume();
   const t = AC.currentTime; master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(Math.max(.0001, master.gain.value), t); master.gain.exponentialRampToValueAtTime(v ? .85 : .0001, t + .4);
   if (v && !cur) startGenre(mi);
-  sndBtn.textContent = v ? '♪ SOUND ON' : '♪ SOUND OFF'; sndBtn.setAttribute('aria-pressed', v);
+  paintSound();
+}
+const HINT = '누를 때마다 다음 장르로 — 음악과 조명이 함께 바뀌어요', HINT_LOCKED = '화면을 한 번 누르면 음악이 시작돼요';
+const locked = () => on && AC && AC.state !== 'running';
+function paintSound(){
+  sndBtn.textContent = !on ? '♪ SOUND OFF' : locked() ? '♪ TAP FOR SOUND' : '♪ SOUND ON'; sndBtn.setAttribute('aria-pressed', on && !locked());
+  hintEl.textContent = locked() ? HINT_LOCKED : HINT;
 }
 function setMood(i){
   mi = i % MOODS.length; const m = MOODS[mi]; moodT.textContent = m.n; subEl.textContent = m.sub; moodEl.style.color = m.c; dip = 1;
   if (on) startGenre(mi);
-  hintEl.textContent = '누를 때마다 다음 장르로 — 음악과 조명이 함께 바뀌어요';
+  paintSound();
 }
-/* sound starts ON: plays at once where the browser allows it, otherwise on the visitor's first touch, click or key */
+/* sound starts ON: plays at once where the browser allows it, otherwise on the visitor's first tap, click or key.
+   The listeners stay until the music is really running, so a failed try (e.g. a swipe) doesn't leave the page silent. */
+GESTURES.forEach(ev => removeEventListener(ev, earlyTap, true));
 setSound(true);
-let unlocked = AC && AC.state === 'running';
-const unlock = () => { if (AC && AC.state === 'suspended') AC.resume(); unlocked = true; ['pointerdown', 'keydown', 'touchstart'].forEach(ev => removeEventListener(ev, unlock, true)); };
-if (!unlocked) ['pointerdown', 'keydown', 'touchstart'].forEach(ev => addEventListener(ev, unlock, true));
-el.addEventListener('click', () => { if (wasLocked){ wasLocked = false; return; } setMood(mi + 1); });
-let wasLocked = !unlocked;
-if (wasLocked) addEventListener('pointerdown', () => { setTimeout(() => { wasLocked = false; }, 400); }, {once:true, capture:true});
-sndBtn.addEventListener('click', e => { e.stopPropagation(); if (wasLocked){ wasLocked = false; return; } setSound(!on); });
+let wasLocked = locked();
+const unlock = () => { if (locked()) AC.resume().then(paintSound); };
+GESTURES.forEach(ev => addEventListener(ev, unlock, true));
+AC.addEventListener('statechange', () => { if (AC.state === 'closed') return; paintSound(); if (AC.state === 'running') setTimeout(() => { wasLocked = false; }, 400); });
+setTimeout(() => { wasLocked = locked(); paintSound(); }, 300);
+/* the tap that starts the music doesn't also change the genre or switch the sound off */
+el.addEventListener('click', () => { if (wasLocked) return; setMood(mi + 1); });
+sndBtn.addEventListener('click', e => { e.stopPropagation(); if (wasLocked) return; setSound(!on); });
+/* quiet when the tab or phone is put away, back on return */
+document.addEventListener('visibilitychange', () => { if (AC.state === 'closed') return; if (document.hidden) AC.suspend(); else if (on) AC.resume().then(paintSound); });
 const fbins = new Uint8Array(32);
 /* leaving the intro: fade the music out, then hand over to the homepage underneath (or go to it, if opened on its own) */
 function enterSite(hash){
   if (AC){ try { master.gain.cancelScheduledValues(AC.currentTime); master.gain.setTargetAtTime(.0001, AC.currentTime, .15); setTimeout(() => AC.close(), 600); } catch (e) {} }
-  if (window.parent !== window) window.parent.postMessage({s2u:'enter', hash}, location.origin);
+  if (window.parent !== window) window.parent.postMessage({s2u:'enter', hash, sound:on}, location.origin);
   else location.href = '/' + (hash || '');
 }
 document.querySelectorAll('[data-enter]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); enterSite(a.dataset.enter); }));

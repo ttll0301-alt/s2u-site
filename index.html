@@ -2588,27 +2588,42 @@ ${pts}
     const VIDEO = 'uNw_a7HFwvg', LISTID = 'RDuNw_a7HFwvg';
     const snd = document.getElementById('mixSnd');
     if(!snd) return;
-    let player = null, muted = true;
+    let player = null, muted = true, want = false, check = 0;
     function paint(){
       snd.innerHTML = muted ? '&#9834;' : '&#10074;&#10074;';
       snd.setAttribute('aria-label', muted ? '음악 소리 켜기' : '음악 소리 끄기');
     }
+    // 휴대폰은 손가락을 '뗄 때'만 소리를 허용한다. 실제로 소리가 날 때까지 다음 터치에서 다시 시도한다.
+    const EV = ['pointerup','touchend','click','keydown'];
+    function arm(){ EV.forEach(function(ev){ document.addEventListener(ev, firstTouch, true); }); }
+    function off(){ EV.forEach(function(ev){ document.removeEventListener(ev, firstTouch, true); }); }
     function soundOn(){
+      want = true;
       if(!player) return;
       player.unMute(); player.setVolume(60); player.playVideo(); muted = false; paint();
+      clearTimeout(check);
+      check = setTimeout(function(){
+        if(!want) return;
+        const st = player.getPlayerState();
+        if(!player.isMuted() && (st === 1 || st === 3)){ off(); return; }
+        player.mute(); player.playVideo(); muted = true; paint(); arm();
+      }, 1800);
     }
-    function soundOff(){ if(player){ player.mute(); muted = true; paint(); } }
-    const EV = ['pointerdown','keydown','touchstart'];
-    function off(){ EV.forEach(function(ev){ document.removeEventListener(ev, firstTouch, true); }); }
-    function firstTouch(e){ if(e.target === snd || !player) return; off(); soundOn(); }
-    EV.forEach(function(ev){ document.addEventListener(ev, firstTouch, true); });
+    function soundOff(){ want = false; clearTimeout(check); if(player){ player.mute(); muted = true; paint(); } }
+    function firstTouch(e){ if(snd.contains(e.target)) return; soundOn(); }
+    arm();
     snd.addEventListener('click', function(){ off(); muted ? soundOn() : soundOff(); });
+    // 인트로에서 ENTER를 누르면 바로 이어서 재생 (인트로에서 소리를 껐으면 조용히 들어간다)
+    window.addEventListener('message', function(e){
+      if(e.origin !== location.origin || !e.data || e.data.s2u !== 'enter') return;
+      if(e.data.sound) soundOn(); else { off(); soundOff(); }
+    });
     window.onYouTubeIframeAPIReady = function(){
-      player = new YT.Player('mixPlayer', {
+      new YT.Player('mixPlayer', {
         videoId: VIDEO,
         playerVars: {list: LISTID, autoplay: 1, mute: 1, controls: 0, playsinline: 1, rel: 0, modestbranding: 1},
         events: {
-          onReady: function(e){ e.target.mute(); e.target.playVideo(); snd.hidden = false; snd._player = e.target; }
+          onReady: function(e){ player = e.target; player.mute(); player.playVideo(); snd.hidden = false; snd._player = player; if(want) soundOn(); }
         }
       });
     };
