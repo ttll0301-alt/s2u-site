@@ -395,6 +395,8 @@ def post(n, p):
     for _ in range(-len(vs) % 2 if len(vs) else 0):
         cells += '<div><span class="k">함께한 순간을 남겨주세요</span><p>세션 사진을 올릴 때 @s2useoul을 태그해 주세요.</p></div>'
     vblock = '<div class="block"><p class="eyebrow">COMMUNITY VOICES</p><div class="hair-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%%,280px),1fr))">%s</div></div>' % cells if vs else ""
+    mu = p.get("music")
+    music = '<div class="block"><p class="eyebrow">SESSION MUSIC</p><a class="case-next" style="margin-top:0" href="%s" target="_blank" rel="noopener"><span><small>SPOTIFY</small><b>%s</b></span><i aria-hidden="true">→</i></a></div>' % (e(mu["url"]), e(mu["title"])) if mu else ""
     meta = [("DATE", p["date"]), ("PLACE", p["place"]), ("WITH", p["with"]), ("PROGRAM", p["program"])]
     body = f"""<div class="glow">{top("S2:U JOURNAL")}
 <section class="case-hero wrap">
@@ -408,6 +410,7 @@ def post(n, p):
   <dl class="case-meta">{"".join("<div><dt>%s</dt><dd>%s</dd></div>" % (a, e(b)) for a, b in meta)}</dl>
   {qa}
   <div class="gallery">{"".join("<figure>%s<figcaption>%s</figcaption></figure>" % (img(g), e(g["cap"])) for g in p["gallery"])}</div>
+  {music}
   {vblock}
   <div class="block"><p class="eyebrow">FAQ</p>{faq(p["faq"])}</div>
   <a class="case-next" href="{post_url(nx)}"><span><small>NEXT JOURNAL →</small><b>{e(nx["title"])}</b></span><i aria-hidden="true">→</i></a>

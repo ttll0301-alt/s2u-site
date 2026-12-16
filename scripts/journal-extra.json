@@ -1,6 +1,9 @@
 {
   "_readme": "profile/index.html #sessions가 저널의 원본입니다. overrides: 소개서에 없는 값(인스타 링크·장소 등)을 제목 기준으로 채움. manual: 소개서에 없는 지난 FYF 기록.",
   "overrides": {
+    "숨결": {
+      "place": "RE:COV 송파"
+    },
     "RUNMATE CAMP · 1:1 RUNNING COACHING": {
       "ig": "https://www.instagram.com/reel/De1G8pwCA3L/",
       "place": "T팩토리 성수"
