@@ -1078,7 +1078,14 @@
   .case-media video{position:relative; z-index:1; width:100%; height:100%; object-fit:cover;}
   .case-embed{display:none; position:relative; z-index:3; border:0; background:#fff;
     width:min(400px, calc(100% - 32px)); height:min(720px, 82vh); margin:16px auto; border-radius:12px;}
-  .case-media.is-embed{aspect-ratio:auto;}
+  /* 영상은 자르거나 늘리지 않고 원래 비율로, 남는 자리는 같은 장면을 흐리게 깐다 */
+  .case-media.is-video{display:flex; align-items:center; justify-content:center;}
+  .case-media.is-video::before{background:rgba(12,12,13,0.5); -webkit-backdrop-filter:blur(26px); backdrop-filter:blur(26px);}
+  .case-media.is-video video{object-fit:contain;}
+  @media (max-width:760px){.case-media.is-tall{aspect-ratio:9/16;}}
+  /* 사진만 있는 기록: 빈 플레이어와 색 막을 걷고 사진을 그대로 보여준다 */
+  .case-media.is-photo video, .case-media.is-photo::before{display:none;}
+  .case-media.is-embed{aspect-ratio:auto; display:block;}
   .case-media.is-embed video, .case-media.is-embed .case-cover{display:none;}
   .case-media.is-embed .case-embed{display:block;}
   .case-body{max-width:1100px; margin:0 auto; padding:clamp(40px,6vw,84px) clamp(20px,5vw,56px) 120px;}
@@ -2857,6 +2864,10 @@ ${pts}
       media.style.backgroundImage = w.img ? 'url("' + w.img + '")' : '';
       media.style.backgroundSize = 'cover';
       media.style.backgroundPosition = 'center';
+      media.classList.toggle('is-video', !!w.v);
+      media.classList.toggle('is-photo', !!w.img && !w.v && !w.ig);
+      media.classList.remove('is-tall');
+      vid.style.maxWidth = vid.style.maxHeight = '';
       if(w.img && !w.v && !w.ig){
         vid.pause(); vid.removeAttribute('src');
         media.classList.remove('is-embed');
@@ -2871,7 +2882,13 @@ ${pts}
         media.classList.remove('is-embed');
         embed.removeAttribute('src');
         loadVideo(vid, w.v, function(ok){
-          if(ok){ cover.classList.add('hide'); vid.play().catch(function(){}); }
+          if(ok){
+            // 원본보다 1.5배 넘게 키우지 않는다 (작은 영상이 깨져 보이지 않도록)
+            vid.style.maxWidth = vid.videoWidth * 1.5 + 'px';
+            vid.style.maxHeight = vid.videoHeight * 1.5 + 'px';
+            media.classList.toggle('is-tall', vid.videoHeight > vid.videoWidth);
+            cover.classList.add('hide'); vid.play().catch(function(){});
+          }
         });
       }
       const ig = view.querySelector('#caseIg');
