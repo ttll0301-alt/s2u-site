@@ -446,6 +446,7 @@
   .partners{padding:clamp(48px,8vw,96px) clamp(20px,5vw,56px); border-top:1px solid var(--line);}
   .partners .p-eyebrow{font-family:'Bebas Neue',sans-serif; font-size:20px; letter-spacing:0.14em; color:var(--bone-dim); margin-bottom:28px;}
   .plogos{display:flex; flex-wrap:wrap; align-items:center; gap:clamp(20px,3.2vw,38px) clamp(28px,4.6vw,60px); font-size:clamp(14px,1.9vw,20px);}
+  .plogos .ptxt{font-size:1.05em; font-weight:700; letter-spacing:0.02em; color:var(--bone); opacity:0.9; line-height:1;}
   .plogos img{width:auto; max-width:100%; display:block; opacity:0.9;}
   .partners .p-cta{display:inline-block; margin-top:40px; padding:12px 20px; border:1px solid var(--line-strong); border-radius:999px; font-size:15px; font-weight:600; color:var(--bone);}
   .partners .p-cta:hover{border-color:var(--bone);}
@@ -1279,7 +1280,7 @@
 
       <div class="ch-head">ONE IP · FOUR CHANNELS</div>
       <div class="ch-grid">
-        <div class="ch-card now"><span class="ch-when">NOW</span><div class="ch-name">BRAND SESSION</div><p class="ch-desc">브랜드와 함께 S2:U 프로그램으로 세션을 기획하고 운영합니다. MOVV, SK텔레콤, GORUCK, GARMIN 등.</p></div>
+        <div class="ch-card now"><span class="ch-when">NOW</span><div class="ch-name">BRAND SESSION</div><p class="ch-desc">브랜드와 함께 S2:U 프로그램으로 세션을 기획하고 운영합니다. MOVV, SK텔레콤, GORUCK, 글로벌 스포츠 브랜드 등.</p></div>
         <div class="ch-card now"><span class="ch-when">NOW</span><div class="ch-name">COMMUNITY SESSION</div><p class="ch-desc"><b>FYF</b> · Find Your Flow 커뮤니티와 함께하는 정기 세션. 일일권·정기권으로 참여합니다.</p><p class="ch-desc"><b>M:M</b> · Movement Meets Movement. 월스와일 무브먼트와 함께 운영하는 무브먼트 컬처 커뮤니티의 정규 세션.</p></div>
         <div class="ch-card"><span class="ch-when">2026.12 – 2027.03</span><div class="ch-name">TRAINING CENTER</div><p class="ch-desc">S2:U 프로그램이 매일 돌아가는 첫 트레이닝 센터가 문을 엽니다.</p></div>
         <div class="ch-card"><span class="ch-when">NEXT</span><div class="ch-name">PRODUCT</div><p class="ch-desc">Coming soon.</p></div>
@@ -1391,7 +1392,7 @@
         <div class="gpx-row" id="gpxRow">
           <div class="gpx-txt">
             <b>코스를 시계로 가져가기</b>
-            <span>GPX 파일로 내려받아 가민·순토·코로스 또는 스트라바에 올리면 그대로 따라 달릴 수 있어요.</span>
+            <span>GPX 파일로 내려받아 쓰시는 GPS 워치 앱이나 스트라바에 올리면 그대로 따라 달릴 수 있어요.</span>
           </div>
           <button class="gpx-btn" id="gpxBtn" type="button">GPX 내려받기</button>
         </div>
@@ -1500,8 +1501,8 @@
           <div class="perk-card">
             <div class="perk-n">01</div>
             <div class="perk-t">오늘의 운동량</div>
-            <div class="perk-src">GARMIN API 연동</div>
-            <div class="perk-d">심박 구간, 소모 칼로리, 운동 부하와 회복 시간을 가민에서 그대로 가져옵니다. 주 단위로 쌓이면 신체 변화 추이가 그래프로 남습니다.</div>
+            <div class="perk-src">GPS 워치 연동</div>
+            <div class="perk-d">심박 구간, 소모 칼로리, 운동 부하와 회복 시간을 GPS 워치에서 그대로 가져옵니다. 주 단위로 쌓이면 신체 변화 추이가 그래프로 남습니다.</div>
           </div>
           <div class="perk-card">
             <div class="perk-n">02</div>
@@ -1516,7 +1517,7 @@
             <div class="perk-d">그날의 데이터를 기준으로, S2:U 프로그램에서 뽑은 추천 운동 1회분을 보냅니다. 집에서 그대로 따라 할 수 있는 구성입니다.</div>
           </div>
         </div>
-        <p class="perk-note"><b>회원가입 시 프로필 사진 등록이 필수입니다.</b> 얼굴인식 매칭에만 사용되며, 사진 발송 외의 용도로는 쓰이지 않습니다. 가민 계정 연동은 선택이지만, 연동하지 않으면 운동량 데이터는 비어 있게 됩니다.</p>
+        <p class="perk-note"><b>회원가입 시 프로필 사진 등록이 필수입니다.</b> 얼굴인식 매칭에만 사용되며, 사진 발송 외의 용도로는 쓰이지 않습니다. GPS 워치 계정 연동은 선택이지만, 연동하지 않으면 운동량 데이터는 비어 있게 됩니다.</p>
       </div>
 
       <div class="rt" id="routine">
@@ -1554,7 +1555,7 @@
           </div>
           <ul class="rt-incl">
             <li>기간 내내 매 세션 루틴 영상과 순서표 발송</li>
-            <li>가민 데이터 기준으로 강도 자동 조정</li>
+            <li>GPS 워치 데이터 기준으로 강도 자동 조정</li>
             <li>주간 진행 리포트 (완료율 · 부하 추이)</li>
             <li>오프라인 세션 참여 시 루틴과 연결해 기록</li>
           </ul>
@@ -1757,7 +1758,7 @@
       <img src="profile/media/partners/posco.png?v=6" alt="POSCO" style="height:1.3em" loading="lazy">
       <img src="profile/media/partners/skt.png?v=6" alt="SK텔레콤" style="height:1.7em" loading="lazy">
       <img src="profile/media/partners/musinsa.png?v=6" alt="MUSINSA" style="height:1.15em" loading="lazy">
-      <img src="profile/media/partners/garmin.png?v=6" alt="GARMIN" style="height:0.85em" loading="lazy">
+      <span class="ptxt">글로벌 스포츠 브랜드</span>
       <img src="profile/media/partners/oursymbol.png?v=6" alt="OUR SYMBOL" style="height:2.6em" loading="lazy">
       <img src="profile/media/partners/goruck.png?v=6" alt="GORUCK" style="height:0.8em" loading="lazy">
       <img src="profile/media/partners/stick.png?v=6" alt="STICK MOBILITY" style="height:1.0em" loading="lazy">
@@ -1931,9 +1932,9 @@
         {part:'MAIN TIME', dj:'UNGKIM', time:'20:00 – 22:30', genre:'Tech House / Bass House / House & All-Kind', link:'https://on.soundcloud.com/e6iOuoS1skqxvTxS9C', linkLabel:'SoundCloud mix'},
       ]},
     {cat:'collab', date:'2026.11.14', title:'MBN MARATHON · SHAKEOUT RUN', desc:'MBN 마라톤을 앞두고 함께 달린 쉐이크아웃 런입니다. 가볍게 몸을 깨운 뒤, 브레스워크와 아로마로 움직임과 회복을 잇는 시간을 가졌습니다.', with:'MBN MARATHON × S2:U · ONDO AROMA', letter:'M', participants:0, cover:'profile/media/s/mbn-shakeout-1.jpg', video:'profile/media/s2u-mbn-shakeout.mp4'},
-    {cat:'collab', date:'2026.11.10', title:'GARMIN ACTIVE:RUN · 판교 나이트 런', desc:'현대백화점 판교점에서 열린 가민 러닝 세션입니다. 도심을 함께 달리며 움직임의 즐거움을 나누고, 러닝으로 서로의 에너지를 연결했습니다.', with:'GARMIN × 현대백화점 판교점', letter:'G', participants:0, cover:'profile/media/s/garmin-pangyo-1.jpg', video:'profile/media/s2u-garmin-pangyo.mp4'},
-    {cat:'collab', date:'2026.10.31', title:'MUSINSA RUN · 가민 커뮤니티 세션', desc:'무신사 런 매장에서 출발해 함께 달리고, 스틱 모빌리티와 브레스워크로 회복한 뒤 매장으로 돌아오는 러닝 커뮤니티 세션입니다.', with:'MUSINSA RUN × GARMIN', letter:'M', participants:0, cover:'profile/media/s/musinsa-1.jpg'},
-    {cat:'collab', date:'2026.07.17', title:'ITAEWON COMMUNITY RUN', desc:'가민 플래그십 스토어 이태원의 그랜드 오프닝 위크 첫 러닝입니다. 스토어에서 출발해 이태원 거리를 함께 달리며 새 공간의 시작을 열었습니다.', with:'GARMIN FLAGSHIP STORE ITAEWON · RUN PM', letter:'G', participants:0, cover:'profile/media/s/garmin-1.jpg'},
+    {cat:'collab', date:'2026.11.10', title:'ACTIVE:RUN · 판교 나이트 런', desc:'현대백화점 판교점에서 열린 글로벌 스포츠 브랜드 러닝 세션입니다. 도심을 함께 달리며 움직임의 즐거움을 나누고, 러닝으로 서로의 에너지를 연결했습니다.', with:'글로벌 스포츠 브랜드 × 현대백화점 판교점', letter:'G', participants:0, cover:'profile/media/s/garmin-pangyo-1.jpg', video:'profile/media/s2u-garmin-pangyo.mp4'},
+    {cat:'collab', date:'2026.10.31', title:'MUSINSA RUN · 커뮤니티 세션', desc:'무신사 런 매장에서 출발해 함께 달리고, 스틱 모빌리티와 브레스워크로 회복한 뒤 매장으로 돌아오는 러닝 커뮤니티 세션입니다.', with:'MUSINSA RUN × 글로벌 스포츠 브랜드', letter:'M', participants:0, cover:'profile/media/s/musinsa-1.jpg'},
+    {cat:'collab', date:'2026.07.17', title:'ITAEWON COMMUNITY RUN', desc:'글로벌 스포츠 브랜드 플래그십 스토어 이태원의 그랜드 오프닝 위크 첫 러닝입니다. 스토어에서 출발해 이태원 거리를 함께 달리며 새 공간의 시작을 열었습니다.', with:'글로벌 스포츠 브랜드 플래그십 스토어 이태원 · RUN PM', letter:'G', participants:0, cover:'profile/media/s/garmin-1.jpg'},
     {cat:'collab', date:'2026.01.12', title:'BANDITRUNNING TRIAL SESSION', desc:'뉴욕 러닝 브랜드 밴디트의 국내 트라이얼 세션입니다. 한겨울 아침, 러닝 크루들과 함께 제품을 입고 달렸습니다.', with:'BANDIT · ONYOURMARK · DOWNBEAT RUNNING', letter:'B', participants:0, cover:'profile/media/s/bandit-1.jpg'},
     {cat:'collab', date:'2026.10.20', title:'RUNMATE CAMP · 1:1 RUNNING COACHING', desc:'SK텔레콤 런메이트 캠프에서 프라이빗 세션과 1:1 러닝 코칭을 맡았습니다. 피지컬 테스트와 AI 러닝 분석으로 자세·착지·리듬을 확인하고, S2:U 코치진이 11일간 1:1 코칭을 이어갑니다.', with:'S2:U × SK TELECOM · T팩토리 성수', letter:'S', participants:0, cover:'profile/media/s2u-skt-runmate.jpg', video:'profile/media/s2u-skt-runmate.mp4'},
     {cat:'collab', date:'2026.10.19', title:"RUNNER'S HOUSE · MOVV URBAN 5K RUN", desc:'MOVV와 S2:U의 첫 번째 어반 러닝 세션입니다. 발과 발목을 중심으로 몸을 준비하고, MOVV 러닝화를 신고 도심 속 5km를 함께 달린 뒤 더샵갤러리의 리커버리 시설에서 회복까지 이어갔습니다.', with:'MOVV × THE SHARP GALLERY', letter:'M', participants:0, cover:'profile/media/s/movv-1.jpg', video:'profile/media/s2u-movv.mp4'},
@@ -1945,7 +1946,7 @@
     {cat:'collab', date:'2026.08', title:'Nothing Running Trial', desc:'테크 브랜드 nothing.kr과 함께한 러닝 트라이얼 세션. eyesmag, wellness mate와 공동 기획.', with:'nothing.kr · eyesmag · wellness mate', letter:'N', participants:16, cover:'profile/media/s2u-nothing-trial.jpg', video:'profile/media/s2u-nothing-trial.mp4'},
     {cat:'collab', date:'2026.07', title:'FYF × PAPER SEOUL', desc:'페이퍼서울과 함께한 미니록스(MINIROX) 협업 세션.', with:'PAPER SEOUL', letter:'P', participants:10, cover:'profile/media/s2u-paperseoul-minirox.jpg', video:'profile/media/s2u-paperseoul-minirox.mp4'},
     {cat:'collab', date:'2026.07', title:'BALANSA × ONYOURMARK', desc:'부산 베이스의 스트릿 브랜드 발란사와 온유어마크의 협업 티셔츠 런칭과 함께한 세션.', with:'BALANSA · ONYOURMARK', letter:'B', participants:14, cover:'fyf-balansa-tee.jpg', video:'fyf-balansa-tee.mp4'},
-    {cat:'own', date:'2026.11', title:'M:M · Hiking & Recovery', desc:'M:M(Movement Meets Movement) 정규 세션의 시작. 월스와일 무브먼트 서촌 플래그십을 거점으로 인왕산 하이킹, 감각 명상과 브레스워크 리커버리까지 진행했습니다.', with:'Worthwhile Movement · Garmin · Sierra Designs · FORM FLUX', letter:'M:M', participants:0, cover:'profile/media/s/mm-2.jpg'},
+    {cat:'own', date:'2026.11', title:'M:M · Hiking & Recovery', desc:'M:M(Movement Meets Movement) 정규 세션의 시작. 월스와일 무브먼트 서촌 플래그십을 거점으로 인왕산 하이킹, 감각 명상과 브레스워크 리커버리까지 진행했습니다.', with:'Worthwhile Movement · 글로벌 스포츠 브랜드 · Sierra Designs · FORM FLUX', letter:'M:M', participants:0, cover:'profile/media/s/mm-2.jpg'},
     {cat:'own', date:'2026.07', title:'Sunday Morning', desc:'yoaakim과 함께한 커뮤니티 러닝 세션. 흐름을 찾아가는 일요일 아침.', with:'FYF Community', letter:'S', participants:20, cover:'fyf-sunday-yoaakim-1.jpg', video:'fyf-sunday-yoaakim-1.mp4'},
     {cat:'own', date:'2026.06', title:'21일간의 도전', desc:'Find Your Flow와 함께한 21일 프로젝트의 마무리.', with:'FYF Community', letter:'21', participants:35, cover:'fyf-21day-challenge.jpg', video:'fyf-21day-challenge.mp4'},
     {cat:'own', date:'2026.06', title:'애니멀 플로우', desc:'동물의 움직임에서 영감을 받아 인간 본연의 기능과 감각을 회복하는 트레이닝 세션.', with:'S2:U', letter:'A', participants:9, cover:'fyf-animal-flow.jpg', video:'fyf-animal-flow.mp4'},
@@ -2260,7 +2261,7 @@ ${pts}
     a.download = `s2u-${lastRoute.km}km-${new Date().toISOString().slice(0,10)}.gpx`;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    showToast('GPX 파일을 내려받았어요 — 가민 커넥트나 스트라바에 올려보세요');
+    showToast('GPX 파일을 내려받았어요 — GPS 워치 앱이나 스트라바에 올려보세요');
   });
 
   // ---------- CHALLENGE: distance pick + QR verification code + leaderboard ----------
@@ -2320,9 +2321,9 @@ ${pts}
   renderChallenge(challengeDist);
 
   const photoSessions = [
-    {date:'2026.08.15', title:'S2: MOVE BETTER CLASS', loc:'Garmin Brand Shop Itaewon', desc:'발에서 시작해 코어까지 — Animal Flow 기반 모빌리티 & 코어 클래스.', participants:14, instructor:'임창현', osymUrl:null, sent:true},
-    {date:'2026.08.12', title:'S2: 심쿵', loc:'Garmin Brand Shop Itaewon', desc:'S2:U 정규 프로그램.', participants:12, instructor:'한수현', osymUrl:null, sent:true},
-    {date:'2026.08.08', title:'Garmin × S2:U CrossFit', loc:'Garmin Brand Shop Itaewon B2', desc:'가민 브랜드샵 이태원 B2에서 진행한 크로스핏 세션.', participants:18, instructor:'S2:U 코치진', osymUrl:null, sent:false},
+    {date:'2026.08.15', title:'S2: MOVE BETTER CLASS', loc:'글로벌 스포츠 브랜드 이태원 스토어', desc:'발에서 시작해 코어까지 — Animal Flow 기반 모빌리티 & 코어 클래스.', participants:14, instructor:'임창현', osymUrl:null, sent:true},
+    {date:'2026.08.12', title:'S2: 심쿵', loc:'글로벌 스포츠 브랜드 이태원 스토어', desc:'S2:U 정규 프로그램.', participants:12, instructor:'한수현', osymUrl:null, sent:true},
+    {date:'2026.08.08', title:'글로벌 스포츠 브랜드 × S2:U CrossFit', loc:'글로벌 스포츠 브랜드 이태원 스토어 B2', desc:'글로벌 스포츠 브랜드 이태원 스토어 B2에서 진행한 크로스핏 세션.', participants:18, instructor:'S2:U 코치진', osymUrl:null, sent:false},
   ];
   const photoList = document.getElementById('photoList');
   photoList.innerHTML = photoSessions.map((s, i) => `
@@ -2673,18 +2674,18 @@ ${pts}
        d:'쉐이크아웃 런 · 브레스워크',
        long:'MBN 마라톤을 앞두고 함께 달린 쉐이크아웃 런입니다. 가볍게 몸을 깨운 뒤, 브레스워크와 아로마로 움직임과 회복을 잇는 시간을 가졌습니다.'},
 
-      {v:'profile/media/s2u-garmin-pangyo.mp4', img:'profile/media/s/garmin-pangyo-1.jpg', cat:'MOVEMENT', t:'GARMIN ACTIVE:RUN · 판교 나이트 런', date:'2026.11.10', place:'',
-       w:'GARMIN × 현대백화점 판교점', ig:'',
+      {v:'profile/media/s2u-garmin-pangyo.mp4', img:'profile/media/s/garmin-pangyo-1.jpg', cat:'MOVEMENT', t:'ACTIVE:RUN · 판교 나이트 런', date:'2026.11.10', place:'',
+       w:'글로벌 스포츠 브랜드 × 현대백화점 판교점', ig:'',
        d:'프로그램 구성 · 기획 · 현장 운영',
-       long:'현대백화점 판교점에서 열린 가민 러닝 세션입니다. 도심을 함께 달리며 움직임의 즐거움을 나누고, 러닝으로 서로의 에너지를 연결했습니다.'},
+       long:'현대백화점 판교점에서 열린 글로벌 스포츠 브랜드 러닝 세션입니다. 도심을 함께 달리며 움직임의 즐거움을 나누고, 러닝으로 서로의 에너지를 연결했습니다.'},
 
       {v:'', img:'profile/media/s/mm-2.jpg', cat:'MOVEMENT · RECOVERY', t:'M:M · HIKING & RECOVERY', date:'2026.11', place:'',
-       w:'WORTHWHILE MOVEMENT · GARMIN · SIERRA DESIGNS · FORM FLUX', ig:'',
+       w:'WORTHWHILE MOVEMENT · 글로벌 스포츠 브랜드 · SIERRA DESIGNS · FORM FLUX', ig:'',
        d:'서촌 플래그십 집결 → 워밍업 → 인왕산 하이킹 · 감각 명상 · 브레스워크 리커버리',
        long:'M:M(Movement Meets Movement)은 월스와일 무브먼트와 S2:U가 함께 운영하는 무브먼트 컬처 커뮤니티의 정규 세션입니다. 첫 회는 서촌 플래그십 스토어에서 출발해 인왕산을 오르고, 감각 명상과 브레스워크로 회복까지 이어갔습니다.'},
 
-      {v:'', img:'profile/media/s/musinsa-1.jpg', cat:'MOVEMENT · RECOVERY', t:'MUSINSA RUN · 가민 커뮤니티 세션', date:'2026.10.31', place:'',
-       w:'MUSINSA RUN × GARMIN', ig:'',
+      {v:'', img:'profile/media/s/musinsa-1.jpg', cat:'MOVEMENT · RECOVERY', t:'MUSINSA RUN · 커뮤니티 세션', date:'2026.10.31', place:'',
+       w:'MUSINSA RUN × 글로벌 스포츠 브랜드', ig:'',
        d:'커뮤니티 러닝 · 스틱 모빌리티',
        long:'무신사 런 매장에서 출발해 함께 달리고, 스틱 모빌리티와 브레스워크로 회복한 뒤 매장으로 돌아오는 러닝 커뮤니티 세션입니다.'},
 
@@ -2724,9 +2725,9 @@ ${pts}
        long:'해가 진 뒤 헤드램프를 켜고 달린 세션입니다. 노스페이스와 함께했습니다.'},
 
       {v:'', img:'profile/media/s/garmin-1.jpg', cat:'MOVEMENT', t:'ITAEWON COMMUNITY RUN', date:'2026.07.17', place:'이태원',
-       w:'GARMIN FLAGSHIP STORE ITAEWON · RUN PM', ig:'https://www.instagram.com/reel/Da5OSyCggqE/',
+       w:'글로벌 스포츠 브랜드 플래그십 스토어 이태원 · RUN PM', ig:'https://www.instagram.com/reel/Da5OSyCggqE/',
        d:'오프닝 위크 커뮤니티 런 기획 · 운영 · SCR 라디오 디제잉',
-       long:'가민 플래그십 스토어 이태원의 그랜드 오프닝 위크 첫 러닝입니다. 스토어에서 출발해 이태원 거리를 함께 달리며 새 공간의 시작을 열었습니다.'},
+       long:'글로벌 스포츠 브랜드 플래그십 스토어 이태원의 그랜드 오프닝 위크 첫 러닝입니다. 스토어에서 출발해 이태원 거리를 함께 달리며 새 공간의 시작을 열었습니다.'},
 
       {v:'', img:'', cat:'BRAND COLLAB', t:'WORLD CUP RUNNING SESSION', date:'2026.06.23', place:'',
        w:'OVER THE PITCH · ONYOURMARK · A RUNNING CLUB · PUMA', ig:'https://www.instagram.com/reel/DZ6fHCERy_E/',
@@ -3339,7 +3340,7 @@ ${pts}
     let W = 0, H = 0, buf = [], acc = 0, phase = 0, last = 0, t0 = 0;
     let boost = 0, lastX = null, lastY = null, beatScale = 1, drift = 0, driftV = 0;
 
-    // 가민 심박 존 램프: 파랑 → 초록 → 주황 → 빨강
+    // 심박 존 램프: 파랑 → 초록 → 주황 → 빨강
     const STOPS = [[0,[43,108,176]], [0.34,[53,160,106]], [0.66,[232,163,61]], [1,[255,61,46]]];
     function zone(i){
       i = Math.max(0, Math.min(1, i));

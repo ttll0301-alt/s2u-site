@@ -149,6 +149,13 @@ def build():
     return dated + [e for e in entries if not e["date"]]
 
 
+def public(s):
+    """홈페이지에는 이 파트너의 실명을 쓰지 않는다. 소개서 원문은 그대로 둔다."""
+    s = re.sub(r"GARMIN (?=ACTIVE:RUN)|가민 (?=커뮤니티 세션)", "", s)
+    s = re.sub(r"GARMIN FLAGSHIP STORE ITAEWON", "글로벌 스포츠 브랜드 플래그십 스토어 이태원", s)
+    return re.sub(r"garmin|가민", "글로벌 스포츠 브랜드", s, flags=re.I)
+
+
 def js(s):
     return "'" + str(s).replace("\\", "\\\\").replace("'", "\\'").replace("\n", " ") + "'"
 
@@ -161,7 +168,7 @@ def render(entries):
             "       w:%s, ig:%s,\n"
             "       d:%s,\n"
             "       long:%s}"
-            % tuple(js(e[k]) for k in ("v", "img", "cat", "t", "date", "place", "w", "ig", "d", "long"))
+            % tuple(js(e[k] if k in ("v", "img", "ig") else public(e[k])) for k in ("v", "img", "cat", "t", "date", "place", "w", "ig", "d", "long"))
         )
     return ",\n\n".join(out)
 
