@@ -12,4 +12,5 @@ insert into rsvp_registrations (event_id, name, phone, phone_norm, token, rsvp, 
   ('10000000-0000-0000-0000-000000000001', '김시험', '010-0000-0002', '01000000002', repeat('b', 64), 'attending', true, 'held', now(), 'not_required'),
   ('10000000-0000-0000-0000-000000000001', '박대기', '010-0000-0003', '01000000003', repeat('c', 64), 'attending', true, 'waitlist', now(), 'not_required'),
   ('10000000-0000-0000-0000-000000000002', '이다른', '010-0000-0004', '01000000004', repeat('d', 64), 'attending', true, 'held', now(), 'verified'),
-  ('10000000-0000-0000-0000-000000000002', '최미납', '010-0000-0005', '01000000005', repeat('e', 64), 'attending', true, 'held', now(), 'pending');
+  ('10000000-0000-0000-0000-000000000002', '최미납', '010-0000-0005', '01000000005', repeat('e', 64), 'attending', true, 'held', now(), 'pending'),
+  ('10000000-0000-0000-0000-000000000001', '정오타', '010-0000-0006', '01000000006', repeat('f', 64), 'attending', true, 'held', now(), 'not_required');

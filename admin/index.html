@@ -56,7 +56,7 @@
   .note{border-left:3px solid var(--warn); background:rgba(255,207,92,.07); padding:10px 14px; border-radius:0 8px 8px 0; margin:12px 0; font-size:13px;}
   .note.red{border-left-color:var(--red); background:rgba(255,61,46,.07);}
   .toast{position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:var(--bone); color:var(--off-black); padding:11px 20px; border-radius:999px; font-weight:700; z-index:200; display:none; max-width:90vw;}
-  dialog{background:var(--black-2); color:var(--bone); border:1px solid var(--line2); border-radius:14px; padding:22px; width:min(440px,92vw); word-break:keep-all;}
+  dialog{margin:auto; background:var(--black-2); color:var(--bone); border:1px solid var(--line2); border-radius:14px; padding:22px; width:min(440px,92vw); word-break:keep-all;}
   dialog::backdrop{background:rgba(0,0,0,.7);}
   pre.sms{white-space:pre-wrap; background:#000; border:1px solid var(--line); border-radius:10px; padding:12px; font-family:inherit; font-size:13px; margin-top:8px;}
   .hidden{display:none !important;}
@@ -112,7 +112,7 @@
   const FLAG = { name_mismatch:'입금자명 불일치', short:'금액 부족', duplicate:'중복 입금', other:'기타' };
   const KINDS = { invite:'초대', received:'신청 접수 안내', waitlist:'대기자 안내', promoted:'대기→자리 안내', confirmed:'참여 확정 안내', unpaid:'미입금 안내' };
   const OUT = { queued:['예약','warn'], sending:['발송 중','warn'], sent:['업체 접수 (수신 보장 아님)','ok'], test_logged:['테스트 기록 (미발송)',''], skipped:['건너뜀',''], failed:['실패','bad'], cancelled:['취소',''] };
-  const AUDIT = { apply:'신청', update:'신청 수정', decline:'불참', host_add:'호스트 등록', host_cancel:'호스트 취소', payment_claimed:'입금 확인 요청', payment_verified:'입금 확인', payment_flag:'입금 확인 필요 표시', payment_unverified:'입금 확인 취소', fee_waived:'참가비 면제', fee_waive_cancelled:'면제 취소', invite_enqueued:'초대 문자 예약', sms_manual_enqueue:'문자 수동 발송 예약', sms_retry:'문자 재시도', sms_live_on:'실발송 켜짐', host_expire:'운영자 만료 처리', payment_auto:'결제 연동 입금 기록', sms_live_off:'실발송 꺼짐', event_clone:'행사 복제', otp_issued:'체크인 인증번호 요청', device_registered:'체크인 폰 등록', device_reset:'체크인 폰 등록 초기화', checkin_entry:'입장 체크인', checkin_goods:'물품 수령' };
+  const AUDIT = { apply:'신청', update:'신청 수정', decline:'불참', host_add:'호스트 등록', host_cancel:'호스트 취소', payment_claimed:'입금 확인 요청', payment_verified:'입금 확인', payment_flag:'입금 확인 필요 표시', payment_unverified:'입금 확인 취소', fee_waived:'참가비 면제', fee_waive_cancelled:'면제 취소', invite_enqueued:'초대 문자 예약', sms_manual_enqueue:'문자 수동 발송 예약', sms_retry:'문자 재시도', sms_live_on:'실발송 켜짐', host_expire:'운영자 만료 처리', payment_auto:'결제 연동 입금 기록', sms_live_off:'실발송 꺼짐', event_clone:'행사 복제', otp_issued:'체크인 인증번호 요청', device_registered:'체크인 폰 등록', device_reset:'체크인 폰 등록 초기화', name_fixed:'이름 수정', checkin_entry:'입장 체크인', checkin_goods:'물품 수령' };
 
   let sb, me, events = [], ev = null, regs = [], outbox = [], audit = [], tab = 'status', filter = 'all', q = '';
 
@@ -242,7 +242,7 @@
       const overdue = r.status === 'payment_pending' && ((ev.payment_deadline && new Date(ev.payment_deadline) < new Date()) || (r.seat_held_until && new Date(r.seat_held_until) < new Date()));
       const payTxt = !ev.is_paid ? '무료' : r.fee_waived ? '면제' : (r.seat === 'held' || r.payment === 'verified') ? PAY[r.payment] + (r.payment_flag ? ` · ${FLAG[r.payment_flag]}` : '') : '-';
       const payCls = r.payment === 'verified' ? 'ok' : (r.payment === 'flagged' ? 'bad' : r.payment === 'claimed' ? 'warn' : '');
-      return `<tr data-id="${r.id}"><td><b>${esc(r.name)}</b>${r.invited_at ? '' : (r.source === 'host' && r.rsvp === 'invited' ? '<div class="muted small">초대 미발송</div>' : '')}</td><td>${esc(r.phone)}</td>
+      return `<tr data-id="${r.id}"><td><b>${esc(r.name)}</b><div style="margin-top:4px"><button class="sm" data-a="detail" aria-label="${esc(r.name)} 상세">상세</button></div>${r.invited_at ? '' : (r.source === 'host' && r.rsvp === 'invited' ? '<div class="muted small">초대 미발송</div>' : '')}</td><td>${esc(r.phone)}</td>
         <td><span class="pill ${st[1]}">${st[0]}</span>${overdue ? '<div><span class="pill bad">기한 지남</span></div>' : ''}</td><td><span class="pill ${payCls}">${esc(payTxt)}</span>${r.claimed_at && r.payment !== 'verified' ? `<div class="muted small">요청 ${esc(kst(r.claimed_at))}</div>` : ''}${r.payment === 'verified' ? `<div class="muted small">${esc(kst(r.verified_at))}${r.payment_method ? ' · ' + esc(r.payment_method) : ''}</div>` : ''}${r.seat_held_until && r.payment === 'pending' ? `<div class="muted small">~${esc(kst(r.seat_held_until))}</div>` : ''}</td>
         <td>${esc(sessLabel(r))}</td><td>${esc(r.depositor_name || '-')}</td><td class="small muted">${esc(kst(r.applied_at))}</td>
         <td><div class="acts">
@@ -262,6 +262,7 @@
   async function rowAction(id, a) {
     const r = regs.find(x => x.id === id);
     if (a === 'link') return copy(`${base}/rsvp/?e=${ev.slug}&t=${r.token}`);
+    if (a === 'detail') return detailDialog(r);
     if (a === 'verify') return verifyDialog(r);
     if (a === 'flag') return flagDialog(r);
     if (a === 'unverify') { if (!confirm(`${r.name}님의 입금 확인을 취소할까요?\n이미 발송된 확정 문자는 회수되지 않습니다.`)) return;
@@ -274,6 +275,33 @@
     if (a === 'sms') return smsDialog(r);
     if (a === 'expire') { if (!confirm(`${r.name}님의 신청을 기한 만료로 처리할까요? 자리가 해제되고 대기자가 있으면 자동으로 올라갑니다.`)) return;
       const res = await rpc('rsvp_admin_expire', { p_reg: id }); toast(res.ok === false ? res.message : '만료 처리했습니다', 4000); return refresh(); }
+  }
+  async function detailDialog(r) {
+    const d = await rpc('rsvp_admin_detail', { p_reg: r.id });
+    const why = r.status !== 'confirmed' ? '이름은 참여가 확정된 신청만 여기서 수정합니다.' : d.entry_at || d.goods_at ? '입장이나 물품 수령이 끝나 이름을 수정할 수 없습니다.' : '';
+    $dlg.innerHTML = `<h2 style="margin-top:0">신청자 상세</h2><div class="row"><b class="grow" style="font-size:20px;min-width:0">${esc(r.name)}</b><span class="pill ${STATUS[r.status][1]}">${STATUS[r.status][0]}</span></div>
+      <p class="muted" style="margin-top:6px">${esc(r.phone)}<br>입장 ${esc(d.entry_at ? kst(d.entry_at) : '전')}<br>물품 수령 ${esc(d.goods_at ? kst(d.goods_at) : '전')}</p>
+      ${why ? `<p class="muted small" style="margin-top:12px">${why}</p>` : '<button id="fix" style="margin-top:12px">이름 수정</button>'}
+      <h2>이름 수정 기록</h2>${d.name_changes.map(c => `<div class="ck-item"><b>${esc(c.old)} → ${esc(c.new)}</b><div class="small">${esc(c.reason)}</div><div class="muted small">${esc(kst(c.at))} · ${esc(c.by || '-')}</div></div>`).join('') || '<p class="muted small">기록이 없습니다.</p>'}
+      <div class="row" style="margin-top:16px"><button id="x">닫기</button></div>`;
+    if (!$dlg.open) $dlg.showModal();
+    $dlg.querySelector('#x').onclick = () => $dlg.close();
+    $dlg.querySelector('#fix')?.addEventListener('click', () => nameDialog(r));
+  }
+  function nameDialog(r) {
+    $dlg.innerHTML = `<h2 style="margin-top:0">이름 수정 · ${esc(r.name)}</h2><div class="note red">오타 수정용입니다. 다른 사람에게 넘기는 용도로 쓰지 마세요.</div>
+      <p class="muted small">이름만 바뀝니다. 수정 전후 이름과 사유, 처리자가 기록되며 지울 수 없습니다.</p>
+      <label class="f" for="nN">바른 이름</label><input id="nN" maxlength="40" autocomplete="off" value="${esc(r.name)}"><label class="f" for="nR">사유 (필수)</label><input id="nR" maxlength="200" placeholder="예: 받침 오타">
+      <p id="nE" role="alert" class="small" style="color:#ffb3a3;margin-top:10px"></p><div class="row" style="margin-top:12px"><button id="x">취소</button><button class="pri" id="ok">저장</button></div>`;
+    $dlg.querySelector('#x').onclick = () => detailDialog(r);
+    $dlg.querySelectorAll('input').forEach(i => i.oninput = () => { $dlg.querySelector('#nE').textContent = ''; });
+    $dlg.querySelector('#ok').onclick = async e => {
+      e.target.disabled = true;
+      const res = await rpc('rsvp_admin_fix_name', { p_reg: r.id, p_name: $dlg.querySelector('#nN').value, p_reason: $dlg.querySelector('#nR').value }).catch(() => ({ message: '저장하지 못했습니다. 다시 시도해 주세요.' }));
+      e.target.disabled = false;
+      if (!res.ok) { $dlg.querySelector('#nE').textContent = res.message; return; }
+      await refresh(); toast('이름을 수정했습니다'); detailDialog(regs.find(x => x.id === r.id));
+    };
   }
   function verifyDialog(r) {
     $dlg.innerHTML = `<h2 style="margin-top:0">입금 확인 · ${esc(r.name)}</h2>

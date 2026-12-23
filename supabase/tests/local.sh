@@ -2,7 +2,7 @@
 # 로컬 시험 환경: 임시 Postgres + 가짜 Supabase API + 실제 rsvp-otp 함수(시험 모드) + 사이트 화면.
 # 실제 Supabase·문자 업체에는 접속하지 않는다. Ctrl+C로 끄면 모두 지워진다.
 # 필요: PostgreSQL, node, deno   사용: supabase/tests/local.sh [포트]
-#   이어서 화면 시험: PLAYWRIGHT=<playwright 모듈 경로> node supabase/tests/ui.mjs [캡처 폴더]
+#   이어서 화면 시험: PLAYWRIGHT=<playwright 모듈 경로> node supabase/tests/ui.mjs [캡처 폴더]  (이름 수정은 ui-name.mjs)
 . "$(dirname "$0")/lib.sh"
 export PORT="${1:-8787}"
 newdb app; apply app "$SB/setup-all.sql"; run -d app -f "$SB/tests/seed.sql"

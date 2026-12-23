@@ -111,7 +111,7 @@ begin
   foreach s in array array['rsvp_registrations', 'rsvp_events', 'rsvp_outbox', 'rsvp_audit'] loop
     perform t.eq('checkin은 ' || s || ' 0건', t.staff('select count(*)::text from ' || s), '0');
   end loop;
-  foreach s in array array['rsvp_checkins', 'rsvp_qr_codes', 'rsvp_settings', 'rsvp_payment_events'] loop
+  foreach s in array array['rsvp_checkins', 'rsvp_qr_codes', 'rsvp_settings', 'rsvp_payment_events', 'rsvp_name_changes'] loop
     perform t.eq('checkin은 ' || s || ' 거부', t.staff('select count(*)::text from ' || s) like 'ERR permission denied%', 'true');
     perform t.eq('admin도 직접 읽기 거부 ' || s, t.admin('select count(*)::text from ' || s) like 'ERR permission denied%', 'true');
     perform t.eq('anon은 거부 ' || s, t.anon('select count(*)::text from ' || s) like 'ERR permission denied%', 'true');
@@ -156,6 +156,82 @@ begin
   perform t.eq('확정 전에는 이름 변경 가능', t.anon(format('select rsvp_submit(''test-paid'', %L, %L)', repeat('e', 64), '{"rsvp":"attending","name":"최새이름","depositor_name":"x","consents":{"privacy":true,"notice":true}}'))::jsonb->'registration'->>'name', '최새이름');
 
   -- 기존 권한이 그대로인지
-  perform t.eq('host는 배정 행사 명단을 봄', t.host('select count(*)::text from rsvp_registrations'), '3');
-  perform t.eq('admin은 전체를 봄', t.admin('select count(*)::text from rsvp_registrations'), '5');
+  perform t.eq('host는 배정 행사 명단을 봄', t.host('select count(*)::text from rsvp_registrations'), '4');
+  perform t.eq('admin은 전체를 봄', t.admin('select count(*)::text from rsvp_registrations'), '6');
+end $$;
+
+-- 이름 수정 (0009)
+do $$
+declare
+  F text := repeat('f', 64); rid uuid; bid uuid; did uuid; wid uuid; code text; dev text; before jsonb; after jsonb; n int; s text; j jsonb;
+  fix text := 'select rsvp_admin_fix_name(%L, %L, %L)'; sub text := 'select rsvp_submit(''test-run'', %L, %L)';
+begin
+  select id into rid from rsvp_registrations where token = F;
+  select id into bid from rsvp_registrations where token = repeat('b', 64);
+  select id into did from rsvp_registrations where token = repeat('d', 64);
+  select id into wid from rsvp_registrations where token = repeat('e', 64);
+  code := t.svc(format('select rsvp_otp_issue(''test-run'', %L)', F))::jsonb->>'code';
+  dev := t.anon(format('select rsvp_otp_verify(''test-run'', %L, %L)', F, code))::jsonb->>'device';
+
+  -- 권한
+  perform t.eq('이름 수정: 비로그인 불가', t.anon(format(fix, rid, '정정타', 'x')) like 'ERR permission denied%', 'true');
+  perform t.eq('이름 수정: 체크인 권한 불가', t.staff(format(fix, rid, '정정타', 'x')), 'ERR forbidden');
+  perform t.eq('이름 수정: 배정 안 된 행사의 host 불가', t.host(format(fix, did, '이정정', 'x')), 'ERR forbidden');
+  perform t.eq('이름 수정: 없는 신청', t.host(format(fix, gen_random_uuid(), '정정타', 'x')), 'ERR forbidden');
+  perform t.eq('상세 기록: 체크인 권한 불가', t.staff(format('select rsvp_admin_detail(%L)', rid)), 'ERR forbidden');
+  perform t.eq('상세 기록: 비로그인 불가', t.anon(format('select rsvp_admin_detail(%L)', rid)) like 'ERR permission denied%', 'true');
+  -- 입력값
+  perform t.eq('빈 이름', t.host(format(fix, rid, '  ', 'x'))::jsonb->>'error', 'bad_name');
+  perform t.eq('보이지 않는 글자뿐인 이름', t.host(format(fix, rid, U&'\200B\3164\00A0', 'x'))::jsonb->>'error', 'bad_name');
+  perform t.eq('41자 이름', t.host(format(fix, rid, repeat('가', 41), 'x'))::jsonb->>'error', 'bad_name');
+  perform t.eq('같은 이름', t.host(format(fix, rid, ' 정오타 ', 'x'))::jsonb->>'error', 'same_name');
+  perform t.eq('자모가 풀린 같은 이름', t.host(format(fix, rid, normalize('정오타', NFD), 'x'))::jsonb->>'error', 'same_name');
+  perform t.eq('사유 없음', t.host(format(fix, rid, '정정타', ' '))::jsonb->>'error', 'reason_required');
+  perform t.eq('확정 전 신청', t.admin(format(fix, wid, '최정정', 'x'))::jsonb->>'error', 'not_confirmed');
+  perform t.eq('거절된 시도는 기록 없음', (select count(*)::text from rsvp_name_changes), '0');
+
+  -- 확정 뒤 행사가 유료로 바뀐 최악의 경우에도 이름 말고는 그대로여야 한다.
+  update rsvp_events set is_paid = true, fee = 5000 where slug = 'test-run';
+  select to_jsonb(r) - 'name' || jsonb_build_object('checkin', to_jsonb(c)) into before from rsvp_registrations r join rsvp_checkins c on c.registration_id = r.id where r.id = rid;
+  select count(*) into n from rsvp_outbox;
+  perform t.eq('host 이름 수정', t.host(format(fix, rid, '정정타', '받침 오타'))::jsonb->>'name', '정정타');
+  select to_jsonb(r) - 'name' || jsonb_build_object('checkin', to_jsonb(c)) into after from rsvp_registrations r join rsvp_checkins c on c.registration_id = r.id where r.id = rid;
+  perform t.eq('번호·폰·체크인·상태·동의 등 나머지 전부 그대로', before = after, 'true');
+  perform t.eq('새 문자 예약 없음', (select count(*)::text from rsvp_outbox), n::text);
+  update rsvp_events set is_paid = false, fee = null where slug = 'test-run';
+  perform t.eq('등록된 폰의 QR 그대로 사용', t.anon(format('select rsvp_checkin_qr(''test-run'', %L, %L)', F, dev))::jsonb->>'ok', 'true');
+
+  -- 기록
+  j := t.host(format('select rsvp_admin_detail(%L)', rid))::jsonb->'name_changes'->0;
+  perform t.eq('기록: 전·후·사유·사람', concat_ws('|', j->>'old', j->>'new', j->>'reason', j->>'by'), '정오타|정정타|받침 오타|host@example.com');
+  perform t.eq('기록: 시각', (j->>'at')::timestamptz > now() - interval '1 minute', 'true');
+  foreach s in array array['update rsvp_name_changes set reason = ''조작''', 'delete from rsvp_name_changes', 'truncate rsvp_name_changes'] loop
+    perform t.eq('admin은 기록 ' || split_part(s, ' ', 1) || ' 불가', t.admin(s) like 'ERR permission denied%', 'true');
+    perform t.eq('service_role도 ' || split_part(s, ' ', 1) || ' 불가', t.svc(s) like 'ERR permission denied%', 'true');
+    begin execute s; code := 'done'; exception when others then code := sqlerrm; end;
+    perform t.eq('표 소유자도 ' || split_part(s, ' ', 1) || ' 불가', code, 'name_history_locked');
+  end loop;
+  perform t.eq('기록 직접 추가 불가', t.admin(format('insert into rsvp_name_changes (registration_id, old_name, new_name, reason, actor) values (%L, ''a'', ''b'', ''c'', gen_random_uuid())', rid)) like 'ERR permission denied%', 'true');
+
+  -- 잠금 우회
+  perform t.eq('수정 뒤에도 신청자는 변경 불가', t.anon(format(sub, F, '{"rsvp":"attending","name":"딴사람","consents":{"privacy":true,"notice":true}}')), 'ERR name_locked');
+  perform t.eq('신청자가 옛 이름으로 되돌리기 불가', t.anon(format(sub, F, '{"rsvp":"attending","name":"정오타","consents":{"privacy":true,"notice":true}}')), 'ERR name_locked');
+  perform t.eq('표 직접 수정 불가', t.admin(format('update rsvp_registrations set name = ''딴사람'' where id = %L', rid)) like 'ERR permission denied%', 'true');
+  perform t.eq('service_role도 기록 없이는 불가', t.svc(format('update rsvp_registrations set name = ''딴사람'' where id = %L', rid)), 'ERR name_locked');
+  begin update rsvp_registrations set name = '딴사람' where id = rid; code := 'done'; exception when others then code := sqlerrm; end;
+  perform t.eq('SQL Editor도 기록 없이는 불가', code, 'name_locked');
+
+  -- 입장·수령 뒤
+  perform t.eq('물품 수령 뒤 수정 불가', t.host(format(fix, bid, '김정정', 'x'))::jsonb->>'error', 'checked_in');
+  code := t.anon(format('select rsvp_checkin_qr(''test-run'', %L, %L)', F, dev))::jsonb->>'code';
+  perform t.eq('고친 이름으로 입장', t.scan(code, 'entry')::jsonb->>'name', '정정타');
+  perform t.eq('입장 뒤 수정 불가', t.admin(format(fix, rid, '정또타', 'x'))::jsonb->>'error', 'checked_in');
+  perform t.host(format('select rsvp_checkin_reset_device(%L)::text', rid));
+  perform t.eq('폰 초기화로도 못 풂', t.admin(format(fix, rid, '정또타', 'x'))::jsonb->>'error', 'checked_in');
+
+  -- 신청 파기(보유 기간 경과)는 막지 않는다.
+  insert into rsvp_registrations (event_id, name, phone, phone_norm, rsvp, consent_ok, seat, applied_at) values ('10000000-0000-0000-0000-000000000001', '파기', '0', '01000000009', 'attending', true, 'held', now()) returning id into wid;
+  perform t.admin(format(fix, wid, '파기됨', 'x'));
+  delete from rsvp_registrations where id = wid;
+  perform t.eq('신청을 파기하면 기록도 함께 파기', (select count(*)::text from rsvp_name_changes where registration_id = wid), '0');
 end $$;

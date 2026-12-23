@@ -9,6 +9,7 @@
 | `admin/index.html` | 운영·호스트 화면 (`/admin/`, 이메일 로그인 링크) |
 | `supabase/migrations/0001_rsvp.sql` | 테이블, 정원 잠금, 상태 계산, 문자 예약·발송 로직, RLS 권한 |
 | `supabase/migrations/0008_rsvp_checkin.sql` | QR 체크인: 폰 등록, 1회용 QR, 입장·수령 기록, 체크인 전용 권한 |
+| `supabase/migrations/0009_rsvp_name_fix.sql` | 확정 뒤 이름 오타 수정과 지울 수 없는 기록 |
 | `supabase/functions/rsvp-otp` | 체크인 인증번호 문자를 바로 보내는 Edge Function |
 | `supabase/tests/` | 로컬 시험 (실제 Supabase에 접속하지 않음) |
 | `supabase/functions/sms-dispatch` | 5분마다 실행되어 예약 문자를 처리하는 Edge Function |
@@ -60,10 +61,10 @@
 3. 직원은 `/admin/`의 **체크인**에서 `입장`이나 `물품 수령`을 고르고 카메라로 찍습니다. 두 항목은 따로 기록되고 각각 1인 1회입니다.
 4. 폰 방전·QR 오류는 책임자(admin·host)가 이름을 찾아 사유를 적고 처리합니다. 폰을 바꾼 사람은 같은 곳에서 **폰 등록 초기화**를 누릅니다.
 
-- **켜는 순서**: 0008 적용 → `supabase functions deploy rsvp-otp`(JWT 검사는 켠 채로) → 화면 배포 → 행사의 체크인 탭에서 **QR 체크인 켜기**. 켜기 전에는 신청자 화면이 그대로입니다. 인증번호 문자는 위 실발송 조건 세 가지를 모두 갖춰야 나갑니다. 시험 모드에서는 인증번호가 함수 로그에만 남습니다.
+- **켜는 순서**: 0008·0009 적용 → `supabase functions deploy rsvp-otp`(JWT 검사는 켠 채로) → 화면 배포 → 행사의 체크인 탭에서 **QR 체크인 켜기**. 켜기 전에는 신청자 화면이 그대로입니다. 인증번호 문자는 위 실발송 조건 세 가지를 모두 갖춰야 나갑니다. 시험 모드에서는 인증번호가 함수 로그에만 남습니다.
 - **인증번호 제한**: 유효 5분, 입력 5번, 재발송 60초 간격, 24시간 안에 5번. 등록 초기화를 하면 횟수도 풀립니다.
 - **체크인 담당자**: `/admin/`에 한 번 로그인하게 한 뒤, 관리자가 체크인 탭에서 이메일로 추가합니다. 배정된 행사의 이름과 상태만 볼 수 있습니다. 행사가 끝나면 SQL Editor에서 `delete from rsvp_staff where role = 'checkin';`으로 회수합니다.
-- **확정 뒤 이름**은 신청자가 바꿀 수 없습니다. 오타는 SQL Editor에서 `update rsvp_registrations set name = '…' where id = '…';`로 고칩니다.
+- **확정 뒤 이름 오타**는 책임자(admin·host)만 현황 탭 → 신청자 **상세** → **이름 수정**에서 고칩니다. 사유가 필요하고, 입장이나 물품 수령이 끝나면 고칠 수 없습니다. 대리 수령이나 양도 용도로 쓰지 않습니다. 수정 전후 이름·사유·처리자·시각이 `rsvp_name_changes`에 남으며, SQL Editor에서도 일반 명령으로는 이 기록을 고치거나 지울 수 없고 기록 없이 이름만 바꿀 수도 없습니다. 신청 자체를 파기하면 기록도 함께 지워집니다.
 - **막지 못하는 것**: 폰을 통째로 빌려준 경우, 신청자가 인증번호까지 알려 준 경우, QR을 40초 안에 실시간으로 전달해 먼저 찍은 경우.
 - 아이폰 사파리는 오래 방문하지 않은 사이트의 저장값을 지울 수 있어, 화면에서 행사 전날이나 당일 등록을 권합니다.
 
@@ -96,10 +97,10 @@ pg_dump "$DB_URL" --data-only --schema=public --no-owner -f ~/s2u-backup-$(date 
 
 복구는 현재 데이터를 지우고 백업 시점으로 되돌립니다. 시험용 프로젝트에 먼저 해 보고, 실행 직전 상태도 한 번 더 백업하세요.
 1. 문자 발송을 멈춥니다: `select cron.unschedule('rsvp-dispatch');`
-2. 되돌립니다. `replica` 설정이 트리거를 꺼서 확정 문자가 다시 예약되지 않게 합니다.
+2. 되돌립니다. `replica` 설정이 트리거를 꺼서 확정 문자가 다시 예약되지 않게 하고, 이름 수정 기록까지 복구할 수 있게 합니다. 순서를 바꾸지 마세요.
    ```bash
    T=$(psql "$DB_URL" -Atc "select string_agg(format('%I', tablename), ',') from pg_tables where schemaname = 'public' and tablename like 'rsvp\_%'")
-   psql "$DB_URL" -v ON_ERROR_STOP=1 --single-transaction -c "truncate $T" -c "set session_replication_role = replica" -f <백업 파일>
+   psql "$DB_URL" -v ON_ERROR_STOP=1 --single-transaction -c "set session_replication_role = replica" -c "truncate $T" -f <백업 파일>
    ```
 3. 신청 수와 확정 수를 확인하고 `select * from rsvp_outbox where status in ('queued', 'sending');`에 다시 나가면 안 되는 문자가 없는지 봅니다.
 4. 발송을 다시 켭니다: `select cron.schedule('rsvp-dispatch', '*/5 * * * *', 'select public.rsvp_cron_dispatch()');`
