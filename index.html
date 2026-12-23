@@ -1933,6 +1933,11 @@
 
   // rsvp:'<slug>' 를 넣으면 카드에 RSVP 신청 버튼이 생깁니다 (/admin/ 에서 만든 행사 주소).
   const events = [
+    {cat:'collab', date:'2026.12.19', title:'DATA IN MOTION · 양반들 LIVE', desc:'퐁피두센터 한화의 DATA IN MOTION 프로그램으로 밴드 양반들의 60분 라이브를 열었습니다. S2:U가 공연 프로덕션을 맡았고, 그날의 셋리스트를 순서 그대로 이어 들을 수 있습니다.', with:'퐁피두센터 한화 · 양반들 (YANGBANS)', letter:'Y', participants:0, cover:'https://i.ytimg.com/vi/YYossMrorVc/hqdefault.jpg',
+      music:[
+        {part:'LIVE SET · 60MIN', label:'LIVE', dj:'양반들 (Yangbans)', time:'20:00 – 21:00', genre:'흐름 · 물놀이 · 바다님 · 하늘 · 나비 · 얼굴 · 해야 · The Young · Long and Short · 두무개다리 · 제멋', link:'https://www.youtube.com/watch_videos?video_ids=WaHIcKmVydk,j_zZlnxuAhg,YYossMrorVc,1kMv2ldrOSQ,pesfMz1Ekg0,_GkRFEfc2hw,2VF4xu-YMc0,9W9ZIg_i8rg,0fHOC1hAc20,naoOcZrTy_0,0EwwOYIej-A,9ttPkt04CCo', linkLabel:'셋리스트 전체 재생 (YouTube)'},
+        {part:'ENCORE', label:'LIVE', dj:'양반들 (Yangbans)', time:'', genre:'Moon Salutation', link:'https://www.youtube.com/watch?v=9ttPkt04CCo', linkLabel:'Moon Salutation'},
+      ]},
     {cat:'collab', date:'2026.11.17', title:'SKID RACE × PUBG · DROP IN 01', desc:'SKID RACE × PUBG 스포츠 데이. S2:U가 현장 디렉팅을 맡았습니다. 그날 세션의 음악도 함께 나눕니다.', with:'펍지성수', letter:'S', participants:0, cover:'https://i.ytimg.com/vi/mdUCvBGHWgg/hqdefault.jpg',
       music:[
         {part:'OPENING', dj:'COMY', time:'18:00 – 19:00', genre:'Soulful House / Jazz House'},
@@ -1976,7 +1981,7 @@
           <div class="card-date">${e.date}${e.participants ? ' · 참여 ' + e.participants + '명' : ''}</div>
           <div class="card-title display">${e.title}</div>
           <div class="card-desc">${e.desc}</div>
-          ${e.music ? `<div class="card-music"><div class="card-music-h">SESSION MUSIC</div>${e.music.map(m => `<div class="cm-row${m.link ? ' has-cover' : ''}">${m.link ? `<a class="cm-cover" href="${m.link}" target="_blank" rel="noopener" aria-label="${m.linkLabel || 'Listen'}"><img alt="" ${/youtu/.test(m.link) ? `src="https://i.ytimg.com/vi/${(m.link.match(/[?&]v=([^&]+)/) || m.link.match(/youtu\.be\/([^?]+)/) || [])[1]}/hqdefault.jpg"` : `data-sc="${m.link}"`}></a>` : ''}<div class="cm-info"><div class="cm-top"><span class="cm-part">${m.part}</span><span class="cm-time">${m.time}</span></div><div class="cm-dj">DJ : ${m.dj}</div><div class="cm-genre">${m.genre}</div>${m.link ? `<a class="cm-link" href="${m.link}" target="_blank" rel="noopener">▶ ${m.linkLabel || 'Listen'}</a>` : ''}</div></div>`).join('')}</div>` : ''}
+          ${e.music ? `<div class="card-music"><div class="card-music-h">SESSION MUSIC</div>${e.music.map(m => `<div class="cm-row${m.link ? ' has-cover' : ''}">${m.link ? `<a class="cm-cover" href="${m.link}" target="_blank" rel="noopener" aria-label="${m.linkLabel || 'Listen'}"><img alt="" ${/youtu/.test(m.link) ? `src="https://i.ytimg.com/vi/${(m.link.match(/[?&]v=([^&]+)/) || m.link.match(/video_ids=([^,&]+)/) || m.link.match(/youtu\.be\/([^?]+)/) || [])[1]}/hqdefault.jpg"` : `data-sc="${m.link}"`}></a>` : ''}<div class="cm-info"><div class="cm-top"><span class="cm-part">${m.part}</span><span class="cm-time">${m.time}</span></div><div class="cm-dj">${m.label || 'DJ'} : ${m.dj}</div><div class="cm-genre">${m.genre}</div>${m.link ? `<a class="cm-link" href="${m.link}" target="_blank" rel="noopener">▶ ${m.linkLabel || 'Listen'}</a>` : ''}</div></div>`).join('')}</div>` : ''}
           <div class="card-with">With <b>${e.with}</b></div>
           ${e.rsvp ? `<a class="card-rsvp" href="/rsvp/?e=${encodeURIComponent(e.rsvp)}">RSVP · 신청하기</a>` : ''}
         </div>
@@ -2535,7 +2540,11 @@ ${pts}
     const wrap = document.getElementById('plGrid');
     if(!wrap) return;
     const LIST = [
-      {t:'RE:COV SESSION · with 르라보 향', s:'SPOTIFY', k:'sp',
+      {t:'POMPIDOU HANWHA · YANGBANS LIVE SET', s:'YOUTUBE', k:'yt',
+       url:'https://www.youtube.com/watch_videos?video_ids=WaHIcKmVydk,j_zZlnxuAhg,YYossMrorVc,1kMv2ldrOSQ,pesfMz1Ekg0,_GkRFEfc2hw,2VF4xu-YMc0,9W9ZIg_i8rg,0fHOC1hAc20,naoOcZrTy_0,0EwwOYIej-A,9ttPkt04CCo',
+       img:'https://i.ytimg.com/vi/YYossMrorVc/hqdefault.jpg',
+       em:'https://www.youtube-nocookie.com/embed/WaHIcKmVydk?autoplay=1&playlist=j_zZlnxuAhg,YYossMrorVc,1kMv2ldrOSQ,pesfMz1Ekg0,_GkRFEfc2hw,2VF4xu-YMc0,9W9ZIg_i8rg,0fHOC1hAc20,naoOcZrTy_0,0EwwOYIej-A,9ttPkt04CCo'},
+      {t:'RE:COV SESSION · with LE LABO', s:'SPOTIFY', k:'sp',
        url:'https://open.spotify.com/playlist/1oS8DUUeADs75PDJNDJmre',
        em:'https://open.spotify.com/embed/playlist/1oS8DUUeADs75PDJNDJmre?theme=0'},
       {t:'HEARIM · BEOPRYUNSA', s:'SPOTIFY', k:'sp',
