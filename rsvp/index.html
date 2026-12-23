@@ -99,6 +99,14 @@
   @keyframes lit{0%{transform:scale(.4); background:transparent; box-shadow:none} 60%{transform:scale(1.25)} 100%{transform:scale(1)}}
   @media (prefers-reduced-motion:reduce){ .seat.lit{animation:none} }
   .seats-foot{margin-top:12px; font-size:12px; color:var(--bone-dim);}
+  .pass{margin-top:24px; text-align:center; word-break:keep-all;}
+  .pass p, .pass h3{text-wrap:balance;}
+  .pass .qr{width:min(260px,100%); aspect-ratio:1; margin:14px auto 10px; background:#fff; border-radius:12px; display:flex; align-items:center; justify-content:center; overflow:hidden; color:#141416; font-size:14px;}
+  .pass .qr svg{width:100%; height:100%; display:block;}
+  .pass .who{font-size:24px; font-weight:800; line-height:1.3; color:var(--bone);}
+  .pass .tick{font-variant-numeric:tabular-nums; white-space:nowrap;}
+  .pass input{text-align:center; font-size:22px; letter-spacing:0.3em; margin-top:16px;}
+  .pass .err:empty{display:none;}
   .center{text-align:center; padding:80px 0; color:var(--bone-dim);}
   footer{border-top:1px solid var(--line); padding:26px 20px 40px; text-align:center; font-size:11px; letter-spacing:0.12em; color:var(--bone-dim);}
 </style>
@@ -109,6 +117,7 @@
 <footer>SUSTAIN TO YOU</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" integrity="sha384-GFr3yTh5lJznCbZfpTtXnwboFsxqtTQoeTZCRHhE0579KrRmlCzen5AA8ohaB5ug" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" integrity="sha384-mZT2gIty7ZDdOGkxfP6joZcYdMW1Jvj9dRlfpTmaJAKKXTqzygtB22k7FLe+KZC1" crossorigin="anonymous"></script>
 <script src="config.js"></script>
 <script>
 (() => {
@@ -244,7 +253,8 @@
       <div class="hp"><label>website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
       ${personal ? '' : ''}
       <label class="f" for="name">이름 <span class="req">*</span></label>
-      <input type="text" id="name" name="name" autocomplete="name" value="${esc(reg?.name || '')}" maxlength="40" required>
+      <input type="text" id="name" name="name" autocomplete="name" value="${esc(reg?.name || '')}" maxlength="40" required ${reg?.status === 'confirmed' ? 'readonly' : ''}>
+      ${reg?.status === 'confirmed' ? '<p style="font-size:12px;margin-top:6px">확정 후에는 이름을 바꿀 수 없습니다.</p>' : ''}
       <label class="f" for="phone">연락처 <span class="req">*</span></label>
       ${personal ? `<input type="tel" id="phone" value="${esc(reg.phone_masked)}" disabled>` : `<input type="tel" id="phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required>`}
       <label class="f">참여 여부 <span class="req">*</span></label>
@@ -272,7 +282,7 @@
   function render() {
     document.title = ev.title + ' — S2:U RSVP';
     const st = reg?.status;
-    let body = head() + statusPanel();
+    let body = (st === 'confirmed' ? '<div id="pass"></div>' : '') + head() + statusPanel();
     const closed = ev.state !== 'open';
     if (ev.state === 'cancelled') body += `<div class="panel"><span class="badge warn">CANCELLED</span><h3>취소된 행사입니다</h3></div>`;
     else if (closed && !reg) body += `<div class="panel"><span class="badge">CLOSED</span><h3>신청이 마감되었습니다</h3></div>`;
@@ -284,7 +294,80 @@
     }
     $app.innerHTML = body;
     bind();
+    passLoad();
   }
+
+  // ---------- 체크인 QR: 이 폰을 등록한 뒤 30초마다 새 코드를 받는다. 유효 여부는 서버가 판정한다. ----------
+  const devKey = () => `s2u_checkin_${slug}_${token.slice(0, 12)}`;
+  const store = { get: () => { try { return localStorage.getItem(devKey()); } catch { return null; } }, set: v => { try { localStorage.setItem(devKey(), v); return localStorage.getItem(devKey()) === v; } catch { return false; } } };
+  const hhmm = d => kst(d).slice(-5);
+  let passTimer = 0, passSeq = 0;
+
+  async function passLoad() {
+    clearTimeout(passTimer);
+    const box = document.getElementById('pass'), seq = ++passSeq;
+    if (!box || document.hidden) return;
+    const r = await sb.rpc('rsvp_checkin_qr', { p_slug: slug, p_token: token, p_device: store.get() });
+    if (seq !== passSeq) return;
+    if (r.data?.ok) return passQr(box, r.data);
+    if (r.data?.error === 'device_required') return passRegister(box, r.data.registered);
+    if (r.data) { box.innerHTML = ''; return; }              // 체크인을 켜지 않은 행사
+    // 통신 오류: 보이던 QR은 남은 시간까지 두고 5초마다 다시 시도한다.
+    if (box.querySelector('.tick')) box.querySelector('.tick').textContent = '연결 확인 중…';
+    if (/^PGRST202|^42883/.test(r.error?.code || '')) return;  // 서버에 체크인이 아직 없음
+    passTimer = setTimeout(passLoad, 5000);
+  }
+
+  let blankTimer = 0;
+  function passQr(box, d) {
+    const q = window.qrcode(0, 'M'); q.addData(d.code, 'Alphanumeric'); q.make();
+    const done = [d.entry_at && `입장 완료 ${hhmm(d.entry_at)}`, d.goods_at && `물품 수령 완료 ${hhmm(d.goods_at)}`].filter(Boolean);
+    box.innerHTML = `<div class="panel pass"><span class="badge ok">CHECK-IN</span><div class="who">${esc(reg.name)}</div>
+      <div class="qr" role="img" aria-label="체크인 QR 코드">${q.createSvgTag({ cellSize: 4, margin: 16, scalable: true })}</div>
+      <p class="tick"></p>${done.length ? `<p style="color:var(--ok)">${esc(done.join(' · '))}</p>` : ''}
+      <p>직원에게 이 화면을 보여 주세요. 캡처한 QR은 쓸 수 없습니다.</p>
+      <button class="cta ghost" type="button" id="passNew">새 QR 받기</button></div>`;
+    document.getElementById('passNew').onclick = passLoad;
+    clearTimeout(blankTimer);
+    blankTimer = setTimeout(() => { const el = box.querySelector('.qr'); if (el) el.textContent = '연결되면 다시 표시됩니다.'; }, d.ttl_sec * 1000);
+    let left = d.refresh_sec;
+    const tick = () => { const t = box.querySelector('.tick'); if (!t) return; if (left <= 0) return passLoad(); t.textContent = `${left}초 뒤 새 QR로 바뀝니다`; left--; passTimer = setTimeout(tick, 1000); };
+    clearTimeout(passTimer); tick();
+  }
+
+  function passRegister(box, registered) {
+    if (registered) { box.innerHTML = `<div class="panel pass"><span class="badge warn">CHECK-IN</span><h3>다른 폰에 등록된 신청입니다</h3><p>체크인 QR은 처음 등록한 폰의 같은 브라우저에서만 열립니다. 폰을 바꿨다면 현장 운영진에게 말씀해 주세요.</p></div>`; return; }
+    box.innerHTML = `<div class="panel pass"><span class="badge">CHECK-IN</span><h3>체크인할 폰을 등록해 주세요</h3>
+      <p>신청한 번호(${esc(reg.phone_masked)})로 인증번호를 보내드립니다. 한 번 등록하면 이 폰에서만 체크인 QR이 열립니다.</p>
+      <p style="margin-top:8px">행사 당일 가져올 폰으로, 행사 전날이나 당일에 등록해 주세요.</p>
+      <div id="otpBox"></div><div class="err" id="otpErr" role="alert"></div>
+      <button class="cta" type="button" id="otpSend">인증번호 받기</button></div>`;
+    const err = document.getElementById('otpErr'), send = document.getElementById('otpSend'), obox = document.getElementById('otpBox');
+    send.onclick = async () => {
+      err.textContent = '';
+      if (!store.set('test')) { err.textContent = '이 브라우저는 등록 정보를 저장할 수 없습니다. 사파리나 크롬의 일반 탭에서 열어 주세요.'; return; }
+      try { localStorage.removeItem(devKey()); } catch {}
+      send.disabled = true;
+      const r = await sb.functions.invoke('rsvp-otp', { body: { slug, token } });
+      setTimeout(() => { send.disabled = false; }, r.data?.ok ? 60000 : 2000);
+      if (!r.data?.ok) { err.textContent = r.data?.message || '인증번호를 보내지 못했습니다. 잠시 후 다시 시도해 주세요.'; return; }
+      send.textContent = '인증번호 다시 받기 (1분 뒤)'; send.classList.add('ghost');
+      obox.innerHTML = `${r.data.live ? '' : '<p style="margin-top:12px;color:#ffb3a3">시험 모드라 문자가 실제로 가지 않습니다.</p>'}
+        <form id="otpForm"><input type="text" id="otp" aria-label="인증번호 6자리" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" required>
+        <button class="cta" type="submit">이 폰 등록하기</button></form>`;
+      document.getElementById('otp').focus();
+      document.getElementById('otpForm').onsubmit = async e => {
+        e.preventDefault(); err.textContent = '';
+        const btn = e.target.querySelector('button'); btn.disabled = true;
+        const v = await sb.rpc('rsvp_otp_verify', { p_slug: slug, p_token: token, p_code: document.getElementById('otp').value.trim() });
+        btn.disabled = false;
+        if (!v.data?.ok) { err.textContent = v.data?.message || '확인하지 못했습니다. 잠시 후 다시 시도해 주세요.'; return; }
+        store.set(v.data.device); passLoad();
+      };
+    };
+  }
+  // 화면을 껐다 켜면 바로 새 QR을 받는다. 인증번호 입력 중(문자 앱을 다녀온 경우)에는 화면을 그대로 둔다.
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { clearTimeout(passTimer); return; } if (reg && !document.getElementById('otpErr')) passLoad(); });
 
   function bind() {
     document.getElementById('editBtn')?.addEventListener('click', () => { editing = true; render(); });
@@ -314,7 +397,7 @@
       btn.disabled = true; btn.textContent = '처리 중…';
       const r = await sb.rpc('rsvp_submit', { p_slug: slug, p_token: token || null, p_payload: payload });
       btn.disabled = false; btn.textContent = reg ? '응답 저장' : '신청하기';
-      if (r.error || !r.data?.ok) { err.textContent = r.data?.message || (/rate_limited/.test(r.error?.message || '') ? '신청이 몰리고 있어요. 1분 뒤 다시 시도해 주세요.' : '처리에 실패했습니다. 잠시 후 다시 시도해 주세요.'); return; }
+      if (r.error || !r.data?.ok) { err.textContent = r.data?.message || (/name_locked/.test(r.error?.message || '') ? '확정 후에는 이름을 바꿀 수 없습니다. 문의처로 연락해 주세요.' : /rate_limited/.test(r.error?.message || '') ? '신청이 몰리고 있어요. 1분 뒤 다시 시도해 주세요.' : '처리에 실패했습니다. 잠시 후 다시 시도해 주세요.'); return; }
       if (r.data.token && !token) { token = r.data.token; history.replaceState(null, '', `?e=${encodeURIComponent(slug)}&t=${token}`); }
       const hadSeat = !!reg?.seat_no;
       reg = r.data.registration; payInfo = r.data.payment_info; editing = false;
