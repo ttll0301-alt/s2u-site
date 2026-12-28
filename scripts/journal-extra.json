@@ -9,7 +9,8 @@
       "place": "T팩토리 성수"
     },
     "서울공예박물관 나이트 세션": {
-      "place": "서울공예박물관"
+      "place": "서울공예박물관",
+      "date": "2026.10.09"
     },
     "FIRST RUCK SESSION": {
       "place": "더템플짐 해방촌"
@@ -43,6 +44,9 @@
       "cat": "BRAND COLLAB",
       "w": "GORUCK",
       "long": "GORUCK 럭킹 라이브 DJ 세션 영상입니다."
+    },
+    "M:M · HIKING & RECOVERY": {
+      "date": "2026.11.28"
     }
   },
   "manual": [
@@ -116,7 +120,7 @@
       "v": "fyf-balansa-tee.mp4",
       "cat": "BRAND COLLAB",
       "t": "BALANSA × ONYOURMARK",
-      "date": "",
+      "date": "2026.07",
       "place": "",
       "w": "BALANSA · ONYOURMARK",
       "ig": "",
@@ -127,7 +131,7 @@
       "v": "fyf-sunday-yoaakim-1.mp4",
       "cat": "COMMUNITY",
       "t": "Sunday Morning",
-      "date": "",
+      "date": "2026.07",
       "place": "",
       "w": "yoaakim",
       "ig": "",
@@ -138,7 +142,7 @@
       "v": "fyf-21day-challenge.mp4",
       "cat": "COMMUNITY",
       "t": "21일간의 도전",
-      "date": "",
+      "date": "2025.02",
       "place": "",
       "w": "",
       "ig": "",

@@ -42,8 +42,8 @@ e = lambda s: H.escape(str(s), quote=True)
 
 # ---------------------------------------------------------------- 데이터
 def mask(s):
-    """공개 페이지에서 실명을 쓰지 않는 파트너의 이름을 바꾼다."""
-    return re.sub(r"garmin|가민", MASK, s, flags=re.I)
+    """세션 기록은 파트너 실명을 그대로 쓴다 (2026-12-28 결정)."""
+    return s
 
 
 def date_key(d):
@@ -465,16 +465,13 @@ def sitemap():
 
 # ---------------------------------------------------------------- 대외 표기 검사
 JARGON = r"AI 직답|Answer Capsule|JSON-?LD|정적 HTML|Tier\s*[AB]\b|llms\.txt|\b(?:GEO|AEO|SEO)\b|크롤러"
-TITLES = {"임창현": "나이키 트레이닝 코치", "정다움": "S2:U 대표 코치"}
+TITLES = {"임창현": "S2:U 퍼포먼스 디렉터", "정다움": "S2:U 대표 코치"}
 
 
 def lint(files):
     bad = []
     for name, s in files.items():
         hit = lambda msg: bad.append("%s: %s" % (name, msg))
-        # 1 실명 비노출 (본문·주소·alt·파일명·구조화 데이터 전부)
-        for m in re.finditer(r"garmin|가민|佳明", name + "\n" + s, re.I):
-            hit("비공개 파트너 실명 '%s'" % m.group(0))
         # 2 공식 계정
         if re.search(r"findurflow", s, re.I):
             hit("공식 계정이 아닌 SNS 링크")

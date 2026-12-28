@@ -150,10 +150,9 @@ def build():
 
 
 def public(s):
-    """홈페이지에는 이 파트너의 실명을 쓰지 않는다. 소개서 원문은 그대로 둔다."""
-    s = re.sub(r"GARMIN (?=ACTIVE:RUN)|가민 (?=커뮤니티 세션)", "", s)
-    s = re.sub(r"GARMIN FLAGSHIP STORE ITAEWON", "글로벌 스포츠 브랜드 플래그십 스토어 이태원", s)
-    return re.sub(r"garmin|가민", "글로벌 스포츠 브랜드", s, flags=re.I)
+    """진행이 끝나 공개된 세션은 파트너 실명을 그대로 쓴다 (2026-12-28 결정).
+    출시 전 제품·제작 대행 문구는 여기가 아니라 index.html 에서 '글로벌 스포츠 브랜드'로 유지한다."""
+    return s
 
 
 def js(s):
