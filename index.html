@@ -2903,7 +2903,12 @@ ${pts}
         // 영상 파일이 없으면 인스타그램 릴스를 그대로 임베드
         vid.pause(); vid.removeAttribute('src');
         media.classList.add('is-embed');
-        embed.src = w.ig.replace(/\/?(\?.*)?$/, '/') + 'embed/';
+        // 인스타그램 임베드 주소 정규화: 계정명이 들어가면 X-Frame-Options: DENY가 나므로
+        // instagram.com 도메인일 때 계정명·쿼리를 떼고 /p/ 또는 /reel/ + 게시물 코드만 남겨 /embed/를 한 번만 붙인다.
+        embed.src = (function(u){
+          var m = String(u).match(/instagram\.com\/(?:[^\/?#]+\/)?(p|reel|tv)\/([A-Za-z0-9_-]+)/i);
+          return m ? 'https://www.instagram.com/' + m[1].toLowerCase() + '/' + m[2] + '/embed/' : u;
+        })(w.ig);
       } else {
         media.classList.remove('is-embed');
         embed.removeAttribute('src');
