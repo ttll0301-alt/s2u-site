@@ -269,16 +269,6 @@ body {
   background: #000;
 }
 
-.r6-index [data-case='sunn-festival'] .card-frame img {
-  transform: scale(1.03);
-}
-
-.r6-index [data-case='balansa-onyourmark'] .card-frame :is(img, video) {
-  object-position: 50% 0;
-  transform: scale(1.55);
-  transform-origin: 85% 0;
-}
-
 .r6-index .card-frame .frame-fill {
   object-fit: cover;
 }
