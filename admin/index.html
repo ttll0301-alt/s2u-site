@@ -134,7 +134,7 @@
     if (error) { toast(error.message, 5000); return; }
     events = data;
     if (openId && events.find(e => e.id === openId)) return openEvent(openId);
-    $app.innerHTML = `<div class="row"><h1 class="grow">Events</h1>${me.role === 'admin' ? '<button class="pri" id="newEv">+ 새 행사</button>' : ''}</div>
+    $app.innerHTML = `<div class="row"><h1 class="grow">Events</h1>${me.role === 'admin' ? '<button id="waitBtn">대기 명단</button> <button class="pri" id="newEv">+ 새 행사</button>' : ''}</div>
       <div class="tw"><table><thead><tr><th>행사</th><th>일시</th><th>상태</th><th>유형</th><th></th></tr></thead><tbody>
       ${events.map(e => `<tr><td><b>${esc(e.title)}</b><div class="muted small">/${esc(e.slug)}</div></td><td>${esc(kst(e.starts_at))}</td><td><span class="pill ${e.status === 'open' ? 'ok' : ''}">${{draft:'작성 중',open:'접수 중',closed:'마감',cancelled:'취소'}[e.status]}</span></td><td>${e.is_paid ? '유료 ' + won(e.fee) : '무료'}</td>
       <td class="acts"><button class="sm" data-open="${e.id}">관리</button>${me.role === 'admin' ? `<button class="sm" data-clone="${e.id}">복제</button>` : ''}</td></tr>`).join('') || '<tr><td colspan="5" class="muted">행사가 없습니다.</td></tr>'}
@@ -142,6 +142,33 @@
     $app.querySelectorAll('[data-open]').forEach(b => b.onclick = () => openEvent(b.dataset.open));
     $app.querySelectorAll('[data-clone]').forEach(b => b.onclick = () => cloneDialog(b.dataset.clone));
     document.getElementById('newEv')?.addEventListener('click', newEventDialog);
+    document.getElementById('waitBtn')?.addEventListener('click', waitlistView);
+  }
+  // ---------- 홈페이지 대기 명단 (관리자 전용, RLS) ----------
+  async function waitlistView() {
+    const rows = [];
+    for (let from = 0; ; from += 1000) {
+      const { data, error } = await sb.from('site_waitlist').select('id,email,created_at').order('created_at', { ascending: false }).order('id').range(from, from + 999);
+      if (error) { toast(error.message, 5000); return; }
+      rows.push(...data); if (data.length < 1000) break;
+    }
+    $app.innerHTML = `<div class="row"><h1 class="grow">대기 명단 ${rows.length}명</h1><button id="wBack">행사 목록</button> <button class="pri" id="wCsv">CSV 다운로드</button></div>
+      <p class="muted small">홈페이지 Join the Waitlist에서 개인정보 수집과 소식 수신에 동의한 이메일입니다. 수신 중단 요청이 오면 삭제하세요.</p>
+      <div class="tw"><table><thead><tr><th>이메일</th><th>신청 일시</th><th></th></tr></thead><tbody>
+      ${rows.map(w => `<tr><td>${esc(w.email)}</td><td>${esc(kst(w.created_at))}</td><td class="acts"><button class="sm" data-wdel="${w.id}">삭제</button></td></tr>`).join('') || '<tr><td colspan="3" class="muted">아직 신청이 없습니다.</td></tr>'}
+      </tbody></table></div>`;
+    document.getElementById('wBack').onclick = () => listView();
+    document.getElementById('wCsv').onclick = () => {
+      const cell = v => '"' + String(v).replace(/^([=+\-@])/, "'$1").replace(/"/g, '""') + '"';
+      const blob = new Blob(['\uFEFF' + [['이메일', '신청 일시'], ...rows.map(w => [w.email, kst(w.created_at)])].map(l => l.map(cell).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 's2u-waitlist.csv'; a.click(); URL.revokeObjectURL(a.href);
+    };
+    $app.querySelectorAll('[data-wdel]').forEach(b => b.onclick = async () => {
+      if (!confirm('이 이메일을 명단에서 삭제할까요? 되돌릴 수 없습니다.')) return;
+      const { error } = await sb.from('site_waitlist').delete().eq('id', b.dataset.wdel);
+      if (error) return toast(error.message, 5000);
+      toast('삭제했습니다.'); waitlistView();
+    });
   }
   function slugify(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 50); }
   function newEventDialog() {

@@ -726,6 +726,13 @@
   .wait-form button{background:var(--move-red); border:none; border-radius:999px; padding:15px 32px;
     color:#fff; font-family:'Pretendard'; font-weight:700; font-size:14px; letter-spacing:0.04em;
     cursor:pointer; transition:transform 0.2s ease, filter 0.2s ease;}
+  .wait-form button:disabled{opacity:.5; cursor:default;}
+  .wait-hp{position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden;}
+  .wait-agree{margin-top:20px; max-width:560px; font-size:14px; line-height:1.6; color:var(--bone-dim);}
+  .wait-agree label{display:flex; gap:10px; align-items:flex-start; padding:7px 0; cursor:pointer;}
+  .wait-agree input{flex:none; width:18px; height:18px; margin:2px 0 0; accent-color:var(--move-red);}
+  .wait-agree p{margin-top:8px; font-size:12px; line-height:1.7;}
+  .wait-msg{margin-top:16px; min-height:1.6em; font-size:15px; line-height:1.6; color:var(--bone);}
   .wait-form button:hover{transform:translateY(-2px); filter:brightness(1.1);}
 
   @media (prefers-reduced-motion:reduce){
@@ -1724,9 +1731,16 @@
     <h2 class="wait-h">Join the<br>Waitlist</h2>
     <p class="wait-p">오픈 소식, 프로그램 미리보기, 커뮤니티 초대를 가장 먼저 받아보세요.</p>
     <div class="wait-form">
-      <input type="email" id="waitEmail" placeholder="이메일 주소" aria-label="이메일 주소">
+      <input type="email" id="waitEmail" placeholder="이메일 주소" aria-label="이메일 주소" autocomplete="email" maxlength="254">
       <button type="button" id="waitSubmit">SUBMIT →</button>
     </div>
+    <div class="wait-hp" aria-hidden="true"><input type="text" id="waitHp" tabindex="-1" autocomplete="off"></div>
+    <div class="wait-agree">
+      <label><input type="checkbox" id="waitPrivacy"><span>개인정보 수집·이용에 동의합니다 (필수)</span></label>
+      <label><input type="checkbox" id="waitMkt"><span>S2:U의 소식·행사 안내를 이메일로 받습니다 (필수, 광고성 정보 포함)</span></label>
+      <p>수집 항목: 이메일 주소 · 목적: 오픈 소식, 프로그램, 커뮤니티 초대 안내 · 보유 기간: 수신을 그만둘 때까지. contact@sustaintoyou.com으로 알려주시면 바로 삭제합니다. 동의하지 않을 수 있으며, 이 경우 소식을 보내드릴 수 없습니다.</p>
+    </div>
+    <p class="wait-msg" id="waitMsg" role="status" aria-live="polite"></p>
   </section>
 
 
@@ -2409,15 +2423,39 @@ ${pts}
     io.observe(bar);
   })();
 
-  // 웨이팅 리스트 (기존 토스트 재사용)
+  // 웨이팅 리스트: Supabase site_waitlist에 저장. 저장이 확인된 뒤에만 완료 문구를 띄운다.
   (function(){
-    const btn = document.getElementById('waitSubmit'), input = document.getElementById('waitEmail');
+    const $ = id => document.getElementById(id);
+    const btn = $('waitSubmit'), input = $('waitEmail'), msg = $('waitMsg');
     if(!btn) return;
-    btn.addEventListener('click', () => {
+    const say = m => { msg.textContent = m; };
+    const loadCfg = () => window.S2_RSVP ? Promise.resolve(window.S2_RSVP) : new Promise((ok, no) => {
+      const s = document.createElement('script'); s.src = '/rsvp/config.js';
+      s.onload = () => ok(window.S2_RSVP); s.onerror = no; document.head.appendChild(s);
+    });
+    btn.addEventListener('click', async () => {
+      if(btn.disabled) return;
       const v = (input.value || '').trim();
-      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){ showToast('이메일 주소를 확인해주세요'); return; }
-      input.value = '';
-      showToast('대기 명단에 등록됐습니다 — 오픈 소식을 가장 먼저 보내드릴게요');
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v)){ say('이메일 주소를 확인해주세요.'); input.focus(); return; }
+      if(!$('waitPrivacy').checked || !$('waitMkt').checked){ say('두 가지 항목에 모두 동의해주세요.'); return; }
+      btn.disabled = true; say('등록하는 중입니다.');
+      const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 12000);
+      try{
+        const c = await loadCfg();
+        const r = await fetch(c.url + '/rest/v1/rpc/site_waitlist_join', {
+          method:'POST', signal:ctl.signal,
+          headers:{'Content-Type':'application/json', apikey:c.anonKey, Authorization:'Bearer ' + c.anonKey},
+          body:JSON.stringify({p_email:v, p_privacy:true, p_marketing:true, p_hp:$('waitHp').value})
+        });
+        const res = r.ok ? await r.json() : 'error';
+        if(res === 'ok'){
+          input.value = ''; $('waitPrivacy').checked = $('waitMkt').checked = false;
+          say('대기 명단에 등록됐습니다. 오픈 소식을 가장 먼저 보내드릴게요.');
+        } else if(res === 'invalid_email') say('이메일 주소를 확인해주세요.');
+        else if(res === 'rate_limited') say('신청이 몰리고 있습니다. 1분 뒤에 다시 눌러주세요.');
+        else throw new Error(res);
+      } catch(err){ say('등록하지 못했습니다. 잠시 후 다시 시도하거나 contact@sustaintoyou.com으로 알려주세요.'); }
+      finally{ clearTimeout(timer); btn.disabled = false; }
     });
     input.addEventListener('keydown', e => { if(e.key === 'Enter') btn.click(); });
   })();
