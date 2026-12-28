@@ -1702,6 +1702,7 @@
       <noscript>
         <p class="brand-p">S2:U는 운동을 끝까지 설계한다. 깨우는 것부터 회복까지, 한 세션이 한 공연처럼 마무리된다.</p>
         <ul class="brand-p">
+          <li><a href="/journal/sessions/yangbans-pompidou-live/">2026.12.19 레픽 아나돌의 작품 앞에서 열린 밴드 양반들의 라이브</a></li>
           <li><a href="/journal/sessions/recov-sumgyeol-sauna/">2026.12.15 숨결, 깨우고 데우고 식힌 뒤 호흡을 고르다</a></li>
           <li><a href="/journal/sessions/mm-inwangsan-hiking-recovery/">2026.11.28 인왕산을 오른 뒤, 호흡으로 마무리한 M:M의 첫 세션</a></li>
           <li><a href="/journal/sessions/mbn-marathon-shakeout-run/">2026.11.14 레이스를 앞두고 몸을 깨우는 MBN 쉐이크아웃 런</a></li>
@@ -1933,7 +1934,7 @@
 
   // rsvp:'<slug>' 를 넣으면 카드에 RSVP 신청 버튼이 생깁니다 (/admin/ 에서 만든 행사 주소).
   const events = [
-    {cat:'collab', date:'2026.12.19', title:'AFTER HOURS: 멋眞양반들', desc:'퐁피두센터 한화의 AFTER HOURS 프로그램으로 밴드 양반들의 60분 라이브를 열었습니다. S2:U가 공연의 기획부터 프로덕션, 현장 운영까지 맡았고, 그날의 셋리스트를 순서 그대로 이어 들을 수 있습니다.', with:'퐁피두센터 한화 · 양반들 (YANGBANS)', letter:'Y', participants:0, cover:'https://i.ytimg.com/vi/YYossMrorVc/hqdefault.jpg',
+    {cat:'collab', date:'2026.12.19', title:'AFTER HOURS: 멋眞양반들', desc:'퐁피두센터 한화의 AFTER HOURS 프로그램으로 밴드 양반들의 60분 라이브를 열었습니다. S2:U가 공연의 기획부터 프로덕션, 현장 운영까지 맡았고, 그날의 셋리스트를 순서 그대로 이어 들을 수 있습니다.', with:'퐁피두센터 한화 · 양반들 (YANGBANS)', letter:'Y', participants:0, cover:'profile/media/s/yangbans-1.jpg',
       music:[
         {part:'LIVE SET · 60MIN', label:'LIVE', dj:'양반들 (Yangbans)', time:'20:00 – 21:00', genre:'흐름 · 물놀이 · 바다님 · 하늘 · 나비 · 얼굴 · 해야 · The Young · Long and Short · 두무개다리 · 제멋', link:'https://www.youtube.com/watch_videos?video_ids=WaHIcKmVydk,j_zZlnxuAhg,YYossMrorVc,1kMv2ldrOSQ,pesfMz1Ekg0,_GkRFEfc2hw,2VF4xu-YMc0,9W9ZIg_i8rg,0fHOC1hAc20,naoOcZrTy_0,0EwwOYIej-A,9ttPkt04CCo', linkLabel:'셋리스트 전체 재생 (YouTube)'},
         {part:'ENCORE', label:'LIVE', dj:'양반들 (Yangbans)', time:'', genre:'Moon Salutation', link:'https://www.youtube.com/watch?v=9ttPkt04CCo', linkLabel:'Moon Salutation'},
@@ -2692,10 +2693,10 @@ ${pts}
        d:'레픽 아나돌 전시 공간에서 열린 사일런트 디스코',
        long:'전시가 끝난 퐁피두센터 한화에서 열린 AFTER HOURS의 두 번째 밤입니다. 레픽 아나돌의 전시 공간에서 헤드폰을 쓰고, DJ 소프의 음악에 맞춰 움직인 사일런트 디스코입니다.'},
 
-      {v:'', img:'', cat:'LIVE · CULTURE', t:'AFTER HOURS: 멋眞양반들', date:'2026.12.19', place:'퐁피두센터 한화',
+      {v:'', img:'profile/media/s/yangbans-1.jpg', cat:'LIVE · CULTURE', t:'AFTER HOURS: 멋眞양반들', date:'2026.12.19', place:'퐁피두센터 한화',
        w:'퐁피두센터 한화 · 양반들 (YANGBANS)', ig:'https://www.instagram.com/s2useoul/p/Dg8dOCngRv3/',
-       d:'공연 기획 · 프로덕션 · 현장 운영',
-       long:'전시가 끝난 퐁피두센터 한화에서 열린 AFTER HOURS의 첫 번째 밤입니다. 레픽 아나돌의 작품 앞에서 밴드 양반들이 60분간 라이브를 펼쳤고, S2:U가 공연의 기획부터 프로덕션, 현장 운영까지 맡았습니다.'},
+       d:'공연 기획 · 프로덕션 · 현장 운영 · 레픽 아나돌 전시 연계 라이브 60분',
+       long:'퐁피두센터 한화의 《레픽 아나돌, 기계 기억: 우주》와 연계한 저녁 공연입니다. 인공지능과 데이터로 만든 작품 앞에서 밴드 양반들이 라이브를 펼쳤고, S2:U가 공연의 기획부터 프로덕션, 현장 운영까지 맡았습니다.'},
 
       {v:'', img:'profile/media/s/recov-1.jpg', cat:'MOVEMENT · RECOVERY', t:'숨결', date:'2026.12.15', place:'RE:COV 송파',
        w:'S2:U · RE:COV', ig:'',
@@ -2821,6 +2822,7 @@ ${pts}
 
     // 글이 있는 세션: 저널 제목 → /journal/sessions/<slug>/
     const POSTS = {
+      'AFTER HOURS: 멋眞양반들': 'yangbans-pompidou-live',
       '숨결': 'recov-sumgyeol-sauna',
       'M:M · HIKING & RECOVERY': 'mm-inwangsan-hiking-recovery',
       'MBN MARATHON · SHAKEOUT RUN': 'mbn-marathon-shakeout-run',
