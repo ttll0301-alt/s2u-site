@@ -246,6 +246,7 @@ body {
 }
 
 .r6-index .card-frame {
+  overflow: hidden;
   position: relative;
   isolation: isolate;
   display: block;
@@ -263,8 +264,19 @@ body {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
+  object-position: 50% 50%;
   background: #000;
+}
+
+.r6-index [data-case='sunn-festival'] .card-frame img {
+  transform: scale(1.03);
+}
+
+.r6-index [data-case='balansa-onyourmark'] .card-frame :is(img, video) {
+  object-position: 50% 0;
+  transform: scale(1.55);
+  transform-origin: 85% 0;
 }
 
 .r6-index .card-frame .frame-fill {
@@ -886,4 +898,33 @@ body {
   .r6-detail .contact-action {
     padding-inline: 10px;
   }
+}
+
+.case-hero-picture.is-portrait {
+  width: min(100%, 560px);
+  max-width: 560px;
+  aspect-ratio: 3 / 4;
+  height: auto;
+  max-height: none;
+  margin-inline: 0 auto;
+  background: none;
+}
+
+.case-hero-picture.is-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+}
+
+.case-gallery img[src*="datainmotion-"] {
+  aspect-ratio: 3 / 4;
+  height: auto;
+  object-fit: cover;
+}
+
+.r6-detail .case-gallery img[src$="datainmotion-14.jpg"] {
+  grid-column: 1 / -1;
+  aspect-ratio: 3 / 2;
 }
