@@ -112,7 +112,107 @@ geo.setAttribute('position', new T.BufferAttribute(pos, 3));
 geo.setAttribute('uv', new T.BufferAttribute(uv, 2));
 geo.setIndex(idx);
 
-const renderer = new T.WebGLRenderer({antialias:true});
+/* ---------- no WebGL (graphics acceleration off): draw the same scene on the CPU ----------
+   Same mesh, camera, moods and light formulas as the shaders. Resolution adapts to the machine's speed. */
+function softRenderer(){
+  const c = document.createElement('canvas'), g = c.getContext('2d', {alpha:false});
+  c.style.cssText = 'display:block;width:100%;height:100%';
+  const LW = 418, LH = 235, LN = LW * LH, S = (a, b, x) => { const k = Math.min(1, Math.max(0, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
+  const mk = () => new Float32Array(LN), sDJ = mk(), sLamp = mk(), sX = mk(), sEdge = mk(), sAm = mk(), aR = mk(), aG = mk(), aB = mk();
+  const spot = (u, v, pu, pv, r) => Math.exp(-(((u - pu) * 1.78) ** 2 + (v - pv) ** 2) / (r * r));
+  for (let y = 0, i = 0; y < LH; y++) for (let x = 0; x < LW; x++, i++){
+    const u = (x + .5) / LW, v = 1 - (y + .5) / LH;
+    sDJ[i] = spot(u, v, .52, .62, .16); sLamp[i] = spot(u, v, .464, .53, .05); sX[i] = spot(u, v, .718, .908, .09);
+    sEdge[i] = S(0, .07, v) * S(1, .93, v) * S(0, .035, u) * S(1, .965, u);
+    sAm[i] = (1 - S(.75, 1.25, Math.max(Math.abs((u - .51) / .08), Math.abs((v - .57) / .19)))) * S(.012, .03, Math.hypot((u - .464) * 1.78, v - .53));
+  }
+  /* meshes: the room (every 3rd grid point) and the pillars (cut into small cells so textures stay straight) */
+  const meshes = [], add = (P, UV, nx, ny, kind) => meshes.push({P, UV, nx, ny, kind, X:new Float32Array(nx*ny), Y:new Float32Array(nx*ny), Z:new Float32Array(nx*ny), D:new Float32Array(nx*ny)});
+  const xs = [], ys = []; for (let i = 0; i < GX; i += 3) xs.push(i); xs.push(GX); for (let j = 0; j < GY; j += 3) ys.push(j); ys.push(GY);
+  { const P = [], UV = []; ys.forEach(j => xs.forEach(i => { const a = j*(GX+1)+i; P.push(pos[a*3], pos[a*3+1], pos[a*3+2]); UV.push(uv[a*2], 1 - uv[a*2+1]); })); add(Float32Array.from(P), Float32Array.from(UV), xs.length, ys.length, 0); }
+  const SH = [1, 1, .72, .8];
+  const mix4 = (q, s, r) => q[0].map((_, n) => (q[0][n]*(1-s) + q[1][n]*s)*(1-r) + (q[3][n]*(1-s) + q[2][n]*s)*r);
+  const addQuad = (p, t, shade) => { const nx = 6, ny = 25, P = [], UV = []; for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++){ P.push(...mix4(p, i/(nx-1), j/(ny-1))); const w = mix4(t, i/(nx-1), j/(ny-1)); UV.push(w[0], 1 - w[1]); } add(Float32Array.from(P), Float32Array.from(UV), nx, ny, shade === 1 ? 1 : shade === .72 ? 2 : 3); };
+  let vw = 1, vh = 1, q = .7, W = 0, H = 0, TW = 0, TH = 0, texA, texB, im, px32, zb, ti, li, kd, db, ema = 0, seen = 0;
+  const M = new T.Matrix4(), read = (src, w, h) => { const k = document.createElement('canvas'); k.width = w; k.height = h; const x = k.getContext('2d', {willReadFrequently:true}); x.imageSmoothingQuality = 'high'; x.drawImage(src, 0, 0, w, h); return x.getImageData(0, 0, w, h).data; };
+  function alloc(){
+    q = Math.min(q, 1, Math.sqrt(1.3e6 / (vw * vh)));
+    W = Math.max(160, Math.round(vw * q)); H = Math.max(120, Math.round(vh * q)); c.width = W; c.height = H;
+    im = g.createImageData(W, H); px32 = new Uint32Array(im.data.buffer); const n = W * H;
+    zb = new Float32Array(n); ti = new Int32Array(n); li = new Int32Array(n); kd = new Uint8Array(n); db = new Float32Array(n);
+    const w = Math.min(IW, Math.round(Math.max(W, H * aspect) * 1.5)); if (Math.abs(w - TW) > 60){ TW = w; TH = Math.round(w / aspect); texA = read(bgImg, TW, TH); texB = read(photo, TW, TH); }
+    ema = 0; seen = 0;
+  }
+  function raster(m, uR, scan){
+    const {P, UV, X, Y, Z, D, nx, ny, kind} = m, e = M.elements, n = nx * ny;
+    for (let i = 0; i < n; i++){
+      const x = P[i*3], y = P[i*3+1], z = P[i*3+2], w = e[3]*x + e[7]*y + e[11]*z + e[15];
+      if (w < .05){ Z[i] = 0; continue; }
+      X[i] = ((e[0]*x + e[4]*y + e[8]*z + e[12]) / w * .5 + .5) * W; Y[i] = (.5 - (e[1]*x + e[5]*y + e[9]*z + e[13]) / w * .5) * H; Z[i] = 1 / w;
+      if (scan) D[i] = Math.sqrt(x*x + y*y + z*z);
+    }
+    for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++){ const a = j*nx + i; tri(a, a+nx, a+1); tri(a+1, a+nx, a+nx+1); }
+    function tri(a, b, d){
+      const za = Z[a], z1 = Z[b], z2 = Z[d]; if (!za || !z1 || !z2) return;
+      const ax = X[a], ay = Y[a], bx = X[b], by = Y[b], dx = X[d], dy = Y[d];
+      let x0 = Math.ceil(Math.min(ax, bx, dx) - .5), xe = Math.floor(Math.max(ax, bx, dx) - .5), y0 = Math.ceil(Math.min(ay, by, dy) - .5), ye = Math.floor(Math.max(ay, by, dy) - .5);
+      if (x0 < 0) x0 = 0; if (y0 < 0) y0 = 0; if (xe >= W) xe = W - 1; if (ye >= H) ye = H - 1; if (x0 > xe || y0 > ye) return;
+      const ar = (bx-ax)*(dy-ay) - (by-ay)*(dx-ax); if (Math.abs(ar) < 1e-6) return; const k = 1 / ar;
+      const b1x = (dy-ay)*k, b1y = -(dx-ax)*k, b2x = -(by-ay)*k, b2y = (bx-ax)*k;
+      const ua = UV[a*2], va = UV[a*2+1], u1 = UV[b*2]-ua, v1 = UV[b*2+1]-va, u2 = UV[d*2]-ua, v2 = UV[d*2+1]-va, da = D[a], d1 = D[b]-da, d2 = D[d]-da;
+      for (let y = y0; y <= ye; y++){
+        const py = y + .5 - ay; let s = (x0 + .5 - ax)*b1x + py*b1y, r = (x0 + .5 - ax)*b2x + py*b2y;
+        for (let x = x0, o = y*W + x0; x <= xe; x++, o++, s += b1x, r += b2x){
+          if (s < -1e-5 || r < -1e-5 || s + r > 1.00001) continue;
+          const z = za + (z1-za)*s + (z2-za)*r; if (z <= zb[o]) continue;
+          if (scan){ const dd = da + d1*s + d2*r; if (dd > uR) continue; db[o] = dd; }
+          let u = ua + u1*s + u2*r, v = va + v1*s + v2*r; u = u < 0 ? 0 : u > .9999 ? .9999 : u; v = v < 0 ? 0 : v > .9999 ? .9999 : v;
+          zb[o] = z; ti[o] = ((v*TH | 0)*TW + (u*TW | 0)) * 4; li[o] = (v*LH | 0)*LW + (u*LW | 0); kd[o] = kind;
+        }
+      }
+    }
+  }
+  function render(scene, cam){
+    const t0 = performance.now(), v = U, uR = v.uR.value, scan = uR < 40;
+    cam.updateMatrixWorld(); M.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse);
+    zb.fill(0); for (const m of meshes) raster(m, uR, scan);
+    /* lights that change every frame */
+    const C = v.uCol.value, Tn = v.uTint.value, Lf = v.uLift.value, Sc = v.uSweepC.value, Sp = v.uSweepP.value, fl = v.uFlash.value;
+    const dj = v.uPulse.value * .6 * 255, lp = v.uLamp.value * .35 * 255, xl = (v.uXL.value + fl * 1.6) * 255, sw = v.uSweep.value * 255, f0 = fl * .07 * 255;
+    const ex = new Float32Array(LW), ey = new Float32Array(LH); for (let x = 0; x < LW; x++) ex[x] = Math.exp(-((((x+.5)/LW - Sp.x) * 1.78 / .13) ** 2)); for (let y = 0; y < LH; y++) ey[y] = Math.exp(-(((1 - (y+.5)/LH - Sp.y) / .13) ** 2)) * sw;
+    for (let y = 0, i = 0; y < LH; y++) for (let x = 0; x < LW; x++, i++){
+      const a = sDJ[i]*dj, b = sLamp[i]*lp, d = sX[i]*xl, s = ex[x]*ey[y];
+      aR[i] = C.x*a + b + d + Sc.x*s + f0; aG[i] = C.y*a + .66*b + .97*d + Sc.y*s + .95*f0; aB[i] = C.z*a + .3*b + .9*d + Sc.z*s + .95*f0;
+    }
+    const sat = v.uSat.value, xp = v.uExp.value, kr = Tn.x*xp, kg = Tn.y*xp, kb = Tn.z*xp, lr = kr*(1-sat) - Lf.x, lg = kg*(1-sat) - Lf.y, lb = kb*(1-sat) - Lf.z, r1 = kr*sat, g1 = kg*sat, b1 = kb*sat, cr = Lf.x*255, cg = Lf.y*255, cb = Lf.z*255;
+    for (let o = 0, n = W*H; o < n; o++){
+      if (!zb[o]){ px32[o] = 0xff0d0c0c; continue; }
+      const k = kd[o], tx = k ? texB : texA, sh = SH[k], i = ti[o], j = li[o]; let r = tx[i]*sh, gg = tx[i+1]*sh, b = tx[i+2]*sh;
+      const am = sAm[j]; if (am > 0){ let rd = (r - (gg > b ? gg : b)) * .010196; if (rd > 0){ rd = (rd > 1 ? 1 : rd) * am; const e = (r*.299 + gg*.587 + b*.114)*2.2 + r*.6; r += (C.x*e - r)*rd; gg += (C.y*e - gg)*rd; b += (C.z*e - b)*rd; } }
+      const l = r*.299 + gg*.587 + b*.114;
+      r = r*r1 + l*lr + cr + aR[j]; gg = gg*g1 + l*lg + cg + aG[j]; b = b*b1 + l*lb + cb + aB[j];
+      if (scan && db[o] > uR - .35){ const e = S(uR - .35, uR, db[o]) * .85; r += (255 - r)*e; gg += (61 - gg)*e; b += (46 - b)*e; }
+      const ed = sEdge[j]; r *= ed; gg *= ed; b *= ed;
+      px32[o] = 0xff000000 | (b > 255 ? 255 : b < 0 ? 0 : b) << 16 | (gg > 255 ? 255 : gg < 0 ? 0 : gg) << 8 | (r > 255 ? 255 : r < 0 ? 0 : r);
+    }
+    if (scan){ /* dots ahead of the scan front */
+      const e = M.elements, st = (GX+1);
+      for (let j = 0; j <= GY; j += 2) for (let i = 0; i <= GX; i += 2){
+        const a = j*st + i, x = pos[a*3], y = pos[a*3+1], z = pos[a*3+2], d = Math.sqrt(x*x + y*y + z*z); if (d < uR || d > uR + 3.5) continue;
+        const w = e[3]*x + e[7]*y + e[11]*z + e[15]; if (w < .05) continue;
+        const X = ((e[0]*x + e[4]*y + e[8]*z + e[12]) / w * .5 + .5) * W | 0, Y = (.5 - (e[1]*x + e[5]*y + e[9]*z + e[13]) / w * .5) * H | 0; if (X < 0 || Y < 0 || X >= W || Y >= H) continue;
+        const al = (1 - S(uR, uR + 3.5, d)) * .7, o = Y*W + X, h = px32[o], c1 = h & 255, c2 = h >> 8 & 255, c3 = h >> 16 & 255;
+        px32[o] = 0xff000000 | (c3 + (200 - c3)*al) << 16 | (c2 + (205 - c2)*al) << 8 | (c1 + (210 - c1)*al);
+      }
+    }
+    g.putImageData(im, 0, 0);
+    const ms = performance.now() - t0; ema = ema ? ema*.85 + ms*.15 : ms;
+    if (++seen > 12){ if (ema > 36 && q > .4){ q *= .85; alloc(); } else if (ema < 10 && q < 1 && q * q * vw * vh < 1.2e6){ q *= 1.12; alloc(); } }
+  }
+  return {domElement:c, setPixelRatio(){}, setSize(w, h){ vw = w; vh = h; alloc(); }, addQuad, render, stats:() => ({W, H, ms:+ema.toFixed(1)})};
+}
+let renderer;
+try { renderer = new T.WebGLRenderer({antialias:true}); } catch (e) { renderer = softRenderer(); window.introSoft = renderer; }
 renderer.setPixelRatio(Math.min(2, devicePixelRatio));
 el.appendChild(renderer.domElement);
 const scene = new T.Scene(); scene.background = new T.Color(0x0c0c0d);
@@ -159,6 +259,7 @@ const PF = 1000, PCX = 836, PVH = 390, DEP = .62;
 const P3 = (u, v, z) => [(u - PCX) / PF * z, -(v - PVH) / PF * z, -z];
 const UVp = (u, v) => [u / IW, 1 - v / IH];
 function quad(a, b, c, d, ua, ub, uc, ud, shade){
+  if (renderer.addQuad) renderer.addQuad([a, b, c, d], [ua, ub, uc, ud], shade);
   const g = new T.BufferGeometry();
   g.setAttribute('position', new T.BufferAttribute(new Float32Array([...a, ...b, ...c, ...d]), 3));
   g.setAttribute('uv', new T.BufferAttribute(new Float32Array([...ua, ...ub, ...uc, ...ud]), 2));
@@ -448,7 +549,7 @@ function frame(){
 }
 frame();
 })().catch(err => {
-  /* no 3D on this device: show the still photo instead of "SCANNING…" */
+  /* the scene can't start at all (e.g. blocked library): show the still photo instead of "SCANNING…" */
   console.warn('S2:U intro: 3D unavailable, showing the photo', err);
   if (introReady) return;
   document.body.classList.add('still');
