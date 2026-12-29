@@ -3373,6 +3373,9 @@ ${pts}
     });
     const seg = document.querySelector('.seg-wrap');   // 클럽 전용 메뉴는 클럽에서만
     if(seg) seg.style.display = name === 'club' ? '' : 'none';
+    // 하단 SESSION PLAYLIST 띠는 다른 뷰에서만: PLAYLIST 뷰에선 전체 그리드와 겹치므로 숨김
+    const plStrip = document.querySelector('.pl-strip');
+    if(plStrip) plStrip.style.display = name === 'playlist' ? 'none' : '';
     window.dispatchEvent(new Event('resize'));   // 캔버스·지도 재계산
     if(window._runMapRef && window._runMapRef.invalidateSize){
       setTimeout(function(){ window._runMapRef.invalidateSize(); }, 60);
