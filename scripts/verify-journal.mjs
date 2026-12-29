@@ -173,6 +173,49 @@ while ((lm = locRe.exec(sitemap))) {
   if (m2 && !existsSync(join(ROOT, "journal", m2[1], m2[2], "index.html"))) syncMiss.push(`sitemap 죽은 경로: ${lm[1]}`);
 }
 
+// ---- 6-2. 출처 목록 ↔ JSON-LD citation 일치 ----
+// 프로젝트는 항상 일치해야 하고, 세션은 citation이 아직 없는 기존 페이지만 WARN으로 둔다.
+const unesc = (u) => u.replace(/&amp;/g, "&");
+const noCitation = [];
+for (const jp of journalPages) {
+  const html = read(join(ROOT, jp, "index.html"));
+  let shown = [...html.matchAll(/<article class="case-source"[\s\S]*?<a href="([^"]+)"/g)].map((m) => unesc(m[1]));
+  if (!shown.length) {
+    const ul = html.match(/<ul class="press">([\s\S]*?)<\/ul>/);
+    if (ul) shown = [...ul[1].matchAll(/href="([^"]+)"/g)].map((m) => unesc(m[1]));
+  }
+  const cited = [];
+  for (const m of html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
+    let d; try { d = JSON.parse(m[1].trim()); } catch { continue; }
+    for (const g of d["@graph"] || [d]) for (const c of [].concat(g.citation || [])) cited.push(typeof c === "string" ? c : c.url);
+  }
+  if (!shown.length) { fail(`출처 링크 없음: ${jp}`); continue; }
+  if (!cited.length && jp.startsWith("journal/sessions/")) { noCitation.push(jp); continue; }
+  for (const u of shown) if (!cited.includes(u)) fail(`출처가 citation에 없음: ${jp} :: ${u}`);
+  for (const u of cited) if (!shown.includes(u)) fail(`citation이 출처 목록에 없음: ${jp} :: ${u}`);
+}
+if (noCitation.length) warn(`citation이 없는 기존 세션 페이지: ${noCitation.length}건 — ${noCitation.join(", ")}`);
+
+// ---- 6-3. 저널 페이지의 이미지·영상 파일 존재 ----
+for (const jp of ["journal", ...journalPages]) {
+  const html = read(join(ROOT, jp, "index.html"));
+  const refs = new Set();
+  for (const m of html.matchAll(/\s(?:data-)?(?:src|poster)="([^"]+)"/g)) refs.add(m[1]);
+  for (const m of html.matchAll(/\s(?:data-)?srcset="([^"]+)"/g)) for (const x of m[1].split(",")) refs.add(x.trim().split(/\s+/)[0]);
+  for (const r0 of refs) {
+    if (/^(https?:|\/\/|data:|blob:|#|\$\{)/.test(r0)) continue;
+    let r; try { r = decodeURIComponent(r0.split(/[?#]/)[0]); } catch { r = r0; }
+    if (r && !existsSync(r.startsWith("/") ? join(ROOT, r) : join(ROOT, jp, r))) fail(`없는 파일 참조: ${jp} :: ${r0}`);
+  }
+}
+
+// ---- 6-4. 새 저널 디자인 유지 (build-blog.py 실행으로 예전 목록이 덮이는 것 방지) ----
+{
+  const j = read(join(ROOT, "journal", "index.html"));
+  const missing = projectPaths.filter((p) => !j.includes(`${p.replace("journal/", "")}/`));
+  if (missing.length) fail(`저널 목록에서 프로젝트 링크 빠짐(예전 디자인으로 덮였는지 확인): ${missing.length}건`);
+}
+
 // ---- 7. 링크·미디어 기본 무결성 ----
 const linkIssues = [];
 for (const p of PUBLIC.filter((x) => x.endsWith(".html"))) {
@@ -245,6 +288,7 @@ if (!base) { console.log("기준선 없음 → 먼저 `--baseline-audit`를 실�
 for (const k of Object.keys(counts)) if (counts[k] < (base.counts?.[k] ?? 0)) fail(`기준선 감소(삭제 의심): ${k} ${base.counts[k]} → ${counts[k]}`);
 for (const k of Object.keys(legacy)) if (legacy[k] > (base.legacy?.[k] ?? 0)) fail(`레거시 신규 추가(회귀): ${k} ${base.legacy?.[k] ?? 0} → ${legacy[k]}`);
 if (igBad.length > (base.ig_nonconform ?? 0)) fail(`인스타 임베드 비정규화 신규 추가: ${base.ig_nonconform} → ${igBad.length}`);
+for (const x of syncMiss) fail(x);
 if (newsRelay.length > (base.news_relay_files ?? 0)) fail(`news.google.com 중계 URL 신규 유입: ${newsRelay.join(", ")}`);
 
 console.log("=== verify-journal: VERIFY ===");

@@ -12,7 +12,7 @@ description: 노션 '외부 언급(UGC) 수집' DB의 기사·유튜브·인스�
 
 - 홈 `index.html` 의 `const WORKS` 배열 = **자동 생성**. 직접 편집 금지. `profile/index.html` → `scripts/sync-journal.py` 가 생성.
 - 저널 상세 페이지 = `journal/sessions/<slug>/index.html`, `journal/projects/<slug>/index.html`.
-  `scripts/build-blog.py` 가 `scripts/journal-posts.json` / `journal-mentions.json` 에서 빌드.
+  새 디자인 이후에는 **상세 HTML이 원본**이다. `scripts/build-blog.py` 는 예전 디자인 생성기라 실행하면 `journal/index.html`·세션·`llms.txt`·`sitemap.xml` 이 예전 내용으로 덮인다. **실행 금지.**
 - 인스타 임베드는 `index.html` 의 동적 `caseEmbed` iframe 한 곳에서만 쓰며, 이미 정규화 함수를 거친다.
   저널 상세의 `instagram.com/<계정>/...` 는 **출처/인용 링크**이므로 계정명을 그대로 둔다(임베드 아님).
 - `scripts/check-site.py` (기존), `scripts/verify-journal.mjs` (포맷 게이트), `scripts/journal-baseline.json` (기준선).
@@ -29,7 +29,7 @@ description: 노션 '외부 언급(UGC) 수집' DB의 기사·유튜브·인스�
 
 ### 1. 노션 UGC 조회 (읽기 전용)
 - 노션 MCP 연결 확인. 실패 시 스크래핑·추정 없이 즉시 중단, "노션 MCP 연결 필요" 보고.
-- `외부 언급(UGC) 수집` DB `35ac6e7befa883a8b8328182d9b0b817` (data source `collection://b1ec6e7b-efa8-83f7-84da-07adbc78ebaf`) + 연결 `프로젝트` DB 조회.
+- `외부 언급(UGC) 수집` DB (ID는 공개 저장소에 적지 않는다. 노션에서 이름으로 검색) + 연결 `프로젝트` DB 조회.
 - 각 항목: 제목·출처·URL·수집일·프로젝트·공개가능여부·게시대기동의·키워드·검수메모(검수메모는 내부 판별용 읽기만, 산출물에 복사 금지).
 - **중복 판별 키**는 프로토콜/호스트 소문자화 + `utm_*`·`igsh`·`fbclid`·`gclid`·`#fragment`·끝 슬래시만 제거하되 **식별 쿼리(`?v=`,`?no=`,`?idxno=`,`?articleId=`)는 보존**. 이미 저널에 있는 키는 제외, 순수 신규만.
 - **분류 A/B1/B2/C:**
@@ -39,7 +39,7 @@ description: 노션 '외부 언급(UGC) 수집' DB의 기사·유튜브·인스�
   - **C** 제외: `news.google.com` 중계 URL, 깨진 URL(4xx/5xx), 중복.
 
 ### 2. 최소 범위 반영 (포맷 불변)
-- **A**: 해당 사례의 소스(`journal-posts.json`/`journal-mentions.json` 또는 상세 HTML)에 출처 링크만 최소 추가 후 `build-blog.py` 재빌드.
+- **A**: 해당 사례의 상세 HTML에 출처 링크와 JSON-LD `citation` 을 함께 최소 추가. `build-blog.py` 는 실행하지 않는다.
 - **B1**: 윤형이 이번 턴에 명시 지정한 항목만 A와 동일 처리.
 - **B2**: 승인 + (일시·장소·역할·공식 출처 1건 이상·포스터 근거) 전부 확보 시에만 기존 템플릿 복제 생성. 재료 누락 시 생성 금지·보류·누락 재료 요청.
 - JSON-LD(`citation`·`BlogPosting`)·`sitemap.xml`·`llms.txt` 함께 갱신. 인스타 임베드 URL은 정규화 형식만.
