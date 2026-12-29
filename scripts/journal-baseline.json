@@ -1,0 +1,21 @@
+{
+  "updated_at": "2026-12-29T00:52:52.609Z",
+  "counts": {
+    "sessions": 5,
+    "projects": 21,
+    "journalPages": 26,
+    "mp4": 25,
+    "sourceLinks": 204
+  },
+  "legacy": {
+    "findurflow": 433,
+    "jd_speedlab": 0,
+    "global_sports": 3,
+    "internal_terms": 0,
+    "le_labo_sumgyeol": 1,
+    "pii_phone": 0,
+    "pii_bizno": 0
+  },
+  "ig_nonconform": 0,
+  "news_relay_files": 0
+}

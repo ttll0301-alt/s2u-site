@@ -57,3 +57,18 @@ Separate from the static site: `rsvp/` (participant page), `admin/` (host consol
 - `CNAME` (domain binding), DNS, GitHub Pages settings.
 - `index (1).html` is an old copy; ignore it.
 - This repo is public: nothing private in commits or in this file.
+
+## S2:U 저널 불변 규칙
+
+저널(홈 `WORKS` + `journal/**`) 작업 시 영구 고정. 위반 금지. 전용 루프는 `.claude/skills/s2u-journal-sync` + `scripts/verify-journal.mjs`.
+
+- **하우스 디자인 토큰 불변:** 배경 `#0c0c0d`(`--off-black`), 보조 `#141416`(`--black-2`), 본문 `#f4f2ed`(`--bone`), 신호색 2종만(움직임 `#ff3d2e`, 회복 `#5b93d6`), 폰트 `Bebas Neue` + `Pretendard`, 헤어라인 구획(`1px solid rgba(244,242,237,0.14)`). 둥근 SaaS 카드·과장 마케팅 슬롭·내부 SEO 용어(`ANSWER CAPSULE`, `Tier B`, `handoff/`, `manifest.sha256`) 화면 노출 금지.
+- **대외 표기 규칙 (2026-12-26 현행):**
+  1. 팔로우·홍보 링크는 공식 인스타그램 **`@s2useoul`** (`https://www.instagram.com/s2useoul/`)만. `@findurflow__`·FYF 홍보 링크 잔존 금지.
+  2. 코치 직함 고정: **임창현 = "나이키 트레이닝 코치"**, **정다움 = "S2:U 대표 코치"** (`JD SPEEDLAB 대표` 아님).
+  3. 브랜드 정의 문장 유지: *"S2:U는 운동을 끝까지 설계한다. 깨우는 것부터 회복까지, 한 세션이 한 공연처럼 마무리된다."*
+  4. 파트너사 실명 표기 허용(가민 등을 "글로벌 스포츠 브랜드"로 억지 치환하지 않음). 단 `RE:COV SESSION · 숨결` 상세에 `LE LABO` 오기 금지.
+- **Instagram 링크·임베드 정규화 (2026-12-28~29):**
+  - iframe 삽입은 공통 함수에서 호스트(`instagram.com`/`www.instagram.com`) 검증 후 계정명 경로·쿼리·`#fragment` 제거 → 반드시 `https://www.instagram.com/{p|reel}/{코드}/embed/` (코드 대소문자 보존, `/embed/` 1회)로만. 유효하지 않으면 iframe 없이 원문 버튼·정보만.
+  - `인스타그램에서 보기` 원문 버튼은 등록 원문 URL을 `target="_blank" rel="noopener noreferrer"` 로 그대로. 저널 상세의 출처/인용 `instagram.com/<계정>/...` 링크는 임베드가 아니므로 계정명 유지.
+- **미디어·필터·접근성·기준선:** 초기 진입 MP4 자동 로드 0건·동시 재생 최대 1편·무음 원본에 가짜 소리 버튼 금지. 빈 필터(결과 0건) 버튼 노출 금지. 모든 사례는 공식 출처 링크 1건 이상 + 출처 목록↔JSON-LD(`citation`/`BlogPosting`) 100% 일치. 새 페이지 추가 시 `sitemap.xml`·`llms.txt` 동시 갱신. `scripts/journal-baseline.json` 임의 하향·재생성 금지(승인 배포 시 `--update-baseline` 상향만).
