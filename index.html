@@ -936,12 +936,18 @@
 
   /* ---- 카테고리 바 ---- */
   .viewbar{position:sticky; top:52px; z-index:30; background:rgba(12,12,13,0.92);
-    backdrop-filter:blur(12px); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+    backdrop-filter:blur(12px); border-top:1px solid var(--line); border-bottom:1px solid var(--line); overflow:hidden;}
+  /* 메뉴 위를 흐르는 빛: PROGRAMS(P) → JOURNAL(L) 를 S2:U 감도로 훑고 지나감 */
+  .viewbar::after{content:''; position:absolute; top:0; bottom:0; left:-160px; width:160px; pointer-events:none; z-index:2;
+    background:linear-gradient(90deg, transparent, rgba(255,61,46,0.0) 8%, rgba(255,61,46,0.55) 42%, rgba(91,147,214,0.50) 60%, transparent 92%);
+    filter:blur(7px); mix-blend-mode:screen; animation:navSweep 7s cubic-bezier(.55,0,.45,1) infinite;}
+  @keyframes navSweep{0%{left:-160px; opacity:0;} 7%{opacity:.9;} 90%{opacity:.9;} 100%{left:100%; opacity:0;}}
+  @media (prefers-reduced-motion: reduce){ .viewbar::after{display:none;} }
   .viewbar-in{max-width:1100px; margin:0 auto; padding:0 clamp(12px,4vw,56px);
     display:flex; gap:2px; overflow-x:auto; scrollbar-width:none;}
   .viewbar-in::-webkit-scrollbar{display:none;}
   .viewbar button{flex-shrink:0; background:none; border:none; cursor:pointer; position:relative;
-    padding:15px 16px; color:var(--bone-dim); font-family:'Pretendard'; font-size:13.5px; font-weight:500;
+    padding:15px 16px; color:rgba(244,242,237,0.86); font-family:'Pretendard'; font-size:13.5px; font-weight:600;
     white-space:nowrap; transition:color 0.25s ease;}
   .viewbar button::after{content:''; position:absolute; left:12px; right:12px; bottom:0; height:2px;
     background:var(--move-red); transform:scaleX(0); transition:transform 0.35s cubic-bezier(.7,0,.2,1);}
@@ -1204,7 +1210,7 @@
     <ul class="nav-list">
       <li><a href="#programs"><span class="num">01</span>PROGRAMS</a></li>
       <li><a href="#about"><span class="num">02</span>ABOUT</a></li>
-      <li><a href="#club"><span class="num">03</span>CLUB</a></li>
+      <li><a href="#club"><span class="num">03</span>COMMUNITY</a></li>
       <!-- 숨김 2026-12-29(윤형): 멤버십 <li><a href="#membership"><span class="num">04</span>MEMBERSHIP</a></li> -->
       <!-- 숨김 2026-12-29(윤형): 센터 <li><a href="#location"><span class="num">05</span>CENTER</a></li> -->
       <li><a href="#product"><span class="num">06</span>PRODUCT</a></li>
@@ -1248,7 +1254,7 @@
     <div class="viewbar-in">
       <button type="button" data-go="programs" class="on">PROGRAMS</button>
       <button type="button" data-go="about">ABOUT</button>
-      <button type="button" data-go="club">CLUB</button>
+      <button type="button" data-go="club">COMMUNITY</button>
       <!-- 숨김 2026-12-29(윤형): 멤버십 <button type="button" data-go="membership">MEMBERSHIP</button> -->
       <!-- 숨김 2026-12-29(윤형): 센터 <button type="button" data-go="location">CENTER</button> -->
       <button type="button" data-go="product">PRODUCT</button>
@@ -1324,7 +1330,7 @@
   </section>
 
   <div class="deck-head view" data-view="club" id="club">
-    <div class="eyebrow">03 · THE CLUB · FYF COMMUNITY</div>
+    <div class="eyebrow">03 · COMMUNITY · FYF &amp; M:M</div>
     <h2>흐름 안으로<br>들어오기</h2>
   </div>
 
@@ -1343,6 +1349,7 @@
     <section class="panel show" id="panelJoin">
       <div class="section-title display">FYF 커뮤니티 <span>세션</span></div>
       <p class="section-lede">S2:U 프로그램을 Find Your Flow 커뮤니티 세션에서 먼저 만나보세요. 마음에 들면 일일권 또는 정기권으로 바로 결제까지 이어집니다.</p>
+      <p class="section-lede"><b>M:M</b>(Movement Meets Movement)은 월스와일 무브먼트와 S2:U가 함께 운영하는 무브먼트 컬처 커뮤니티입니다. 2026.11.28 인왕산 Hiking &amp; Recovery로 시작했고, 기록은 <a href="/journal/sessions/mm-inwangsan-hiking-recovery/">저널</a>에서 볼 수 있습니다.</p>
 
       <div class="filter-row" id="joinFilter">
         <button class="filter-btn active" data-jcat="all">전체</button>
