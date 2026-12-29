@@ -61,15 +61,15 @@ S2:U는 움직임과 문화를 결합한 서울의 퍼포먼스 컬처 브랜드
 - 2026.09 헤아림 〈모닝 웰니스〉: DAY 1 — 슬로우 러닝 · 요가 · 염주 명상 · DAY 2 — 애니멀 플로우 · 호흡 · 서예
 - 2026.08.29 THE NORTH FACE: 노스페이스와 함께한 나이트 러닝 세션
 - 2026.07.17 ITAEWON COMMUNITY RUN: 오프닝 위크 커뮤니티 런 기획 · 운영 · SCR 라디오 디제잉
-- 2026.07 BALANSA × ONYOURMARK: 부산 스트릿 브랜드 협업 티셔츠
-- 2026.07 Sunday Morning: with yoaakim
 - 2026.06.23 WORLD CUP RUNNING SESSION: 월드컵 트라이얼 러닝 세션 · with 오버더피치, 온유어마크, 에이알씨, 푸마
 - 2026.04.29 FILA × ARC FLOAT TR9 2.0: 신제품 트라이얼 러닝
 - 2026.01.12 BANDITRUNNING TRIAL SESSION: 뉴욕 러닝 브랜드 밴디트의 국내 트라이얼 세션입니다.
 - 2025.11.21 nothing Running Trial: with eyesmag, wellness mate
 - 2025.10.09 애니멀 플로우: 동물의 움직임에서 영감을 받은 본연의 감각 회복 트레이닝
 - 2025.10.05 PAPER SEOUL 미니록스: 하이록스형 그룹 트레이닝
-- 2025.02 21일간의 도전: Find Your Flow 21일 프로젝트, 그 마무리
+- 2025.09.06 BALANSA × ONYOURMARK: 부산 스트릿 브랜드 협업 티셔츠
+- 2025.08.31 Sunday Morning: with yoaakim
+- 2025.01.31 – 02.21 21일간의 도전: Find Your Flow 21일 프로젝트, 그 마무리
 - S2:U × GORUCK DJ: GORUCK 럭킹 라이브 DJ 세션
 
 ## 자주 묻는 질문
@@ -109,12 +109,12 @@ S2:U 공식 인스타그램 @s2useoul에서 안내합니다.
 - [헤아림 〈모닝 웰니스〉](https://sustaintoyou.com/journal/projects/hearim-yeonnamjang/) · 2026.09
 - [THE NORTH FACE](https://sustaintoyou.com/journal/projects/north-face-night-run/) · 2026.08.29
 - [ITAEWON COMMUNITY RUN](https://sustaintoyou.com/journal/projects/itaewon-community-run/) · 2026.07.17
-- [Sunday Morning](https://sustaintoyou.com/journal/projects/sunday-morning/) · 2026.07
-- [BALANSA × ONYOURMARK](https://sustaintoyou.com/journal/projects/balansa-onyourmark/) · 2026.07
 - [WORLD CUP RUNNING SESSION](https://sustaintoyou.com/journal/projects/world-cup-running/) · 2026.06.23
-- [21일간의 도전](https://sustaintoyou.com/journal/projects/fyf-21day/) · 2026.06
 - [FILA × ARC FLOAT TR9 2.0](https://sustaintoyou.com/journal/projects/fila-arc-trial/) · 2026.04.29
 - [BANDITRUNNING TRIAL SESSION](https://sustaintoyou.com/journal/projects/bandit-trial/) · 2026.01.12
 - [nothing Running Trial](https://sustaintoyou.com/journal/projects/nothing-running-trial/) · 2025.11.21
 - [애니멀 플로우](https://sustaintoyou.com/journal/projects/animal-flow/) · 2025.10.09
 - [PAPER SEOUL 미니록스](https://sustaintoyou.com/journal/projects/paper-seoul-minirox/) · 2025.10.05
+- [BALANSA × ONYOURMARK](https://sustaintoyou.com/journal/projects/balansa-onyourmark/) · 2025.09.06
+- [Sunday Morning](https://sustaintoyou.com/journal/projects/sunday-morning/) · 2025.08.31
+- [21일간의 도전](https://sustaintoyou.com/journal/projects/fyf-21day/) · 2025.01.31 – 02.21
