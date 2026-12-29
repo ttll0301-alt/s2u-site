@@ -144,6 +144,9 @@ def build():
                 e["img"] = re.sub(r"\.(mp4|mov|webm)$", ".jpg", e["v"])
             entries.append(e)
 
+    hidden = {key(t) for t in extra.get("hidden", [])}
+    entries = [e for e in entries if key(e["t"]) not in hidden]
+
     # newest first; undated entries keep their order at the end
     dated = sorted([e for e in entries if e["date"]], key=lambda e: date_sort(e["date"]), reverse=True)
     return dated + [e for e in entries if not e["date"]]

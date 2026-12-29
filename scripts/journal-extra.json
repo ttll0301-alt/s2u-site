@@ -1,5 +1,11 @@
 {
-  "_readme": "profile/index.html #sessions가 저널의 원본입니다. overrides: 소개서에 없는 값(인스타 링크·장소 등)을 제목 기준으로 채움. manual: 소개서에 없는 지난 FYF 기록.",
+  "_readme": "profile/index.html #sessions가 저널의 원본입니다. overrides: 소개서에 없는 값(인스타 링크·장소 등)을 제목 기준으로 채움. manual: 소개서에 없는 지난 FYF 기록. hidden: 저널에서 뺀 항목 제목(2026-12-29 윤형 결정, 소개서 기록은 유지).",
+  "hidden": [
+    "FILA × ARC FLOAT TR9 2.0",
+    "Sunday Morning",
+    "애니멀 플로우",
+    "THE NORTH FACE"
+  ],
   "overrides": {
     "숨결": {
       "place": "RE:COV 송파"

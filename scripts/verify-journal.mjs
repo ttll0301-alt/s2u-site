@@ -57,6 +57,8 @@ function journalSlugs(kind) {
 const sessionPaths = journalSlugs("sessions");
 const projectPaths = journalSlugs("projects");
 const journalPages = [...sessionPaths, ...projectPaths];
+// 목록·sitemap에서 일부러 뺀 사례(상세 페이지는 noindex로 보존). 2026-12-29 윤형 결정.
+const HIDDEN = new Set(["journal/projects/fila-arc-trial", "journal/projects/sunday-morning", "journal/projects/animal-flow", "journal/projects/north-face-night-run"]);
 
 // ---- 1. 기준선 카운트 ----
 const mp4Count = ALL.filter((p) => p.toLowerCase().endsWith(".mp4")).length;
@@ -163,6 +165,7 @@ const sitemap = read(join(ROOT, "sitemap.xml"));
 const llms = read(join(ROOT, "llms.txt"));
 const syncMiss = [];
 for (const jp of journalPages) {
+  if (HIDDEN.has(jp)) continue;
   const url = `/${jp}/`;
   if (!sitemap.includes(url) && !sitemap.includes(`https://sustaintoyou.com${url}`)) syncMiss.push(`sitemap 누락: ${url}`);
 }
@@ -212,7 +215,7 @@ for (const jp of ["journal", ...journalPages]) {
 // ---- 6-4. 새 저널 디자인 유지 (build-blog.py 실행으로 예전 목록이 덮이는 것 방지) ----
 {
   const j = read(join(ROOT, "journal", "index.html"));
-  const missing = projectPaths.filter((p) => !j.includes(`${p.replace("journal/", "")}/`));
+  const missing = projectPaths.filter((p) => !HIDDEN.has(p) && !j.includes(`${p.replace("journal/", "")}/`));
   if (missing.length) fail(`저널 목록에서 프로젝트 링크 빠짐(예전 디자인으로 덮였는지 확인): ${missing.length}건`);
 }
 
