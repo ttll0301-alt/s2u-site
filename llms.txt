@@ -60,7 +60,6 @@ S2:U는 움직임과 문화를 결합한 서울의 퍼포먼스 컬처 브랜드
 - 2026.10.03 – 04 SUNN FESTIVAL 고성: 웰니스 세션 전체 기획 · 운영 · 애니멀 플로우 · 브레스워크 · 포레스트 런
 - 2026.09 헤아림 〈모닝 웰니스〉: DAY 1 — 슬로우 러닝 · 요가 · 염주 명상 · DAY 2 — 애니멀 플로우 · 호흡 · 서예
 - 2026.07.17 ITAEWON COMMUNITY RUN: 오프닝 위크 커뮤니티 런 기획 · 운영 · SCR 라디오 디제잉
-- 2026.06.23 WORLD CUP RUNNING SESSION: 월드컵 트라이얼 러닝 세션 · with 오버더피치, 온유어마크, 에이알씨, 푸마
 - 2026.01.12 BANDITRUNNING TRIAL SESSION: 뉴욕 러닝 브랜드 밴디트의 국내 트라이얼 세션입니다.
 - 2025.11.21 nothing Running Trial: with eyesmag, wellness mate
 - 2025.10.05 PAPER SEOUL 미니록스: 하이록스형 그룹 트레이닝
@@ -86,7 +85,7 @@ S2:1 GROUND MOVEMENT, S2:2 STRENGTH CAPACITY, S2:3 HYBRID ENGINE, S2:4 RECOVERY 
 
 S2:U 공식 인스타그램 @s2useoul에서 안내합니다.
 
-## 저널 사례 22
+## 저널 사례 21
 
 - [AFTER HOURS: DATA IN MOTION](https://sustaintoyou.com/journal/projects/data-in-motion-20261227/) · 2026.12.27
 - [AFTER HOURS: 멋眞양반들](https://sustaintoyou.com/journal/sessions/yangbans-pompidou-live/) · 2026.12.19
@@ -104,7 +103,6 @@ S2:U 공식 인스타그램 @s2useoul에서 안내합니다.
 - [서울공예박물관 나이트 세션](https://sustaintoyou.com/journal/sessions/seoul-craft-museum-night/) · 2026.10
 - [헤아림 〈모닝 웰니스〉](https://sustaintoyou.com/journal/projects/hearim-yeonnamjang/) · 2026.09
 - [ITAEWON COMMUNITY RUN](https://sustaintoyou.com/journal/projects/itaewon-community-run/) · 2026.07.17
-- [WORLD CUP RUNNING SESSION](https://sustaintoyou.com/journal/projects/world-cup-running/) · 2026.06.23
 - [BANDITRUNNING TRIAL SESSION](https://sustaintoyou.com/journal/projects/bandit-trial/) · 2026.01.12
 - [nothing Running Trial](https://sustaintoyou.com/journal/projects/nothing-running-trial/) · 2025.11.21
 - [PAPER SEOUL 미니록스](https://sustaintoyou.com/journal/projects/paper-seoul-minirox/) · 2025.10.05

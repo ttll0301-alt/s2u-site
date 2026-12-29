@@ -58,7 +58,7 @@ const sessionPaths = journalSlugs("sessions");
 const projectPaths = journalSlugs("projects");
 const journalPages = [...sessionPaths, ...projectPaths];
 // 목록·sitemap에서 일부러 뺀 사례(상세 페이지는 noindex로 보존). 2026-12-29 윤형 결정.
-const HIDDEN = new Set(["journal/projects/fila-arc-trial", "journal/projects/sunday-morning", "journal/projects/animal-flow", "journal/projects/north-face-night-run"]);
+const HIDDEN = new Set(["journal/projects/fila-arc-trial", "journal/projects/sunday-morning", "journal/projects/animal-flow", "journal/projects/north-face-night-run", "journal/projects/world-cup-running"]);
 
 // ---- 1. 기준선 카운트 ----
 const mp4Count = ALL.filter((p) => p.toLowerCase().endsWith(".mp4")).length;
