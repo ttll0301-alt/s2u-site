@@ -41,6 +41,8 @@ nav a{padding:12px 0}
 #enter{display:inline-block;text-decoration:none}
 @media(max-height:520px){#np,#hint,.tag{display:none}#mood{font-size:30px}#eq{height:22px}#hud{left:16px;bottom:14px}#snd{margin-top:6px;min-height:40px}#enter{font-size:18px;right:16px;bottom:14px;padding:9px 14px}header{padding:12px 16px}.logo{font-size:28px}}
 @media(max-width:640px){#mood{font-size:38px}#enter{font-size:20px;right:16px;bottom:18px}#hud{left:16px;bottom:80px}header{padding:14px 16px}.tag{display:none}}
+body.still #stage{background:url(center.jpg) center/cover;cursor:default}
+body.still #load,body.still #hud{display:none}
 </style>
 <div id="stage" role="img" aria-label="S2:U 트레이닝 센터를 입체로 둘러보는 장면. 누를 때마다 음악 장르와 조명이 바뀝니다."></div>
 <div id="load">SCANNING S2:U TRAINING CENTER…</div>
@@ -57,6 +59,13 @@ nav a{padding:12px 0}
 </div>
 <a id="enter" href="/" data-enter="">ENTER S2:U →</a>
 
+<script>
+/* ENTER, MENU and Esc work from the first moment: while the 3D is loading, or if it can't start (no WebGL, blocked library) */
+let introReady = false;
+const leaveEarly = hash => { if (window.parent !== window) window.parent.postMessage({s2u:'enter', hash, sound:false}, location.origin); else location.href = '/' + (hash || ''); };
+document.querySelectorAll('[data-enter]').forEach(a => a.addEventListener('click', e => { if (introReady) return; e.preventDefault(); leaveEarly(a.dataset.enter); }));
+addEventListener('keydown', e => { if (!introReady && e.key === 'Escape') leaveEarly(''); });
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 /* iPhone: play as media, so the ring/silent switch doesn't mute the music */
@@ -402,6 +411,7 @@ function enterSite(hash){
 }
 document.querySelectorAll('[data-enter]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); enterSite(a.dataset.enter); }));
 addEventListener('keydown', e => { if (e.key === 'Escape') enterSite(''); });
+introReady = true;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 loadEl.style.opacity = 0; setTimeout(() => loadEl.remove(), 700);
 const clock = new T.Clock(); let t = 0, phase = 0, lastHud = 0;
@@ -437,7 +447,12 @@ function frame(){
   requestAnimationFrame(frame);
 }
 frame();
-})();
+})().catch(err => {
+  /* no 3D on this device: show the still photo instead of "SCANNING…" */
+  console.warn('S2:U intro: 3D unavailable, showing the photo', err);
+  if (introReady) return;
+  document.body.classList.add('still');
+});
 </script>
 </body>
 </html>
