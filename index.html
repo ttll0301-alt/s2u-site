@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <script>/* RSVP 운영: 초대·로그인 메일 링크가 홈으로 열리면 운영 화면으로 넘긴다 */if(/access_token=|error_code=/.test(location.hash))location.replace("/admin/"+location.hash);</script>
+<script>/* 저널은 /journal/ 한 곳에서만 보여준다 */if(location.hash==="#journal")location.replace("/journal/#journal");</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="dark">
@@ -1209,7 +1210,7 @@
       <li><a href="#product"><span class="num">06</span>PRODUCT</a></li>
       <li><a href="#lifestyle"><span class="num">07</span>LIFESTYLE</a></li>
       <li><a href="#cadence"><span class="num">08</span>CADENCE</a></li>
-      <li><a href="#journal"><span class="num">09</span>JOURNAL</a></li>
+      <li><a href="/journal/#journal"><span class="num">09</span>JOURNAL</a></li>
     </ul>
     <div class="nav-foot">
       <span>SEOUL, KR</span>
@@ -3374,6 +3375,7 @@ ${pts}
     document.getElementById('viewbar').addEventListener('click', function(e){
       const b = e.target.closest('button[data-go]');
       if(!b) return;
+      if(b.dataset.go === 'journal'){ location.href = '/journal/#journal'; return; }
       setView(b.dataset.go);
       const bar = document.getElementById('viewbar');
       // 고른 탭의 첫 화면으로: 탭 바 바로 아래에서 내용이 시작되게 (아래쪽에서 눌러도 위로 올라옴)

@@ -918,3 +918,42 @@ body {
   grid-column: 1 / -1;
   aspect-ratio: 3 / 2;
 }
+
+/* 상세 페이지: 사진 썸네일은 모두 3:4 세로형, 영상과 사진 둘레에 여백을 두지 않는다 */
+.r6-detail .case-hero-picture:not(.is-portrait) {
+  place-items: start;
+  background: none;
+}
+
+.r6-detail .case-gallery img,
+.r6-detail .case-gallery img[src$="datainmotion-14.jpg"] {
+  grid-column: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+/* 한 장뿐인 사진은 자르지 않고 원본 비율로 크게 */
+.r6-detail .case-gallery img:only-child {
+  grid-column: 1 / -1;
+  width: min(100%, 560px);
+  aspect-ratio: auto;
+}
+
+@media (max-width: 500px) {
+  .r6-detail .case-hero-picture:not(.is-portrait) :is(img, video) {
+    width: 100%;
+    max-height: none;
+  }
+
+  .r6-detail .case-dj-figure video {
+    max-height: none;
+  }
+
+  .r6-detail .case-gallery img:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+.r6-detail .case-gallery img[src$="sunn-1.jpg"] {
+  object-position: 4% 50%;
+}
