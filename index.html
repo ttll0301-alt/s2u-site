@@ -573,6 +573,7 @@
   .fb-cases li{align-self:start; display:grid; grid-template-columns:64px minmax(0,1fr); column-gap:8px; font-size:12.5px; line-height:1.6; color:var(--bone); word-break:keep-all;}
   .fb-cases li + li{margin-top:8px;}
   .fb-cases li span{color:var(--bone-dim); letter-spacing:0.04em;}
+  body[data-tab="brands"] #payBtn{display:none !important;}   /* 브랜드 탭에서는 결제 버튼 숨김 */
   .fb-cta{display:inline-flex; align-items:center; min-height:48px; margin-top:36px; padding:0 22px; border:1px solid var(--bone); color:var(--bone); font-size:14.5px; font-weight:700; text-decoration:none;}
   .fb-cta:hover,.fb-cta:focus-visible{background:var(--bone); color:var(--off-black);}
   @media (max-width:960px){.fb-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
@@ -3370,6 +3371,7 @@ ${pts}
 
   /* ---- 뷰 전환 + 상시 결제 ---- */
   window.setView = function(name){
+    document.body.dataset.tab = name;
     document.querySelectorAll('.view').forEach(function(el){
       el.classList.toggle('on', el.dataset.view === name);
     });

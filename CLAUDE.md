@@ -23,6 +23,10 @@ Single-file static site (`index.html`) with data arrays inline. No build step. E
 Line numbers drift: `grep -n "const sessions\|const events\|const photoSessions\|const WORKS" index.html`.
 Copy an existing entry's shape exactly when adding one; keep date format `YYYY.MM.DD`.
 
+### 홈 메뉴 (2026-12-29 윤형 결정)
+
+ABOUT · FOR BRANDS · COMMUNITY · PRODUCT · PLAYLIST · JOURNAL. PROGRAMS는 ABOUT 안(`#programs`)으로 합침. 메뉴를 바꾸면 `index.html`과 `journal/index.html`(탭 바 + 오버레이 메뉴)을 함께 고친다. 결제하기 버튼은 FOR BRANDS 탭에서 숨김. 머천다이즈의 "글로벌 스포츠 브랜드" 문구는 그대로 유지.
+
 ## Media
 
 - Files sit in the repo root next to `index.html`; videos as `.mp4` with a same-name `.jpg` poster (`fyf-<slug>.mp4` / `.jpg`).
