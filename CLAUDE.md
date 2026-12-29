@@ -64,10 +64,10 @@ Separate from the static site: `rsvp/` (participant page), `admin/` (host consol
 
 - **하우스 디자인 토큰 불변:** 배경 `#0c0c0d`(`--off-black`), 보조 `#141416`(`--black-2`), 본문 `#f4f2ed`(`--bone`), 신호색 2종만(움직임 `#ff3d2e`, 회복 `#5b93d6`), 폰트 `Bebas Neue` + `Pretendard`, 헤어라인 구획(`1px solid rgba(244,242,237,0.14)`). 둥근 SaaS 카드·과장 마케팅 슬롭·내부 SEO 용어(`ANSWER CAPSULE`, `Tier B`, `handoff/`, `manifest.sha256`) 화면 노출 금지.
 - **대외 표기 규칙 (2026-12-26 현행):**
-  1. 팔로우·홍보 링크는 공식 인스타그램 **`@s2useoul`** (`https://www.instagram.com/s2useoul/`)만. `@findurflow__`·FYF 홍보 링크 잔존 금지.
+  1. 팔로우·홍보 링크는 공식 인스타그램 **`@s2useoul`** (`https://www.instagram.com/s2useoul/`)만. FYF(`@findurflow__`)는 S2:U 자체 게시물과 섞지 않고 **'FYF 커뮤니티'** 로 따로 묶어 표기한다(2026-12-29 윤형 결정). `자체 게시물 · findurflow__` 표기 금지.
   2. 코치 직함 고정: **임창현 = "나이키 트레이닝 코치"**, **정다움 = "S2:U 대표 코치"** (`JD SPEEDLAB 대표` 아님).
   3. 브랜드 정의 문장 유지: *"S2:U는 운동을 끝까지 설계한다. 깨우는 것부터 회복까지, 한 세션이 한 공연처럼 마무리된다."*
-  4. 파트너사 실명 표기 허용(가민 등을 "글로벌 스포츠 브랜드"로 억지 치환하지 않음). 단 `RE:COV SESSION · 숨결` 상세에 `LE LABO` 오기 금지.
+  4. 파트너사 실명 표기 허용(가민 등을 "글로벌 스포츠 브랜드"로 억지 치환하지 않음). `RE:COV SESSION · 숨결` 상세의 `르 라보(LE LABO)` 제품 표기는 그대로 유지한다(2026-12-29 윤형 결정).
 - **Instagram 링크·임베드 정규화 (2026-12-28~29):**
   - iframe 삽입은 공통 함수에서 호스트(`instagram.com`/`www.instagram.com`) 검증 후 계정명 경로·쿼리·`#fragment` 제거 → 반드시 `https://www.instagram.com/{p|reel}/{코드}/embed/` (코드 대소문자 보존, `/embed/` 1회)로만. 유효하지 않으면 iframe 없이 원문 버튼·정보만.
   - `인스타그램에서 보기` 원문 버튼은 등록 원문 URL을 `target="_blank" rel="noopener noreferrer"` 로 그대로. 저널 상세의 출처/인용 `instagram.com/<계정>/...` 링크는 임베드가 아니므로 계정명 유지.

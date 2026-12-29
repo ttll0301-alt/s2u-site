@@ -233,10 +233,12 @@ warn("한국어 텍스트 핏 & 반응형(1440/390/320px) 확인: 이 환경에�
 function loadBaseline() { try { return JSON.parse(read(BASELINE)); } catch { return null; } }
 
 // 레거시 WARN 정리
-if (legacy.findurflow) warn(`레거시 @findurflow__ 홍보 표기: ${legacy.findurflow}건`);
+// FYF는 'FYF 커뮤니티'로 분리 표기 (2026-12-29 결정)
+const fyfMixed = termCount(/자체 게시물 · findurflow__/g);
+if (fyfMixed) fail(`FYF가 S2:U 자체 게시물로 섞임: ${fyfMixed}건`);
 if (legacy.jd_speedlab) warn(`레거시 'JD SPEEDLAB 대표' 표기: ${legacy.jd_speedlab}건`);
 if (legacy.global_sports) warn(`레거시 '글로벌 스포츠 브랜드' 억지 치환: ${legacy.global_sports}건 (파트너 실명 허용됨 → 정비 후보)`);
-if (legacy.le_labo_sumgyeol) warn(`숨결 상세 'LE LABO' 오기: ${legacy.le_labo_sumgyeol}건`);
+// 숨결의 LE LABO 제품 표기는 유지하기로 결정 (2026-12-29)
 if (legacy.internal_terms) warn(`내부 개발/SEO 용어 노출: ${legacy.internal_terms}건`);
 if (piiPhone) warn(`개인 휴대폰 번호(플레이스홀더·공개 대표번호 제외): ${piiPhone}건 — ${[...piiFiles].join(", ")}`);
 if (piiBiz) warn(`사업자등록번호 패턴: ${piiBiz}건`);

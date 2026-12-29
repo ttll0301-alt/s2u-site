@@ -58,5 +58,5 @@ description: 노션 '외부 언급(UGC) 수집' DB의 기사·유튜브·인스�
 - 배포 후 `https://sustaintoyou.com/journal/` HTTP 200 + 신규 노출 확인, 1줄 완료 보고.
 
 ## 레거시 정비 (별건, 자동 금지)
-`--baseline-audit` 가 WARN으로 분리하는 항목(`@findurflow__`, `글로벌 스포츠 브랜드`, 숨결 `LE LABO` 등)은
+`--baseline-audit` 가 WARN으로 분리하는 항목(`글로벌 스포츠 브랜드` 등)은
 윤형이 건별로 지시할 때만 정비한다. 임의 일괄 수정 금지. 정비 반영 시에도 4단계 승인 게이트를 거친다.
