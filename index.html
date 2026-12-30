@@ -468,9 +468,8 @@
   .brand-p{margin-top:22px; max-width:620px; font-size:16px; line-height:1.8; color:var(--bone-dim);}
   .brand-p strong{color:var(--bone); font-weight:600;}
   .brand-p + .brand-p{margin-top:16px;}
-  .about-film{margin-top:clamp(44px,6vw,80px); aspect-ratio:16/9; background:#0c0c0d; overflow:hidden;}
+  .about-film{margin:clamp(44px,6vw,80px) calc(50% - 50vw) 0; aspect-ratio:16/9; background:#0c0c0d; overflow:hidden;}
   .about-film video{width:100%; height:100%; object-fit:cover; display:block;}
-  @media (max-width:640px){.about-film{margin-inline:calc(-1 * clamp(20px,5vw,56px));}}
 
   /* ---- HERO ---- */
   .hero{position:relative; min-height:100svh; display:flex; flex-direction:column;
@@ -1276,7 +1275,7 @@
       <h2 class="brand-h">우리는 왜<br><em>S2:U</em>인가</h2>
       <p class="brand-p"><strong>운동은 끝나도 삶은 계속됩니다.</strong> S2:U는 트레이닝과 회복, 그리고 함께하는 사람들을 하나의 흐름으로 잇습니다.</p>
       <p class="brand-p">Movement에서 시작해 Recovery를 지나, Community 안에서 다시 You로 돌아옵니다.</p>
-      <div class="about-film"><video id="aboutFilm" data-src="s2u-about-film.mp4" poster="s2u-about-film.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="퐁피두센터 한화에서 열린 밴드 양반들 라이브 영상, 소리 없음"></video></div>
+      <div class="about-film"><video id="aboutFilm" data-src="s2u-about-film.mp4?v=2" data-src-m="s2u-about-film-m.mp4?v=2" poster="s2u-about-film.jpg?v=2" width="1920" height="1080" muted loop playsinline preload="none" aria-label="퐁피두센터 한화에서 열린 밴드 양반들 라이브 영상, 소리 없음"></video></div>
     </div>
     <div class="brand-sec" id="programs">
       <div class="eyebrow">PROGRAM IP</div>
@@ -3781,12 +3780,16 @@ ${pts}
 })();
 </script>
 <script>
-/* ABOUT-FILM: load just before it scrolls in, play only on screen; reduced motion gets controls instead. */
+/* ABOUT-FILM: nothing on first load; after the first scroll buffer one screen ahead, play only on screen; 720p for phones and data saver; reduced motion gets controls. */
 (function(){ var v=document.getElementById('aboutFilm'); if(!v) return;
-  function load(){ if(!v.src) v.src=v.dataset.src; }
-  v.muted=true;
+  var net=navigator.connection||{}, small=innerWidth*(window.devicePixelRatio||1)<=1300||innerWidth<=640||net.saveData, on=false;
+  function load(){ if(!v.src){ v.preload='auto'; v.src=small?v.dataset.srcM:v.dataset.src; } }
+  function play(){ if(on&&!document.hidden){ var p=v.play(); if(p) p.catch(function(e){ if(e.name==='NotAllowedError') v.controls=true; }); } }
+  v.muted=true; v.defaultMuted=true;
   if(!('IntersectionObserver' in window)||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){ load(); v.controls=true; return; }
-  new IntersectionObserver(function(es){ if(es[es.length-1].isIntersecting){ load(); v.play().catch(function(){ v.controls=true; }); } else v.pause(); },{rootMargin:'120px'}).observe(v);
+  addEventListener('scroll',function(){ new IntersectionObserver(function(es){ if(es[es.length-1].isIntersecting) load(); },{rootMargin:'100% 0px'}).observe(v); },{once:true,passive:true});
+  new IntersectionObserver(function(es){ on=es[es.length-1].isIntersecting; if(on){ load(); play(); } else v.pause(); }).observe(v);
+  document.addEventListener('visibilitychange',play);
 })();
 </script>
 </body>
