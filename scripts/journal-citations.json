@@ -1,0 +1,3526 @@
+{
+  "_schema": "s2u-journal-citations/v1",
+  "_readme": "S2:U 저널 사례별 공개 출처(citations) 및 /journal/sources/ 정본. 비인스타 출처(news·official·youtube·naver_blog·blog·web·playlist)와 @s2useoul 미태그 외부 인스타그램 게시물(tags_s2u: false)을 모두 지원한다. 인스타 iframe 임베드 시에는 scripts/build-blog.py의 normalize_instagram_embed_url()로 https://www.instagram.com/{p|reel}/{code}/embed/ 형식만 허용한다.",
+  "source_types": [
+    "news",
+    "official",
+    "youtube",
+    "naver_blog",
+    "blog",
+    "web",
+    "instagram",
+    "playlist"
+  ],
+  "cases": {
+    "sessions/yangbans-pompidou-live": [
+      {
+        "url": "https://www.centrepompidou-hanwha.kr/programs/detail?pageClosed=1&pageOpen=1&seq=218&status=open",
+        "title": "퐁피두 공식 멋眞양반들 프로그램",
+        "source_type": "official",
+        "publisher": "퐁피두센터 한화 공식 웹사이트",
+        "relation": "행사 연계",
+        "tags_s2u": false,
+        "approved": true
+      },
+      {
+        "url": "https://www.newsis.com/view/NISX20261221_0003916987",
+        "title": "포레스텔라가 들려주는 샤갈…퐁피두센터 한화의 크리스마스",
+        "source_type": "news",
+        "publisher": "뉴시스",
+        "relation": "행사 연계",
+        "tags_s2u": false,
+        "approved": true
+      },
+      {
+        "url": "https://www.ftoday.co.kr/news/articleView.html?idxno=372756",
+        "title": "[메세나브리핑-12월4주] 씨네큐브, '배리어프리 영화 상영회' 성료 외",
+        "source_type": "news",
+        "publisher": "파이낸셜투데이",
+        "relation": "행사 연계",
+        "tags_s2u": false,
+        "approved": true
+      },
+      {
+        "url": "https://www.thepress1.com/bbs/board.php?bo_table=news&me_code=20&me_id=11&wr_id=14080",
+        "title": "더프레스1 멋眞양반들 행사 보도",
+        "source_type": "news",
+        "publisher": "더프레스1",
+        "relation": "행사 연계",
+        "tags_s2u": false,
+        "approved": true
+      },
+      {
+        "url": "https://www.instagram.com/mmm_mag_official/reel/DhIc90QS51W/",
+        "title": "mmm 매거진의 멋眞양반들 현장",
+        "source_type": "instagram",
+        "publisher": "mmm_mag_official",
+        "relation": "행사 연계",
+        "tags_s2u": false,
+        "approved": true
+      },
+      {
+        "url": "https://www.news1.kr/life-culture/performance-exhibition/6393650",
+        "title": "\"샤갈·레픽 아나돌과 만나기\"…그림과 음악이 함께하는 겨울",
+        "source_type": "news",
+        "publisher": "뉴스1",
+        "relation": "행사 연계",
+        "tags_s2u": false,
+        "approved": true
+      },
+      {
+        "url": "https://www.cnbizm.com/news/articleView.html?idxno=325611",
+        "title": "퐁피두센터 한화, 재즈 공연·특별 도슨트 등 연말 프로그램 진행",
+        "source_type": "news",
+        "publisher": "CNB저널(문화경제)",
+        "relation": "행사 연계",
+        "tags_s2u": false,
+        "approved": true
+      },
+      {
+        "url": "https://www.withinnews.co.kr/news/view.html?section=190&category=191&item=&no=41380",
+        "title": "퐁피두센터 한화, 포레스텔라가 들려주는 샤갈부터 레픽 아나돌의 AI 예술까지",
+        "source_type": "news",
+        "publisher": "위드인뉴스",
+        "relation": "행사 연계",
+        "tags_s2u": false,
+        "approved": true
+      }
+    ],
+    "sessions/recov-sumgyeol-sauna": [
+      {
+        "url": "https://www.instagram.com/s2useoul/p/DhALdhsmsOE/",
+        "title": "숨결 · 공식 사진 기록 (@s2useoul · 2026.12.16)",
+        "source_type": "instagram",
+        "publisher": "s2useoul",
+        "relation": "자체 게시물",
+        "tags_s2u": true,
+        "approved": true
+      },
+      {
+        "url": "https://www.instagram.com/s2useoul/reel/DhDBNIME7Z4/",
+        "title": "숨결 · 공식 필름 (@s2useoul · 2026.12.17)",
+        "source_type": "instagram",
+        "publisher": "s2useoul",
+        "relation": "자체 게시물",
+        "tags_s2u": true,
+        "approved": true
+      }
+    ],
+    "sessions/mm-inwangsan-hiking-recovery": [
+      {
+        "url": "https://www.instagram.com/kjooonh/p/DgU5EpxIz2d/",
+        "title": "파트너의 M:M 첫 행사 회고",
+        "source_type": "instagram",
+        "publisher": "kjooonh",
+        "relation": "직접 언급",
+        "tags_s2u": false,
+        "approved": true
+      },
+      {
+        "url": "https://www.instagram.com/worthwhile_movement/p/DgCK1JCk3i6/",
+        "title": "@worthwhile_movement 게시물 · 2026.11.21",
+        "source_type": "instagram",
+        "publisher": "worthwhile_movement",
+        "relation": "직접 언급",
+        "tags_s2u": false,
+        "approved": true
+      },
+      {
+        "url": "https://www.instagram.com/worthwhile_movement/p/Df9mhLAkxUW/",
+        "title": "@worthwhile_movement 게시물 · 2026.11.20",
+        "source_type": "instagram",
+        "publisher": "worthwhile_movement",
+        "relation": "직접 언급",
+        "tags_s2u": false,
+        "approved": true
+      },
+      {
+        "url": "https://www.instagram.com/yang_and_richh/p/Dg6EDsMGLK_/",
+        "title": "M:M 첫 세션·의류 체험 참가 후기",
+        "source_type": "instagram",
+        "publisher": "yang_and_richh",
+        "relation": "직접 언급",
+        "tags_s2u": false,
+        "approved": true
+      },
+      {
+        "url": "https://www.instagram.com/runnmanii/p/DgppbofmAlZ/",
+        "title": "M:M 인왕산·브레스워크 참가 후기",
+        "source_type": "instagram",
+        "publisher": "runnmanii",
+        "relation": "직접 태그",
+        "tags_s2u": true,
+        "approved": true
+      },
+      {
+        "url": "https://www.instagram.com/_newun/p/Dgn7YAfEyIM/",
+        "title": "M:M 코치 인솔·회복 참가 후기",
+        "source_type": "instagram",
+        "publisher": "_newun",
+        "relation": "직접 언급",
+        "tags_s2u": false,
+        "approved": true
+      },
+      {
+        "url": "https://www.instagram.com/gymsummerfairy/p/DgSTJ5aHUEf/",
+        "title": "인왕산 하이킹·아로마 브레스워크 후기",
+        "source_type": "instagram",
+        "publisher": "gymsummerfairy",
+        "relation": "직접 태그",
+        "tags_s2u": true,
+        "approved": true
+      }
+    ],
+    "sessions/mbn-marathon-shakeout-run": [
+      {
+        "url": "https://www.instagram.com/choidanl/reel/DgFV0xWSTmV/",
+        "title": "MBN 쉐이크아웃 참가자 현장 기록",
+        "source_type": "instagram",
+        "publisher": "choidanl",
+        "relation": "직접 태그",
+        "tags_s2u": true,
+        "approved": true
+      }
+    ],
+    "sessions/seoul-craft-museum-night": [
+      {
+        "url": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S260930095319768387",
+        "title": "서울공예박물관 뮤지엄 나이트 런 공식 모집",
+        "source_type": "official",
+        "publisher": "서울특별시 공공서비스예약",
+        "relation": "같은 장소의 별도 안내",
+        "tags_s2u": false,
+        "approved": true
+      },
+      {
+        "url": "https://www.instagram.com/_hailey_pk/reel/DeRqg8NvSfL/",
+        "title": "뮤지엄 나이트 런 참가자 후기",
+        "source_type": "instagram",
+        "publisher": "_hailey_pk",
+        "relation": "직접 태그",
+        "tags_s2u": true,
+        "approved": true
+      }
+    ],
+    "projects/animal-flow": [
+      {
+        "url": "https://www.instagram.com/findurflow__/reel/DPlt-mdkq0S/",
+        "title": "@findurflow__ 릴스 · 2025.10.09",
+        "source_type": "instagram",
+        "publisher": "findurflow__",
+        "relation": "FYF 커뮤니티",
+        "tags_s2u": false,
+        "approved": true,
+        "id": "source-44941d828393"
+      }
+    ],
+    "projects/balansa-onyourmark": [
+      {
+        "url": "https://www.instagram.com/findurflow__/p/DOSj3hJACqV/",
+        "title": "발란사 × 온유어마크 협업 티셔츠 안내 (@findurflow__ · 2025.09.06)",
+        "source_type": "instagram",
+        "publisher": "findurflow__",
+        "relation": "FYF 커뮤니티",
+        "tags_s2u": false,
+        "approved": true,
+        "id": "source-7691575678a9"
+      }
+    ],
+    "projects/bandit-trial": [
+      {
+        "url": "https://www.instagram.com/findurflow__/p/DTaD1IGEvDt/",
+        "title": "BANDITRUNNING 트라이얼 세션 기록 (@findurflow__ · 2026.01.12)",
+        "source_type": "instagram",
+        "publisher": "findurflow__",
+        "relation": "FYF 커뮤니티",
+        "tags_s2u": false,
+        "approved": true,
+        "id": "source-e88f36ece7bd"
+      }
+    ],
+    "projects/data-in-motion-20261227": [
+      {
+        "url": "https://www.instagram.com/s2useoul/p/DhJ97oLA623/",
+        "title": "AFTER HOURS: DATA IN MOTION 공식 안내 (@s2useoul · 2026.12.19)",
+        "source_type": "instagram",
+        "publisher": "s2useoul",
+        "relation": "자체 게시물",
+        "tags_s2u": true,
+        "approved": true,
+        "id": "source-065b2f2dae93"
+      },
+      {
+        "url": "https://www.centrepompidou-hanwha.kr/programs/detail?seq=224",
+        "title": "퐁피두 공식 DATA IN MOTION 프로그램",
+        "source_type": "official",
+        "publisher": "퐁피두센터 한화",
+        "relation": "행사 연계",
+        "tags_s2u": false,
+        "approved": true,
+        "id": "source-6979cf8c5af3"
+      },
+      {
+        "url": "https://www.edaily.co.kr/News/Read?newsId=04680566645681472&mediaCodeNo=257",
+        "title": "춤추면서 보면 작품이 다르게 보인다?…미술관 '사일런트 디스코'",
+        "source_type": "news",
+        "publisher": "이데일리",
+        "relation": "행사 연계",
+        "tags_s2u": false,
+        "approved": true,
+        "id": "source-0eefd8ca5c27"
+      },
+      {
+        "url": "https://biz.heraldcorp.com/article/10980368",
+        "title": "눈 내리는 풍경 속 온기…연말 분위기 낭낭한 전시들",
+        "source_type": "news",
+        "publisher": "헤럴드경제",
+        "relation": "행사 연계",
+        "tags_s2u": false,
+        "approved": true
+      },
+      {
+        "url": "https://www.ajunews.com/view/20261222101141272",
+        "title": "눈 덮인 파리, 이탈리아 창밖…크리스마스엔 미술관으로",
+        "source_type": "news",
+        "publisher": "아주경제",
+        "relation": "행사 연계",
+        "tags_s2u": false,
+        "approved": true
+      },
+      {
+        "url": "https://www.newsis.com/view/NISX20261221_0003916987",
+        "title": "포레스텔라가 들려주는 샤갈…퐁피두센터 한화의 크리스마스",
+        "source_type": "news",
+        "publisher": "뉴시스",
+        "relation": "행사 연계",
+        "tags_s2u": false,
+        "approved": true
+      },
+      {
+        "url": "https://www.ftoday.co.kr/news/articleView.html?idxno=372756",
+        "title": "[메세나브리핑-12월4주] 씨네큐브, '배리어프리 영화 상영회' 성료 외",
+        "source_type": "news",
+        "publisher": "파이낸셜투데이",
+        "relation": "행사 연계",
+        "tags_s2u": false,
+        "approved": true
+      },
+      {
+        "url": "https://www.withinnews.co.kr/news/view.html?section=190&category=191&item=&no=41380",
+        "title": "퐁피두센터 한화, 포레스텔라가 들려주는 샤갈부터 레픽 아나돌의 AI 예술까지",
+        "source_type": "news",
+        "publisher": "위드인뉴스",
+        "relation": "행사 연계",
+        "tags_s2u": false,
+        "approved": true
+      },
+      {
+        "url": "https://www.youtube.com/shorts/rqvb0QOwETc",
+        "title": "AFTER HOURS: DATA IN MOTION 현장 쇼츠 (@kimeuihan)",
+        "source_type": "youtube",
+        "publisher": "YouTube",
+        "relation": "행사 연계",
+        "tags_s2u": false,
+        "approved": true,
+        "id": "source-d81ef4322ebe"
+      }
+    ],
+    "projects/fila-arc-trial": [
+      {
+        "url": "https://www.instagram.com/findurflow__/reel/DXtZR8GAEi0/",
+        "title": "@findurflow__ 릴스 · 2026.04.29",
+        "source_type": "instagram",
+        "publisher": "findurflow__",
+        "relation": "FYF 커뮤니티",
+        "tags_s2u": false,
+        "approved": true,
+        "id": "source-c5fd9977ffc7"
+      },
+      {
+        "url": "https://www.instagram.com/findurflow__/p/DXoURbmnxAj/",
+        "title": "FILA × ARC FLOAT TR9 발매 세션 기록 (@findurflow__ · 2026.04.27)",
+        "source_type": "instagram",
+        "publisher": "findurflow__",
+        "relation": "FYF 커뮤니티",
+        "tags_s2u": false,
+        "approved": true,
+        "id": "source-0d50ab05d70b"
+      }
+    ],
+    "projects/fyf-21day": [
+      {
+        "url": "https://www.instagram.com/findurflow__/reel/DGVZteeyVTT/",
+        "title": "@findurflow__ 릴스 · 2025.02.21",
+        "source_type": "instagram",
+        "publisher": "findurflow__",
+        "relation": "FYF 커뮤니티",
+        "tags_s2u": false,
+        "approved": true,
+        "id": "source-2149621e1a86"
+      },
+      {
+        "url": "https://www.instagram.com/findurflow__/p/DFcb0ckyAHJ/",
+        "title": "3 WEEKS EVERYDAY 21일 프로젝트 시작 안내 (@findurflow__ · 2025.01.30)",
+        "source_type": "instagram",
+        "publisher": "findurflow__",
+        "relation": "FYF 커뮤니티",
+        "tags_s2u": false,
+        "approved": true,
+        "id": "source-91a3b4381f75"
+      }
+    ],
+    "projects/garmin-pangyo-night-run": [
+      {
+        "url": "https://www.instagram.com/s2useoul/reel/Df86wJ9AnVg/",
+        "title": "@s2useoul 릴스 · 2026.11.19",
+        "source_type": "instagram",
+        "publisher": "s2useoul",
+        "relation": "자체 게시물",
+        "tags_s2u": true,
+        "approved": true,
+        "id": "source-762bbf5a1ebc"
+      },
+      {
+        "url": "https://www.instagram.com/ye_kon.g/p/DfoJTFjn9G5/",
+        "title": "판교 가민 러닝 참가자 후기",
+        "source_type": "instagram",
+        "publisher": "ye_kon.g",
+        "relation": "직접 언급",
+        "tags_s2u": false,
+        "approved": true,
+        "id": "source-bd2b0d51d382"
+      },
+      {
+        "url": "https://www.instagram.com/ilaayyda_/p/DfqnBoVGFgI/",
+        "title": "판교 가민 트라이얼 참가 후기 추가",
+        "source_type": "instagram",
+        "publisher": "ilaayyda_",
+        "relation": "직접 언급",
+        "tags_s2u": false,
+        "approved": true,
+        "id": "source-05dd05678a8c"
+      },
+      {
+        "url": "https://www.instagram.com/s2useoul/p/DfzNSfWGhUb/",
+        "title": "@s2useoul 게시물 · 2026.11.16",
+        "source_type": "instagram",
+        "publisher": "s2useoul",
+        "relation": "자체 게시물",
+        "tags_s2u": true,
+        "approved": true,
+        "id": "source-94d3fc14e514"
+      }
+    ],
+    "projects/garmin-samseong": [
+      {
+        "url": "https://www.instagram.com/s2useoul/reel/DgRsezmigzt/",
+        "title": "@s2useoul 릴스 · 2026.11.27",
+        "source_type": "instagram",
+        "publisher": "s2useoul",
+        "relation": "자체 게시물",
+        "tags_s2u": true,
+        "approved": true,
+        "id": "source-eed66d93ee05"
+      },
+      {
+        "url": "https://www.instagram.com/hm_x_0/p/DgACs_xD7yb/",
+        "title": "무역센터점 가민 워치 러닝 후기",
+        "source_type": "instagram",
+        "publisher": "hm_x_0",
+        "relation": "직접 태그",
+        "tags_s2u": true,
+        "approved": true,
+        "id": "source-e4d5d05d459c"
+      },
+      {
+        "url": "https://www.instagram.com/pickysaurs/p/DfzGS7skxNQ/",
+        "title": "무역센터점 가민 트라이얼 후기",
+        "source_type": "instagram",
+        "publisher": "pickysaurs",
+        "relation": "직접 태그",
+        "tags_s2u": true,
+        "approved": true,
+        "id": "source-77ee8c4d9b7a"
+      },
+      {
+        "url": "https://www.instagram.com/s2useoul/p/Df06C0qmqeV/",
+        "title": "@s2useoul 게시물 · 2026.11.16",
+        "source_type": "instagram",
+        "publisher": "s2useoul",
+        "relation": "자체 게시물",
+        "tags_s2u": true,
+        "approved": true,
+        "id": "source-e4f8f999f41d"
+      },
+      {
+        "url": "https://www.instagram.com/keepit.young/p/DfyHrdmmN0S/",
+        "title": "무역센터점 가민 착용 러닝 후기",
+        "source_type": "instagram",
+        "publisher": "keepit.young",
+        "relation": "직접 태그",
+        "tags_s2u": true,
+        "approved": true,
+        "id": "source-5ef91ce17167"
+      },
+      {
+        "url": "https://www.instagram.com/callmejin_/p/Dfwl-GooZNw/",
+        "title": "무역센터점 Garmin trial session 후기",
+        "source_type": "instagram",
+        "publisher": "callmejin_",
+        "relation": "직접 태그",
+        "tags_s2u": true,
+        "approved": true,
+        "id": "source-162a96029afa"
+      }
+    ],
+    "projects/goruck-ruck-session": [
+      {
+        "url": "https://www.instagram.com/s2useoul/reel/DejAXP5iPxT/",
+        "title": "@s2useoul 릴스 · 2026.10.16",
+        "source_type": "instagram",
+        "publisher": "s2useoul",
+        "relation": "자체 게시물",
+        "tags_s2u": true,
+        "approved": true,
+        "id": "source-89e761f9d976"
+      },
+      {
+        "url": "https://www.instagram.com/layyoung0/reel/DeGdcKCB8Fw/",
+        "title": "FYF 멤버의 S2:U × GORUCK 기록",
+        "source_type": "instagram",
+        "publisher": "layyoung0",
+        "relation": "직접 언급",
+        "tags_s2u": false,
+        "approved": true,
+        "id": "source-bb0133125f17"
+      },
+      {
+        "url": "https://www.instagram.com/saebomoh/reel/DeGSRgLyaHq/",
+        "title": "남산 20LB 럭킹 참가자 후기",
+        "source_type": "instagram",
+        "publisher": "saebomoh",
+        "relation": "직접 언급",
+        "tags_s2u": false,
+        "approved": true,
+        "id": "source-b96779f6f856"
+      },
+      {
+        "url": "https://www.instagram.com/s2useoul/p/DeflS4ME6DX/",
+        "title": "@s2useoul 게시물 · 2026.10.14",
+        "source_type": "instagram",
+        "publisher": "s2useoul",
+        "relation": "자체 게시물",
+        "tags_s2u": true,
+        "approved": true,
+        "id": "source-d4483691a2ba"
+      },
+      {
+        "url": "https://www.instagram.com/s2useoul/reel/DefshAPEZyM/",
+        "title": "@s2useoul 릴스 · 2026.10.14",
+        "source_type": "instagram",
+        "publisher": "s2useoul",
+        "relation": "자체 게시물",
+        "tags_s2u": true,
+        "approved": true,
+        "id": "source-4a4ca379cc1b"
+      },
+      {
+        "url": "https://www.instagram.com/s2useoul/p/DedqNHVGp7r/",
+        "title": "@s2useoul 게시물 · 2026.10.13",
+        "source_type": "instagram",
+        "publisher": "s2useoul",
+        "relation": "자체 게시물",
+        "tags_s2u": true,
+        "approved": true,
+        "id": "source-87ce3d3b5674"
+      },
+      {
+        "url": "https://www.instagram.com/s2useoul/p/DeS_eZ8mmnp/",
+        "title": "@s2useoul 게시물 · 2026.10.09",
+        "source_type": "instagram",
+        "publisher": "s2useoul",
+        "relation": "자체 게시물",
+        "tags_s2u": true,
+        "approved": true,
+        "id": "source-9d894432cb26"
+      },
+      {
+        "url": "https://www.instagram.com/s2useoul/p/DeBQaroAtxl/",
+        "title": "@s2useoul 게시물 · 2026.10.02",
+        "source_type": "instagram",
+        "publisher": "s2useoul",
+        "relation": "자체 게시물",
+        "tags_s2u": true,
+        "approved": true,
+        "id": "source-e254b8c0577b"
+      },
+      {
+        "url": "https://www.instagram.com/ye_kon.g/p/DeNtHlGkyp-/",
+        "title": "GORUCK·BOSE 럭킹 참가자 현장",
+        "source_type": "instagram",
+        "publisher": "ye_kon.g",
+        "relation": "직접 언급",
+        "tags_s2u": false,
+        "approved": true,
+        "id": "source-57a87c93b22f"
+      },
+      {
+        "url": "https://www.instagram.com/ffangssingssong/p/DeMOFuQkz4h/",
+        "title": "GORUCK·BOSE 럭킹 참가 후기 추가",
+        "source_type": "instagram",
+        "publisher": "ffangssingssong",
+        "relation": "행사 연계",
+        "tags_s2u": false,
+        "approved": true,
+        "id": "source-b738c18f2eff"
+      },
+      {
+        "url": "https://www.instagram.com/_jj__o_/p/DeG1XfJEyIj/",
+        "title": "GORUCK 웨이트 베스트 남산 참가 기록",
+        "source_type": "instagram",
+        "publisher": "_jj__o_",
+        "relation": "행사 연계",
+        "tags_s2u": false,
+        "approved": true,
+        "id": "source-a79b49093894"
+      }
+    ],
+    "projects/hearim-yeonnamjang": [
+      {
+        "url": "https://www.instagram.com/official.anok/reel/Deik3J0u2IY/",
+        "title": "아녹의 연남장 헤아림 기록",
+        "source_type": "instagram",
+        "publisher": "official.anok",
+        "relation": "직접 언급",
+        "tags_s2u": false,
+        "approved": true,
+        "id": "source-127ad136a37d"
+      },
+      {
+        "url": "https://www.instagram.com/fakemagazine_official/p/DdV8yDHkYeh/",
+        "title": "@fakemagazine_official 게시물 · 2026.09.16",
+        "source_type": "instagram",
+        "publisher": "fakemagazine_official",
+        "relation": "직접 언급",
+        "tags_s2u": false,
+        "approved": true,
+        "id": "source-1c2523124b29"
+      },
+      {
+        "url": "https://www.instagram.com/beeohkim/p/DdPsRcRgQpC/",
+        "title": "헤아림 연남장 러닝·요가·다도 참가 후기",
+        "source_type": "instagram",
+        "publisher": "beeohkim",
+        "relation": "직접 태그",
+        "tags_s2u": true,
+        "approved": true,
+        "id": "source-99560b6a457e"
+      },
+      {
+        "url": "https://www.instagram.com/s2useoul/reel/DdaC1z8vzU3/",
+        "title": "@s2useoul 릴스 · 2026.09.17",
+        "source_type": "instagram",
+        "publisher": "s2useoul",
+        "relation": "자체 게시물",
+        "tags_s2u": true,
+        "approved": true,
+        "id": "source-c2980685432e"
+      },
+      {
+        "url": "https://www.instagram.com/s2useoul/reel/DdX_va7A-9p/",
+        "title": "@s2useoul 릴스 · 2026.09.16",
+        "source_type": "instagram",
+        "publisher": "s2useoul",
+        "relation": "자체 게시물",
+        "tags_s2u": true,
+        "approved": true,
+        "id": "source-572d5a3e6bdb"
+      },
+      {
+        "url": "https://web.o-sym.com/event/1917",
+        "title": "헤아림 by S2:U 이벤트 페이지",
+        "source_type": "official",
+        "publisher": "OURSYMBOL",
+        "relation": "직접 언급",
+        "tags_s2u": false,
+        "approved": true,
+        "id": "source-6c8e8e0cb271"
+      }
+    ],
+    "projects/itaewon-community-run": [
+      {
+        "url": "https://www.instagram.com/findurflow__/reel/Da5OSyCggqE/",
+        "title": "@findurflow__ 릴스 · 2026.07.17",
+        "source_type": "instagram",
+        "publisher": "findurflow__",
+        "relation": "FYF 커뮤니티",
+        "tags_s2u": false,
+        "approved": true,
+        "id": "source-b7a85871fa67"
+      },
+      {
+        "url": "https://www.instagram.com/findurflow__/p/DbA-wNQn7UG/",
+        "title": "가민 브랜드샵 이태원 오픈 러닝 기록 (@findurflow__ · 2026.07.20)",
+        "source_type": "instagram",
+        "publisher": "findurflow__",
+        "relation": "FYF 커뮤니티",
+        "tags_s2u": false,
+        "approved": true,
+        "id": "source-6e4f4f6b75c8"
+      },
+      {
+        "url": "https://www.instagram.com/findurflow__/p/Da4rETugKz6/",
+        "title": "가민 이태원 러닝 리딩 안내 (@findurflow__ · 2026.07.17)",
+        "source_type": "instagram",
+        "publisher": "findurflow__",
+        "relation": "FYF 커뮤니티",
+        "tags_s2u": false,
+        "approved": true,
+        "id": "source-27747fe39668"
+      }
+    ],
+    "projects/movv-urban-run": [
+      {
+        "url": "https://www.instagram.com/wooseoul/p/Df32DASmjq6/",
+        "title": "촬영 파트너의 더샵갤러리 MOVV 기록",
+        "source_type": "instagram",
+        "publisher": "wooseoul",
+        "relation": "직접 태그",
+        "tags_s2u": true,
+        "approved": true,
+        "id": "source-2f9eb859e587"
+      },
+      {
+        "url": "https://www.instagram.com/nohhosu__/p/DfT9-SMoBk-/",
+        "title": "MOVV 촬영 파트너의 세션 기록 추가",
+        "source_type": "instagram",
+        "publisher": "nohhosu__",
+        "relation": "직접 태그",
+        "tags_s2u": true,
+        "approved": true,
+        "id": "source-c6d197d68a99"
+      },
+      {
+        "url": "https://www.instagram.com/s2useoul/reel/DfW1nt4CPZy/",
+        "title": "@s2useoul 릴스 · 2026.11.05",
+        "source_type": "instagram",
+        "publisher": "s2useoul",
+        "relation": "자체 게시물",
+        "tags_s2u": true,
+        "approved": true,
+        "id": "source-13df624ba941"
+      },
+      {
+        "url": "https://www.instagram.com/s2useoul/p/DeyiiKrGrjf/",
+        "title": "@s2useoul 게시물 · 2026.10.22",
+        "source_type": "instagram",
+        "publisher": "s2useoul",
+        "relation": "자체 게시물",
+        "tags_s2u": true,
+        "approved": true,
+        "id": "source-2d41193951ed"
+      },
+      {
+        "url": "https://www.instagram.com/s2useoul/p/DeYoii0AcfA/",
+        "title": "@s2useoul 게시물 · 2026.10.11",
+        "source_type": "instagram",
+        "publisher": "s2useoul",
+        "relation": "자체 게시물",
+        "tags_s2u": true,
+        "approved": true,
+        "id": "source-9cf88e643fd3"
+      },
+      {
+        "url": "https://web.o-sym.com/event/2368",
+        "title": "S2:U - HUMAN MOTION LAB / SEOUL 001 이벤트 페이지",
+        "source_type": "official",
+        "publisher": "OURSYMBOL",
+        "relation": "직접 언급",
+        "tags_s2u": false,
+        "approved": true,
+        "id": "source-94852c2106be"
+      }
+    ],
+    "projects/musinsa-community-run": [
+      {
+        "url": "https://www.instagram.com/ssssssubin_/p/DfTGZ0ykyJe/",
+        "title": "무신사 런 서울숲 × 가민 참가 후기",
+        "source_type": "instagram",
+        "publisher": "ssssssubin_",
+        "relation": "직접 태그",
+        "tags_s2u": true,
+        "approved": true,
+        "id": "source-34a6aa535006"
+      }
+    ],
+    "projects/north-face-night-run": [
+      {
+        "url": "https://www.instagram.com/findurflow__/reel/DcnMirQAvAI/",
+        "title": "@findurflow__ 릴스 · 2026.08.28",
+        "source_type": "instagram",
+        "publisher": "findurflow__",
+        "relation": "FYF 커뮤니티",
+        "tags_s2u": false,
+        "approved": true,
+        "id": "source-5cc0b221b8e6"
+      }
+    ],
+    "projects/nothing-running-trial": [
+      {
+        "url": "https://www.instagram.com/findurflow__/reel/DRUU7S2ktw9/",
+        "title": "@findurflow__ 릴스 · 2025.11.21",
+        "source_type": "instagram",
+        "publisher": "findurflow__",
+        "relation": "FYF 커뮤니티",
+        "tags_s2u": false,
+        "approved": true,
+        "id": "source-b6fff8bf0d1c"
+      },
+      {
+        "url": "https://www.instagram.com/findurflow__/p/DRTlPFUksgA/",
+        "title": "nothing.kr 러닝 세션 기록 (@findurflow__ · 2025.11.20)",
+        "source_type": "instagram",
+        "publisher": "findurflow__",
+        "relation": "FYF 커뮤니티",
+        "tags_s2u": false,
+        "approved": true,
+        "id": "source-0637ab22a7a6"
+      }
+    ],
+    "projects/paper-seoul-minirox": [
+      {
+        "url": "https://www.instagram.com/findurflow__/reel/DPa7XkngFok/",
+        "title": "@findurflow__ 릴스 · 2025.10.05",
+        "source_type": "instagram",
+        "publisher": "findurflow__",
+        "relation": "FYF 커뮤니티",
+        "tags_s2u": false,
+        "approved": true,
+        "id": "source-933ac1b12087"
+      },
+      {
+        "url": "https://www.instagram.com/findurflow__/p/DPOrH-DEhha/",
+        "title": "PAPER SEOUL 일요 미니록스 기록 (@findurflow__ · 2025.09.30)",
+        "source_type": "instagram",
+        "publisher": "findurflow__",
+        "relation": "FYF 커뮤니티",
+        "tags_s2u": false,
+        "approved": true,
+        "id": "source-f637e9256541"
+      }
+    ],
+    "projects/skid-drop-in-01": [
+      {
+        "url": "https://www.instagram.com/skidraceworld/reel/DfjXjs6z89_/",
+        "title": "@skidraceworld 릴스 · 2026.11.09",
+        "source_type": "instagram",
+        "publisher": "skidraceworld",
+        "relation": "행사 연계",
+        "tags_s2u": false,
+        "approved": true,
+        "id": "source-0ed9e632820c"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=mdUCvBGHWgg",
+        "title": "SKID RACE · ENERGY BUILD-UP — DJ COMY",
+        "source_type": "playlist",
+        "publisher": "YouTube",
+        "relation": "세션 플레이리스트",
+        "tags_s2u": false,
+        "approved": true,
+        "id": "skid-playlist-comy"
+      },
+      {
+        "url": "https://www.instagram.com/s2useoul/reel/DgCgABIiped/",
+        "title": "SKID RACE 믹스셋 오프닝 — DJ COMY (@s2useoul · 2026.11.22)",
+        "source_type": "instagram",
+        "publisher": "s2useoul",
+        "relation": "자체 게시물",
+        "tags_s2u": true,
+        "approved": true,
+        "id": "source-d8abea921c05"
+      },
+      {
+        "url": "https://www.instagram.com/s2useoul/reel/DgEhe80CKSQ/",
+        "title": "SKID RACE 믹스셋 메인타임 — DJ UNGKIM (@s2useoul · 2026.11.22)",
+        "source_type": "instagram",
+        "publisher": "s2useoul",
+        "relation": "자체 게시물",
+        "tags_s2u": true,
+        "approved": true,
+        "id": "source-b2c59ab44197"
+      },
+      {
+        "url": "https://web.o-sym.com/event/2445",
+        "title": "SKID RACE : DROP IN @PUBG SEONGSU 이벤트 페이지",
+        "source_type": "official",
+        "publisher": "OURSYMBOL",
+        "relation": "행사 연계",
+        "tags_s2u": false,
+        "approved": true,
+        "id": "source-c5e475ac401b"
+      }
+    ],
+    "projects/skt-runmate-camp": [
+      {
+        "url": "https://runmate.co.kr/runmate_camp",
+        "title": "SKT 런메이트 공식 안내",
+        "source_type": "official",
+        "publisher": "SKT 런메이트 공식 웹사이트",
+        "relation": "직접 언급",
+        "tags_s2u": false,
+        "approved": true,
+        "id": "source-a24eb39d256d"
+      },
+      {
+        "url": "https://www.instagram.com/_jj__o_/reel/DetBZsHzayU/",
+        "title": "런메이트 전문 코치진 소개",
+        "source_type": "instagram",
+        "publisher": "_jj__o_",
+        "relation": "직접 언급",
+        "tags_s2u": false,
+        "approved": true,
+        "id": "source-1dc15f0e342d"
+      },
+      {
+        "url": "https://www.instagram.com/s2useoul/reel/De1G8pwCA3L/",
+        "title": "@s2useoul 릴스 · 2026.10.23",
+        "source_type": "instagram",
+        "publisher": "s2useoul",
+        "relation": "자체 게시물",
+        "tags_s2u": true,
+        "approved": true,
+        "id": "source-eb4028bc9cd7"
+      },
+      {
+        "url": "https://www.instagram.com/s2useoul/p/Devb0MUmsvT/",
+        "title": "@s2useoul 게시물 · 2026.10.20",
+        "source_type": "instagram",
+        "publisher": "s2useoul",
+        "relation": "자체 게시물",
+        "tags_s2u": true,
+        "approved": true,
+        "id": "source-a4378a616623"
+      },
+      {
+        "url": "https://www.instagram.com/olivia_workouto_o/reel/DfMLo0kzQbS/",
+        "title": "런메이트 AI 분석·1:1 피드백 체험",
+        "source_type": "instagram",
+        "publisher": "olivia_workouto_o",
+        "relation": "직접 태그",
+        "tags_s2u": true,
+        "approved": true,
+        "id": "source-e428154e87c2"
+      },
+      {
+        "url": "https://www.instagram.com/lovely._.s00/reel/DewRB3Vup3a/",
+        "title": "런메이트 피지컬 테스트·맞춤 리포트 체험",
+        "source_type": "instagram",
+        "publisher": "lovely._.s00",
+        "relation": "직접 태그",
+        "tags_s2u": true,
+        "approved": true,
+        "id": "source-f65fdde12399"
+      },
+      {
+        "url": "https://www.instagram.com/j__hye_m/reel/Det21BPJRFq/",
+        "title": "런메이트 러닝 자세 측정 후기",
+        "source_type": "instagram",
+        "publisher": "j__hye_m",
+        "relation": "직접 태그",
+        "tags_s2u": true,
+        "approved": true,
+        "id": "source-34a22212c919"
+      },
+      {
+        "url": "https://www.instagram.com/tae_treet/p/DetCPQUIK-A/",
+        "title": "T팩토리 런메이트 체험 안내",
+        "source_type": "instagram",
+        "publisher": "tae_treet",
+        "relation": "직접 태그",
+        "tags_s2u": true,
+        "approved": true,
+        "id": "source-b999966678b9"
+      },
+      {
+        "url": "https://www.instagram.com/pila_bi/reel/DfMZbArRH6P/",
+        "title": "런메이트 분석·개인 피드백 참가 후기 추가",
+        "source_type": "instagram",
+        "publisher": "pila_bi",
+        "relation": "행사 연계",
+        "tags_s2u": false,
+        "approved": true,
+        "id": "source-a493741ac9ed"
+      },
+      {
+        "url": "https://www.instagram.com/bliss_bo/reel/DfESTHbp-yd/",
+        "title": "런메이트 분석 리포트 참가 후기",
+        "source_type": "instagram",
+        "publisher": "bliss_bo",
+        "relation": "행사 연계",
+        "tags_s2u": false,
+        "approved": true,
+        "id": "source-273ddf9638d1"
+      },
+      {
+        "url": "https://www.instagram.com/yunice_9/reel/DfFL1dbRCJs/",
+        "title": "런메이트 1:1 분석·코칭 참가 후기 추가",
+        "source_type": "instagram",
+        "publisher": "yunice_9",
+        "relation": "행사 연계",
+        "tags_s2u": false,
+        "approved": true,
+        "id": "source-e4ccd4a4b721"
+      },
+      {
+        "url": "https://www.instagram.com/sonad.aily/reel/De_dHC1vGPP/",
+        "title": "성수 런메이트 피지컬·자세 분석 후기",
+        "source_type": "instagram",
+        "publisher": "sonad.aily",
+        "relation": "직접 태그",
+        "tags_s2u": true,
+        "approved": true,
+        "id": "source-ee79b79240ae"
+      },
+      {
+        "url": "https://www.instagram.com/whenwediscos/p/DevyxDUGZQi/",
+        "title": "런메이트 프라이빗 러닝·코칭 참가 후기",
+        "source_type": "instagram",
+        "publisher": "whenwediscos",
+        "relation": "직접 태그",
+        "tags_s2u": true,
+        "approved": true,
+        "id": "source-7edf013f9a5e"
+      },
+      {
+        "url": "https://news.sktelecom.com/232198",
+        "title": "SKT, 러너 위한 체험 공간 '런메이트 캠프' 연다",
+        "source_type": "official",
+        "publisher": "SK텔레콤 뉴스룸",
+        "relation": "행사 연계",
+        "tags_s2u": false,
+        "approved": true,
+        "id": "source-3ba902ff7121"
+      },
+      {
+        "url": "https://www.leadeconomy.co.kr/news/articleView.html?idxno=10490",
+        "title": "SKT, 러닝 자세도 AI로 분석…'런메이트 캠프' 11월 1일까지 운영",
+        "source_type": "news",
+        "publisher": "리드경제",
+        "relation": "행사 연계",
+        "tags_s2u": false,
+        "approved": true,
+        "id": "source-865a3723a23a"
+      },
+      {
+        "url": "https://www.sentv.co.kr/article/view/sentv202610210060",
+        "title": "\"AI가 달리기 자세 봐준다\"…SKT, 성수서 '런메이트 캠프' 개최",
+        "source_type": "news",
+        "publisher": "서울경제TV",
+        "relation": "행사 연계",
+        "tags_s2u": false,
+        "approved": true,
+        "id": "source-dfb65de77f8a"
+      },
+      {
+        "url": "http://www.newslock.co.kr/news/articleView.html?idxno=138365",
+        "title": "SKT, 성수서 '런메이트 캠프' 운영... AI 러닝 분석·전문 코칭 지원",
+        "source_type": "news",
+        "publisher": "뉴스락",
+        "relation": "행사 연계",
+        "tags_s2u": false,
+        "approved": true,
+        "id": "source-e2fe689cee62"
+      }
+    ],
+    "projects/sunday-morning": [
+      {
+        "url": "https://www.instagram.com/findurflow__/reel/DOAQznHEVr-/",
+        "title": "Sunday Morning · @yoaakim 필름 (@findurflow__ · 2025.08.30)",
+        "source_type": "instagram",
+        "publisher": "findurflow__",
+        "relation": "FYF 커뮤니티",
+        "tags_s2u": false,
+        "approved": true,
+        "id": "source-30cbbe02bd4e"
+      },
+      {
+        "url": "https://www.instagram.com/findurflow__/p/DN7eFJcgPUC/",
+        "title": "Sunday Morning 모닝 세션 안내 (@findurflow__ · 2025.08.28)",
+        "source_type": "instagram",
+        "publisher": "findurflow__",
+        "relation": "FYF 커뮤니티",
+        "tags_s2u": false,
+        "approved": true,
+        "id": "source-d7bcb1225d7e"
+      }
+    ],
+    "projects/sunn-festival": [
+      {
+        "url": "https://linktr.ee/sunnfestival",
+        "title": "SUNN 공식 Forest Run & Movement 예약 링크",
+        "source_type": "official",
+        "publisher": "SUNN 공식 Linktree",
+        "relation": "직접 언급",
+        "tags_s2u": false,
+        "approved": true,
+        "id": "source-172850fc4660"
+      },
+      {
+        "url": "https://ra.co/events/2541891",
+        "title": "Resident Advisor SUNN 2026 라인업",
+        "source_type": "official",
+        "publisher": "Resident Advisor",
+        "relation": "직접 언급",
+        "tags_s2u": false,
+        "approved": true,
+        "id": "source-f385ffb0f1a2",
+        "note": "Resident Advisor 공개 라인업 기록입니다. 접속 환경에 따라 로그인·차단이 발생할 수 있어 아래 PERMIT 공식 안내와 함께 제공합니다."
+      },
+      {
+        "url": "https://www.permitseoul.com/event/lMKRoN76",
+        "title": "SUNN FESTIVAL 공식 일정과 장소",
+        "source_type": "official",
+        "publisher": "PERMIT",
+        "relation": "공식 안내",
+        "tags_s2u": false,
+        "approved": true,
+        "id": "sunn-permit-official"
+      },
+      {
+        "url": "https://www.instagram.com/sunnfestival/p/Dd6lRcxE3Hs/",
+        "title": "@sunnfestival 게시물 · 2026.09.30",
+        "source_type": "instagram",
+        "publisher": "sunnfestival",
+        "relation": "직접 언급",
+        "tags_s2u": false,
+        "approved": true,
+        "id": "source-ef437a76be6f"
+      },
+      {
+        "url": "https://www.instagram.com/sunnfestival/reel/DdjhDFqTFuR/",
+        "title": "SUNN 파트너의 페스티벌 안내",
+        "source_type": "instagram",
+        "publisher": "sunnfestival",
+        "relation": "행사 연계",
+        "tags_s2u": false,
+        "approved": true,
+        "id": "source-e19d4b7e31d7"
+      },
+      {
+        "url": "https://www.instagram.com/s2useoul/p/Dd5rcPKGse6/",
+        "title": "@s2useoul 게시물 · 2026.09.29",
+        "source_type": "instagram",
+        "publisher": "s2useoul",
+        "relation": "자체 게시물",
+        "tags_s2u": true,
+        "approved": true,
+        "id": "source-3d2e0ebec6ec"
+      },
+      {
+        "url": "https://www.instagram.com/s2useoul/reel/Ddm8ZnAvqk8/",
+        "title": "@s2useoul 릴스 · 2026.09.22",
+        "source_type": "instagram",
+        "publisher": "s2useoul",
+        "relation": "자체 게시물",
+        "tags_s2u": true,
+        "approved": true,
+        "id": "source-956b93facb67"
+      },
+      {
+        "url": "https://open.spotify.com/playlist/6vXVPfkwotOinkGEient8r",
+        "title": "SUNN FESTIVAL · ANIMAL FLOW & BREATHWORK",
+        "source_type": "playlist",
+        "publisher": "Spotify",
+        "relation": "세션 플레이리스트",
+        "tags_s2u": false,
+        "approved": true,
+        "id": "sunn-session-playlist"
+      }
+    ],
+    "projects/world-cup-running": [
+      {
+        "url": "https://www.instagram.com/findurflow__/reel/DZ6fHCERy_E/",
+        "title": "@findurflow__ 릴스 · 2026.06.22",
+        "source_type": "instagram",
+        "publisher": "findurflow__",
+        "relation": "FYF 커뮤니티",
+        "tags_s2u": false,
+        "approved": true,
+        "id": "source-c52e33783d35"
+      }
+    ]
+  },
+  "sources_page": {
+    "title": "공개 자료 출처 | S2:U 저널",
+    "headline": "공개 자료 출처",
+    "description": "S2:U 저널의 사례에 연결된 기사, 공식 안내, S2:U와 FYF 커뮤니티의 게시물, 파트너와 참가자의 기록을 찾아보세요.",
+    "og_image": "https://sustaintoyou.com/s2u-symbol-white.png",
+    "ld_number_of_items": 259,
+    "case_links": [
+      {
+        "key": "sessions/mm-inwangsan-hiking-recovery",
+        "label": "M:M · HIKING & RECOVERY"
+      },
+      {
+        "key": "sessions/recov-sumgyeol-sauna",
+        "label": "숨결"
+      },
+      {
+        "key": "sessions/mbn-marathon-shakeout-run",
+        "label": "MBN MARATHON · SHAKEOUT RUN"
+      },
+      {
+        "key": "projects/garmin-pangyo-night-run",
+        "label": "GARMIN ACTIVE:RUN · 판교 나이트 런"
+      },
+      {
+        "key": "sessions/seoul-craft-museum-night",
+        "label": "서울공예박물관 나이트 세션"
+      },
+      {
+        "key": "projects/goruck-ruck-session",
+        "label": "FIRST RUCK SESSION"
+      },
+      {
+        "key": "projects/movv-urban-run",
+        "label": "RUNNER'S HOUSE · MOVV URBAN 5K RUN"
+      },
+      {
+        "key": "projects/skt-runmate-camp",
+        "label": "RUNMATE CAMP · 1:1 RUNNING COACHING"
+      },
+      {
+        "key": "projects/paper-seoul-minirox",
+        "label": "PAPER SEOUL 미니록스"
+      },
+      {
+        "key": "projects/nothing-running-trial",
+        "label": "nothing Running Trial"
+      },
+      {
+        "key": "projects/fyf-21day",
+        "label": "21일간의 도전"
+      },
+      {
+        "key": "projects/balansa-onyourmark",
+        "label": "BALANSA × ONYOURMARK"
+      },
+      {
+        "key": "projects/hearim-yeonnamjang",
+        "label": "헤아림 〈모닝 웰니스〉"
+      },
+      {
+        "key": "projects/sunn-festival",
+        "label": "SUNN FESTIVAL 고성"
+      },
+      {
+        "key": "projects/musinsa-community-run",
+        "label": "MUSINSA RUN · 가민 커뮤니티 세션"
+      },
+      {
+        "key": "projects/bandit-trial",
+        "label": "BANDITRUNNING TRIAL SESSION"
+      },
+      {
+        "key": "projects/itaewon-community-run",
+        "label": "ITAEWON COMMUNITY RUN"
+      },
+      {
+        "key": "sessions/yangbans-pompidou-live",
+        "label": "AFTER HOURS: 멋眞양반들"
+      },
+      {
+        "key": "projects/data-in-motion-20261227",
+        "label": "AFTER HOURS: DATA IN MOTION"
+      },
+      {
+        "key": "projects/skid-drop-in-01",
+        "label": "SKID RACE × PUBG · DROP IN 01"
+      },
+      {
+        "key": "projects/garmin-samseong",
+        "label": "가민 삼성동·무역센터점 세션"
+      }
+    ],
+    "groups": [
+      {
+        "heading": "행사 연계",
+        "items": [
+          {
+            "url": "https://biz.heraldcorp.com/article/10980368",
+            "title": "눈 내리는 풍경 속 온기…연말 분위기 낭낭한 전시들",
+            "source_type": "news",
+            "publisher": "헤럴드경제",
+            "relation": "행사 연계",
+            "tags_s2u": false,
+            "approved": true
+          },
+          {
+            "url": "https://www.ajunews.com/view/20261222101141272",
+            "title": "눈 덮인 파리, 이탈리아 창밖…크리스마스엔 미술관으로",
+            "source_type": "news",
+            "publisher": "아주경제",
+            "relation": "행사 연계",
+            "tags_s2u": false,
+            "approved": true
+          },
+          {
+            "url": "https://www.instagram.com/mmm_mag_official/reel/DhIc90QS51W/",
+            "title": "mmm 매거진의 멋眞양반들 현장",
+            "source_type": "instagram",
+            "publisher": "mmm_mag_official",
+            "relation": "행사 연계",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-e54bfab32730"
+          },
+          {
+            "url": "https://www.instagram.com/sunnfestival/reel/DdjhDFqTFuR/",
+            "title": "SUNN 파트너의 페스티벌 안내",
+            "source_type": "instagram",
+            "publisher": "sunnfestival",
+            "relation": "행사 연계",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-e19d4b7e31d7"
+          },
+          {
+            "url": "https://www.instagram.com/skidraceworld/reel/DfjXjs6z89_/",
+            "title": "@skidraceworld 릴스 · 2026.11.09",
+            "source_type": "instagram",
+            "publisher": "skidraceworld",
+            "relation": "행사 연계",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-0ed9e632820c"
+          },
+          {
+            "url": "https://www.instagram.com/pila_bi/reel/DfMZbArRH6P/",
+            "title": "런메이트 분석·개인 피드백 참가 후기 추가",
+            "source_type": "instagram",
+            "publisher": "pila_bi",
+            "relation": "행사 연계",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-a493741ac9ed"
+          },
+          {
+            "url": "https://www.instagram.com/bliss_bo/reel/DfESTHbp-yd/",
+            "title": "런메이트 분석 리포트 참가 후기",
+            "source_type": "instagram",
+            "publisher": "bliss_bo",
+            "relation": "행사 연계",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-273ddf9638d1"
+          },
+          {
+            "url": "https://www.instagram.com/yunice_9/reel/DfFL1dbRCJs/",
+            "title": "런메이트 1:1 분석·코칭 참가 후기 추가",
+            "source_type": "instagram",
+            "publisher": "yunice_9",
+            "relation": "행사 연계",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-e4ccd4a4b721"
+          },
+          {
+            "url": "https://www.instagram.com/ffangssingssong/p/DeMOFuQkz4h/",
+            "title": "GORUCK·BOSE 럭킹 참가 후기 추가",
+            "source_type": "instagram",
+            "publisher": "ffangssingssong",
+            "relation": "행사 연계",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-b738c18f2eff"
+          },
+          {
+            "url": "https://www.instagram.com/_jj__o_/p/DeG1XfJEyIj/",
+            "title": "GORUCK 웨이트 베스트 남산 참가 기록",
+            "source_type": "instagram",
+            "publisher": "_jj__o_",
+            "relation": "행사 연계",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-a79b49093894"
+          },
+          {
+            "url": "https://www.centrepompidou-hanwha.kr/programs/detail?pageClosed=1&pageOpen=1&seq=218&status=open",
+            "title": "퐁피두 공식 멋眞양반들 프로그램",
+            "source_type": "official",
+            "publisher": "퐁피두센터 한화 공식 웹사이트",
+            "relation": "행사 연계",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-2f99928fdca5"
+          },
+          {
+            "url": "https://www.thepress1.com/bbs/board.php?bo_table=news&me_code=20&me_id=11&wr_id=14080",
+            "title": "더프레스1 멋眞양반들 행사 보도",
+            "source_type": "news",
+            "publisher": "더프레스1",
+            "relation": "행사 연계",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-62e16916dc06"
+          },
+          {
+            "url": "https://www.newsis.com/view/NISX20261221_0003916987",
+            "title": "포레스텔라가 들려주는 샤갈…퐁피두센터 한화의 크리스마스",
+            "source_type": "news",
+            "publisher": "뉴시스",
+            "relation": "행사 연계",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-fb5dfabe3a82"
+          },
+          {
+            "url": "https://www.news1.kr/life-culture/performance-exhibition/6393650",
+            "title": "\"샤갈·레픽 아나돌과 만나기\"…그림과 음악이 함께하는 겨울",
+            "source_type": "news",
+            "publisher": "뉴스1",
+            "relation": "행사 연계",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-76db47e51d99"
+          },
+          {
+            "url": "https://www.cnbizm.com/news/articleView.html?idxno=325611",
+            "title": "퐁피두센터 한화, 재즈 공연·특별 도슨트 등 연말 프로그램 진행",
+            "source_type": "news",
+            "publisher": "CNB저널(문화경제)",
+            "relation": "행사 연계",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-690e01574d61"
+          },
+          {
+            "url": "https://www.withinnews.co.kr/news/view.html?section=190&category=191&item=&no=41380",
+            "title": "퐁피두센터 한화, 포레스텔라가 들려주는 샤갈부터 레픽 아나돌의 AI 예술까지",
+            "source_type": "news",
+            "publisher": "위드인뉴스",
+            "relation": "행사 연계",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-8762f4b756f0"
+          },
+          {
+            "url": "https://www.ftoday.co.kr/news/articleView.html?idxno=372756",
+            "title": "[메세나브리핑-12월4주] 씨네큐브, '배리어프리 영화 상영회' 성료 외",
+            "source_type": "news",
+            "publisher": "파이낸셜투데이",
+            "relation": "행사 연계",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-dc63aff40320"
+          },
+          {
+            "url": "https://www.edaily.co.kr/News/Read?newsId=04680566645681472&mediaCodeNo=257",
+            "title": "춤추면서 보면 작품이 다르게 보인다?…미술관 '사일런트 디스코'",
+            "source_type": "news",
+            "publisher": "이데일리",
+            "relation": "행사 연계",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-0eefd8ca5c27"
+          },
+          {
+            "url": "https://www.centrepompidou-hanwha.kr/programs/detail?seq=224",
+            "title": "퐁피두 공식 DATA IN MOTION 프로그램",
+            "source_type": "official",
+            "publisher": "퐁피두센터 한화",
+            "relation": "행사 연계",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-6979cf8c5af3"
+          },
+          {
+            "url": "https://news.sktelecom.com/232198",
+            "title": "SKT, 러너 위한 체험 공간 '런메이트 캠프' 연다",
+            "source_type": "official",
+            "publisher": "SK텔레콤 뉴스룸",
+            "relation": "행사 연계",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-3ba902ff7121"
+          },
+          {
+            "url": "https://www.leadeconomy.co.kr/news/articleView.html?idxno=10490",
+            "title": "SKT, 러닝 자세도 AI로 분석…'런메이트 캠프' 11월 1일까지 운영",
+            "source_type": "news",
+            "publisher": "리드경제",
+            "relation": "행사 연계",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-865a3723a23a"
+          },
+          {
+            "url": "https://www.sentv.co.kr/article/view/sentv202610210060",
+            "title": "\"AI가 달리기 자세 봐준다\"…SKT, 성수서 '런메이트 캠프' 개최",
+            "source_type": "news",
+            "publisher": "서울경제TV",
+            "relation": "행사 연계",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-dfb65de77f8a"
+          },
+          {
+            "url": "http://www.newslock.co.kr/news/articleView.html?idxno=138365",
+            "title": "SKT, 성수서 '런메이트 캠프' 운영... AI 러닝 분석·전문 코칭 지원",
+            "source_type": "news",
+            "publisher": "뉴스락",
+            "relation": "행사 연계",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-e2fe689cee62"
+          },
+          {
+            "url": "https://web.o-sym.com/event/2445",
+            "title": "SKID RACE : DROP IN @PUBG SEONGSU 이벤트 페이지",
+            "source_type": "official",
+            "publisher": "OURSYMBOL",
+            "relation": "행사 연계",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-c5e475ac401b"
+          },
+          {
+            "url": "https://www.youtube.com/shorts/rqvb0QOwETc",
+            "title": "AFTER HOURS: DATA IN MOTION 현장 쇼츠 (@kimeuihan)",
+            "source_type": "youtube",
+            "publisher": "YouTube",
+            "relation": "행사 연계",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-d81ef4322ebe"
+          }
+        ]
+      },
+      {
+        "heading": "직접 언급",
+        "items": [
+          {
+            "url": "https://www.instagram.com/worthwhile_movement/p/DgkOTv9kxL6/",
+            "title": "@worthwhile_movement 게시물 · 2026.12.05",
+            "source_type": "instagram",
+            "publisher": "worthwhile_movement",
+            "relation": "직접 언급",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-d900ef15d98c"
+          },
+          {
+            "url": "https://www.instagram.com/worthwhile_movement/p/DgCK1JCk3i6/",
+            "title": "@worthwhile_movement 게시물 · 2026.11.21",
+            "source_type": "instagram",
+            "publisher": "worthwhile_movement",
+            "relation": "직접 언급",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-6bef5bb146af"
+          },
+          {
+            "url": "https://www.instagram.com/worthwhile_movement/p/Df9mhLAkxUW/",
+            "title": "@worthwhile_movement 게시물 · 2026.11.20",
+            "source_type": "instagram",
+            "publisher": "worthwhile_movement",
+            "relation": "직접 언급",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-13f9a3d4a01c"
+          },
+          {
+            "url": "https://www.instagram.com/official.anok/reel/Deik3J0u2IY/",
+            "title": "아녹의 연남장 헤아림 기록",
+            "source_type": "instagram",
+            "publisher": "official.anok",
+            "relation": "직접 언급",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-127ad136a37d"
+          },
+          {
+            "url": "https://www.instagram.com/sunnfestival/p/Dd6lRcxE3Hs/",
+            "title": "@sunnfestival 게시물 · 2026.09.30",
+            "source_type": "instagram",
+            "publisher": "sunnfestival",
+            "relation": "직접 언급",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-ef437a76be6f"
+          },
+          {
+            "url": "https://www.instagram.com/fakemagazine_official/p/DdV8yDHkYeh/",
+            "title": "@fakemagazine_official 게시물 · 2026.09.16",
+            "source_type": "instagram",
+            "publisher": "fakemagazine_official",
+            "relation": "직접 언급",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-1c2523124b29"
+          },
+          {
+            "url": "https://www.instagram.com/ye_kon.g/p/DfoJTFjn9G5/",
+            "title": "판교 가민 러닝 참가자 후기",
+            "source_type": "instagram",
+            "publisher": "ye_kon.g",
+            "relation": "직접 언급",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-bd2b0d51d382"
+          },
+          {
+            "url": "https://www.instagram.com/_jj__o_/reel/DetBZsHzayU/",
+            "title": "런메이트 전문 코치진 소개",
+            "source_type": "instagram",
+            "publisher": "_jj__o_",
+            "relation": "직접 언급",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-1dc15f0e342d"
+          },
+          {
+            "url": "https://www.instagram.com/ye_kon.g/p/DeNtHlGkyp-/",
+            "title": "GORUCK·BOSE 럭킹 참가자 현장",
+            "source_type": "instagram",
+            "publisher": "ye_kon.g",
+            "relation": "직접 언급",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-57a87c93b22f"
+          },
+          {
+            "url": "https://www.instagram.com/layyoung0/reel/DeGdcKCB8Fw/",
+            "title": "FYF 멤버의 S2:U × GORUCK 기록",
+            "source_type": "instagram",
+            "publisher": "layyoung0",
+            "relation": "직접 언급",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-bb0133125f17"
+          },
+          {
+            "url": "https://www.instagram.com/saebomoh/reel/DeGSRgLyaHq/",
+            "title": "남산 20LB 럭킹 참가자 후기",
+            "source_type": "instagram",
+            "publisher": "saebomoh",
+            "relation": "직접 언급",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-b96779f6f856"
+          },
+          {
+            "url": "https://www.instagram.com/yang_and_richh/p/Dg6EDsMGLK_/",
+            "title": "M:M 첫 세션·의류 체험 참가 후기",
+            "source_type": "instagram",
+            "publisher": "yang_and_richh",
+            "relation": "직접 언급",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-db7381128515"
+          },
+          {
+            "url": "https://www.instagram.com/_newun/p/Dgn7YAfEyIM/",
+            "title": "M:M 코치 인솔·회복 참가 후기",
+            "source_type": "instagram",
+            "publisher": "_newun",
+            "relation": "직접 언급",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-3d8cc3f8fcb9"
+          },
+          {
+            "url": "https://www.instagram.com/kjooonh/p/DgU5EpxIz2d/",
+            "title": "파트너의 M:M 첫 행사 회고",
+            "source_type": "instagram",
+            "publisher": "kjooonh",
+            "relation": "직접 언급",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-fa940392b41c"
+          },
+          {
+            "url": "https://www.instagram.com/ilaayyda_/p/DfqnBoVGFgI/",
+            "title": "판교 가민 트라이얼 참가 후기 추가",
+            "source_type": "instagram",
+            "publisher": "ilaayyda_",
+            "relation": "직접 언급",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-05dd05678a8c"
+          },
+          {
+            "url": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S260930095319768387",
+            "title": "서울공예박물관 뮤지엄 나이트 런 공식 모집",
+            "source_type": "official",
+            "publisher": "서울특별시 공공서비스예약",
+            "relation": "직접 언급",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-ae4c100c151c"
+          },
+          {
+            "url": "https://linktr.ee/sunnfestival",
+            "title": "SUNN 공식 Forest Run & Movement 예약 링크",
+            "source_type": "official",
+            "publisher": "SUNN 공식 Linktree",
+            "relation": "직접 언급",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-172850fc4660"
+          },
+          {
+            "url": "https://ra.co/events/2541891",
+            "title": "Resident Advisor SUNN 2026 라인업",
+            "source_type": "official",
+            "publisher": "Resident Advisor",
+            "relation": "직접 언급",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-f385ffb0f1a2"
+          },
+          {
+            "url": "https://runmate.co.kr/runmate_camp",
+            "title": "SKT 런메이트 공식 안내",
+            "source_type": "official",
+            "publisher": "SKT 런메이트 공식 웹사이트",
+            "relation": "직접 언급",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-a24eb39d256d"
+          },
+          {
+            "url": "https://web.o-sym.com/event/1917",
+            "title": "헤아림 by S2:U 이벤트 페이지",
+            "source_type": "official",
+            "publisher": "OURSYMBOL",
+            "relation": "직접 언급",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-6c8e8e0cb271"
+          },
+          {
+            "url": "https://web.o-sym.com/event/2368",
+            "title": "S2:U - HUMAN MOTION LAB / SEOUL 001 이벤트 페이지",
+            "source_type": "official",
+            "publisher": "OURSYMBOL",
+            "relation": "직접 언급",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-94852c2106be"
+          }
+        ]
+      },
+      {
+        "heading": "직접 태그",
+        "items": [
+          {
+            "url": "https://www.instagram.com/wooseoul/p/Df32DASmjq6/",
+            "title": "촬영 파트너의 더샵갤러리 MOVV 기록",
+            "source_type": "instagram",
+            "publisher": "wooseoul",
+            "relation": "직접 태그",
+            "tags_s2u": true,
+            "approved": true,
+            "id": "source-2f9eb859e587"
+          },
+          {
+            "url": "https://www.instagram.com/choidanl/reel/DgFV0xWSTmV/",
+            "title": "MBN 쉐이크아웃 참가자 현장 기록",
+            "source_type": "instagram",
+            "publisher": "choidanl",
+            "relation": "직접 태그",
+            "tags_s2u": true,
+            "approved": true,
+            "id": "source-374bef278721"
+          },
+          {
+            "url": "https://www.instagram.com/olivia_workouto_o/reel/DfMLo0kzQbS/",
+            "title": "런메이트 AI 분석·1:1 피드백 체험",
+            "source_type": "instagram",
+            "publisher": "olivia_workouto_o",
+            "relation": "직접 태그",
+            "tags_s2u": true,
+            "approved": true,
+            "id": "source-e428154e87c2"
+          },
+          {
+            "url": "https://www.instagram.com/lovely._.s00/reel/DewRB3Vup3a/",
+            "title": "런메이트 피지컬 테스트·맞춤 리포트 체험",
+            "source_type": "instagram",
+            "publisher": "lovely._.s00",
+            "relation": "직접 태그",
+            "tags_s2u": true,
+            "approved": true,
+            "id": "source-f65fdde12399"
+          },
+          {
+            "url": "https://www.instagram.com/j__hye_m/reel/Det21BPJRFq/",
+            "title": "런메이트 러닝 자세 측정 후기",
+            "source_type": "instagram",
+            "publisher": "j__hye_m",
+            "relation": "직접 태그",
+            "tags_s2u": true,
+            "approved": true,
+            "id": "source-34a22212c919"
+          },
+          {
+            "url": "https://www.instagram.com/tae_treet/p/DetCPQUIK-A/",
+            "title": "T팩토리 런메이트 체험 안내",
+            "source_type": "instagram",
+            "publisher": "tae_treet",
+            "relation": "직접 태그",
+            "tags_s2u": true,
+            "approved": true,
+            "id": "source-b999966678b9"
+          },
+          {
+            "url": "https://www.instagram.com/_hailey_pk/reel/DeRqg8NvSfL/",
+            "title": "뮤지엄 나이트 런 참가자 후기",
+            "source_type": "instagram",
+            "publisher": "_hailey_pk",
+            "relation": "직접 태그",
+            "tags_s2u": true,
+            "approved": true,
+            "id": "source-5cd8a9791315"
+          },
+          {
+            "url": "https://www.instagram.com/runnmanii/p/DgppbofmAlZ/",
+            "title": "M:M 인왕산·브레스워크 참가 후기",
+            "source_type": "instagram",
+            "publisher": "runnmanii",
+            "relation": "직접 태그",
+            "tags_s2u": true,
+            "approved": true,
+            "id": "source-f507d1415dd6"
+          },
+          {
+            "url": "https://www.instagram.com/gymsummerfairy/p/DgSTJ5aHUEf/",
+            "title": "인왕산 하이킹·아로마 브레스워크 후기",
+            "source_type": "instagram",
+            "publisher": "gymsummerfairy",
+            "relation": "직접 태그",
+            "tags_s2u": true,
+            "approved": true,
+            "id": "source-40422fe888c9"
+          },
+          {
+            "url": "https://www.instagram.com/hm_x_0/p/DgACs_xD7yb/",
+            "title": "무역센터점 가민 워치 러닝 후기",
+            "source_type": "instagram",
+            "publisher": "hm_x_0",
+            "relation": "직접 태그",
+            "tags_s2u": true,
+            "approved": true,
+            "id": "source-e4d5d05d459c"
+          },
+          {
+            "url": "https://www.instagram.com/pickysaurs/p/DfzGS7skxNQ/",
+            "title": "무역센터점 가민 트라이얼 후기",
+            "source_type": "instagram",
+            "publisher": "pickysaurs",
+            "relation": "직접 태그",
+            "tags_s2u": true,
+            "approved": true,
+            "id": "source-77ee8c4d9b7a"
+          },
+          {
+            "url": "https://www.instagram.com/keepit.young/p/DfyHrdmmN0S/",
+            "title": "무역센터점 가민 착용 러닝 후기",
+            "source_type": "instagram",
+            "publisher": "keepit.young",
+            "relation": "직접 태그",
+            "tags_s2u": true,
+            "approved": true,
+            "id": "source-5ef91ce17167"
+          },
+          {
+            "url": "https://www.instagram.com/callmejin_/p/Dfwl-GooZNw/",
+            "title": "무역센터점 Garmin trial session 후기",
+            "source_type": "instagram",
+            "publisher": "callmejin_",
+            "relation": "직접 태그",
+            "tags_s2u": true,
+            "approved": true,
+            "id": "source-162a96029afa"
+          },
+          {
+            "url": "https://www.instagram.com/nohhosu__/p/DfT9-SMoBk-/",
+            "title": "MOVV 촬영 파트너의 세션 기록 추가",
+            "source_type": "instagram",
+            "publisher": "nohhosu__",
+            "relation": "직접 태그",
+            "tags_s2u": true,
+            "approved": true,
+            "id": "source-c6d197d68a99"
+          },
+          {
+            "url": "https://www.instagram.com/ssssssubin_/p/DfTGZ0ykyJe/",
+            "title": "무신사 런 서울숲 × 가민 참가 후기",
+            "source_type": "instagram",
+            "publisher": "ssssssubin_",
+            "relation": "직접 태그",
+            "tags_s2u": true,
+            "approved": true,
+            "id": "source-34a6aa535006"
+          },
+          {
+            "url": "https://www.instagram.com/sonad.aily/reel/De_dHC1vGPP/",
+            "title": "성수 런메이트 피지컬·자세 분석 후기",
+            "source_type": "instagram",
+            "publisher": "sonad.aily",
+            "relation": "직접 태그",
+            "tags_s2u": true,
+            "approved": true,
+            "id": "source-ee79b79240ae"
+          },
+          {
+            "url": "https://www.instagram.com/whenwediscos/p/DevyxDUGZQi/",
+            "title": "런메이트 프라이빗 러닝·코칭 참가 후기",
+            "source_type": "instagram",
+            "publisher": "whenwediscos",
+            "relation": "직접 태그",
+            "tags_s2u": true,
+            "approved": true,
+            "id": "source-7edf013f9a5e"
+          },
+          {
+            "url": "https://www.instagram.com/beeohkim/p/DdPsRcRgQpC/",
+            "title": "헤아림 연남장 러닝·요가·다도 참가 후기",
+            "source_type": "instagram",
+            "publisher": "beeohkim",
+            "relation": "직접 태그",
+            "tags_s2u": true,
+            "approved": true,
+            "id": "source-99560b6a457e"
+          }
+        ]
+      },
+      {
+        "heading": "S2:U 자체 게시물",
+        "items": [
+          {
+            "url": "https://www.instagram.com/s2useoul/p/DhJ97oLA623/",
+            "title": "AFTER HOURS: DATA IN MOTION 공식 안내 (@s2useoul · 2026.12.19)",
+            "source_type": "instagram",
+            "publisher": "s2useoul",
+            "relation": "자체 게시물",
+            "tags_s2u": true,
+            "approved": true,
+            "id": "source-065b2f2dae93"
+          },
+          {
+            "url": "https://www.instagram.com/s2useoul/p/Dg8dOCngRv3/",
+            "title": "AFTER HOURS: 멋眞양반들 공식 초청 안내 (@s2useoul · 2026.12.14)",
+            "source_type": "instagram",
+            "publisher": "s2useoul",
+            "relation": "자체 게시물",
+            "tags_s2u": true,
+            "approved": true,
+            "id": "source-9521daed2950"
+          },
+          {
+            "url": "https://www.instagram.com/s2useoul/p/DhALdhsmsOE/",
+            "title": "숨결 · 공식 사진 기록 (@s2useoul · 2026.12.16)",
+            "source_type": "instagram",
+            "publisher": "s2useoul",
+            "relation": "자체 게시물",
+            "tags_s2u": true,
+            "approved": true,
+            "id": "source-52f67d42d360"
+          },
+          {
+            "url": "https://www.instagram.com/s2useoul/reel/DhDBNIME7Z4/",
+            "title": "숨결 · 공식 필름 (@s2useoul · 2026.12.17)",
+            "source_type": "instagram",
+            "publisher": "s2useoul",
+            "relation": "자체 게시물",
+            "tags_s2u": true,
+            "approved": true,
+            "id": "source-6f3715edfc5d"
+          },
+          {
+            "url": "https://www.instagram.com/s2useoul/p/DgwK16PE-dK/",
+            "title": "@s2useoul 게시물 · 2026.12.09",
+            "source_type": "instagram",
+            "publisher": "s2useoul",
+            "relation": "자체 게시물",
+            "tags_s2u": true,
+            "approved": true,
+            "id": "source-c6c18da2dfb8"
+          },
+          {
+            "url": "https://www.instagram.com/s2useoul/reel/DgmrIhviXrv/",
+            "title": "@s2useoul 릴스 · 2026.12.06",
+            "source_type": "instagram",
+            "publisher": "s2useoul",
+            "relation": "자체 게시물",
+            "tags_s2u": true,
+            "approved": true,
+            "id": "source-ea2cafd46de1"
+          },
+          {
+            "url": "https://www.instagram.com/s2useoul/reel/Dgm2pHJlU-v/",
+            "title": "@s2useoul 릴스 · 2026.12.06",
+            "source_type": "instagram",
+            "publisher": "s2useoul",
+            "relation": "자체 게시물",
+            "tags_s2u": true,
+            "approved": true,
+            "id": "source-e21fe1a8df28"
+          },
+          {
+            "url": "https://www.instagram.com/s2useoul/p/DgeEJ0Amo9z/",
+            "title": "@s2useoul 게시물 · 2026.12.02",
+            "source_type": "instagram",
+            "publisher": "s2useoul",
+            "relation": "자체 게시물",
+            "tags_s2u": true,
+            "approved": true,
+            "id": "source-830d2c05fa06"
+          },
+          {
+            "url": "https://www.instagram.com/s2useoul/p/DgTzvqOmg8D/",
+            "title": "@s2useoul 게시물 · 2026.11.28",
+            "source_type": "instagram",
+            "publisher": "s2useoul",
+            "relation": "자체 게시물",
+            "tags_s2u": true,
+            "approved": true,
+            "id": "source-17b485def800"
+          },
+          {
+            "url": "https://www.instagram.com/s2useoul/p/DgTwGp2mpoE/",
+            "title": "@s2useoul 게시물 · 2026.11.28",
+            "source_type": "instagram",
+            "publisher": "s2useoul",
+            "relation": "자체 게시물",
+            "tags_s2u": true,
+            "approved": true,
+            "id": "source-5230124f0b4b"
+          },
+          {
+            "url": "https://www.instagram.com/s2useoul/reel/DgRsezmigzt/",
+            "title": "@s2useoul 릴스 · 2026.11.27",
+            "source_type": "instagram",
+            "publisher": "s2useoul",
+            "relation": "자체 게시물",
+            "tags_s2u": true,
+            "approved": true,
+            "id": "source-eed66d93ee05"
+          },
+          {
+            "url": "https://www.instagram.com/s2useoul/reel/DgEhe80CKSQ/",
+            "title": "SKID RACE 믹스셋 메인타임 — DJ UNGKIM (@s2useoul · 2026.11.22)",
+            "source_type": "instagram",
+            "publisher": "s2useoul",
+            "relation": "자체 게시물",
+            "tags_s2u": true,
+            "approved": true,
+            "id": "source-b2c59ab44197"
+          },
+          {
+            "url": "https://www.instagram.com/s2useoul/reel/DgCgABIiped/",
+            "title": "SKID RACE 믹스셋 오프닝 — DJ COMY (@s2useoul · 2026.11.22)",
+            "source_type": "instagram",
+            "publisher": "s2useoul",
+            "relation": "자체 게시물",
+            "tags_s2u": true,
+            "approved": true,
+            "id": "source-d8abea921c05"
+          },
+          {
+            "url": "https://www.instagram.com/s2useoul/reel/Df86wJ9AnVg/",
+            "title": "@s2useoul 릴스 · 2026.11.19",
+            "source_type": "instagram",
+            "publisher": "s2useoul",
+            "relation": "자체 게시물",
+            "tags_s2u": true,
+            "approved": true,
+            "id": "source-762bbf5a1ebc"
+          },
+          {
+            "url": "https://www.instagram.com/s2useoul/p/Df06C0qmqeV/",
+            "title": "@s2useoul 게시물 · 2026.11.16",
+            "source_type": "instagram",
+            "publisher": "s2useoul",
+            "relation": "자체 게시물",
+            "tags_s2u": true,
+            "approved": true,
+            "id": "source-e4f8f999f41d"
+          },
+          {
+            "url": "https://www.instagram.com/s2useoul/p/DfzNSfWGhUb/",
+            "title": "@s2useoul 게시물 · 2026.11.16",
+            "source_type": "instagram",
+            "publisher": "s2useoul",
+            "relation": "자체 게시물",
+            "tags_s2u": true,
+            "approved": true,
+            "id": "source-94d3fc14e514"
+          },
+          {
+            "url": "https://www.instagram.com/s2useoul/p/DfzLVcJmtGD/",
+            "title": "@s2useoul 게시물 · 2026.11.16",
+            "source_type": "instagram",
+            "publisher": "s2useoul",
+            "relation": "자체 게시물",
+            "tags_s2u": true,
+            "approved": true,
+            "id": "source-ad7bb81aea91"
+          },
+          {
+            "url": "https://www.instagram.com/s2useoul/reel/DfW1nt4CPZy/",
+            "title": "@s2useoul 릴스 · 2026.11.05",
+            "source_type": "instagram",
+            "publisher": "s2useoul",
+            "relation": "자체 게시물",
+            "tags_s2u": true,
+            "approved": true,
+            "id": "source-13df624ba941"
+          },
+          {
+            "url": "https://www.instagram.com/s2useoul/p/De8iOpYmsgN/",
+            "title": "@s2useoul 게시물 · 2026.10.25",
+            "source_type": "instagram",
+            "publisher": "s2useoul",
+            "relation": "자체 게시물",
+            "tags_s2u": true,
+            "approved": true,
+            "id": "source-7c73ef3d0b2a"
+          },
+          {
+            "url": "https://www.instagram.com/s2useoul/reel/De1G8pwCA3L/",
+            "title": "@s2useoul 릴스 · 2026.10.23",
+            "source_type": "instagram",
+            "publisher": "s2useoul",
+            "relation": "자체 게시물",
+            "tags_s2u": true,
+            "approved": true,
+            "id": "source-eb4028bc9cd7"
+          },
+          {
+            "url": "https://www.instagram.com/s2useoul/p/DeyiiKrGrjf/",
+            "title": "@s2useoul 게시물 · 2026.10.22",
+            "source_type": "instagram",
+            "publisher": "s2useoul",
+            "relation": "자체 게시물",
+            "tags_s2u": true,
+            "approved": true,
+            "id": "source-2d41193951ed"
+          },
+          {
+            "url": "https://www.instagram.com/s2useoul/p/Devb0MUmsvT/",
+            "title": "@s2useoul 게시물 · 2026.10.20",
+            "source_type": "instagram",
+            "publisher": "s2useoul",
+            "relation": "자체 게시물",
+            "tags_s2u": true,
+            "approved": true,
+            "id": "source-a4378a616623"
+          },
+          {
+            "url": "https://www.instagram.com/s2useoul/reel/DetC88bDhE6/",
+            "title": "@s2useoul 릴스 · 2026.10.19",
+            "source_type": "instagram",
+            "publisher": "s2useoul",
+            "relation": "자체 게시물",
+            "tags_s2u": true,
+            "approved": true,
+            "id": "source-b4dd828721c1"
+          },
+          {
+            "url": "https://www.instagram.com/s2useoul/reel/DejAXP5iPxT/",
+            "title": "@s2useoul 릴스 · 2026.10.16",
+            "source_type": "instagram",
+            "publisher": "s2useoul",
+            "relation": "자체 게시물",
+            "tags_s2u": true,
+            "approved": true,
+            "id": "source-89e761f9d976"
+          },
+          {
+            "url": "https://www.instagram.com/s2useoul/p/DeflS4ME6DX/",
+            "title": "@s2useoul 게시물 · 2026.10.14",
+            "source_type": "instagram",
+            "publisher": "s2useoul",
+            "relation": "자체 게시물",
+            "tags_s2u": true,
+            "approved": true,
+            "id": "source-d4483691a2ba"
+          },
+          {
+            "url": "https://www.instagram.com/s2useoul/reel/DefshAPEZyM/",
+            "title": "@s2useoul 릴스 · 2026.10.14",
+            "source_type": "instagram",
+            "publisher": "s2useoul",
+            "relation": "자체 게시물",
+            "tags_s2u": true,
+            "approved": true,
+            "id": "source-4a4ca379cc1b"
+          },
+          {
+            "url": "https://www.instagram.com/s2useoul/p/DedqNHVGp7r/",
+            "title": "@s2useoul 게시물 · 2026.10.13",
+            "source_type": "instagram",
+            "publisher": "s2useoul",
+            "relation": "자체 게시물",
+            "tags_s2u": true,
+            "approved": true,
+            "id": "source-87ce3d3b5674"
+          },
+          {
+            "url": "https://www.instagram.com/s2useoul/p/DeYoii0AcfA/",
+            "title": "@s2useoul 게시물 · 2026.10.11",
+            "source_type": "instagram",
+            "publisher": "s2useoul",
+            "relation": "자체 게시물",
+            "tags_s2u": true,
+            "approved": true,
+            "id": "source-9cf88e643fd3"
+          },
+          {
+            "url": "https://www.instagram.com/s2useoul/p/DeVOFgtk0Fg/",
+            "title": "@s2useoul 게시물 · 2026.10.10",
+            "source_type": "instagram",
+            "publisher": "s2useoul",
+            "relation": "자체 게시물",
+            "tags_s2u": true,
+            "approved": true,
+            "id": "source-0a50d1d88534"
+          },
+          {
+            "url": "https://www.instagram.com/s2useoul/p/DeS_eZ8mmnp/",
+            "title": "@s2useoul 게시물 · 2026.10.09",
+            "source_type": "instagram",
+            "publisher": "s2useoul",
+            "relation": "자체 게시물",
+            "tags_s2u": true,
+            "approved": true,
+            "id": "source-9d894432cb26"
+          },
+          {
+            "url": "https://www.instagram.com/s2useoul/p/DeBQaroAtxl/",
+            "title": "@s2useoul 게시물 · 2026.10.02",
+            "source_type": "instagram",
+            "publisher": "s2useoul",
+            "relation": "자체 게시물",
+            "tags_s2u": true,
+            "approved": true,
+            "id": "source-e254b8c0577b"
+          },
+          {
+            "url": "https://www.instagram.com/s2useoul/p/Dd8EDbqmp3-/",
+            "title": "@s2useoul 게시물 · 2026.09.30",
+            "source_type": "instagram",
+            "publisher": "s2useoul",
+            "relation": "자체 게시물",
+            "tags_s2u": true,
+            "approved": true,
+            "id": "source-761b2798c2f0"
+          },
+          {
+            "url": "https://www.instagram.com/s2useoul/p/Dd5rcPKGse6/",
+            "title": "@s2useoul 게시물 · 2026.09.29",
+            "source_type": "instagram",
+            "publisher": "s2useoul",
+            "relation": "자체 게시물",
+            "tags_s2u": true,
+            "approved": true,
+            "id": "source-3d2e0ebec6ec"
+          },
+          {
+            "url": "https://www.instagram.com/s2useoul/reel/Ddm8ZnAvqk8/",
+            "title": "@s2useoul 릴스 · 2026.09.22",
+            "source_type": "instagram",
+            "publisher": "s2useoul",
+            "relation": "자체 게시물",
+            "tags_s2u": true,
+            "approved": true,
+            "id": "source-956b93facb67"
+          },
+          {
+            "url": "https://www.instagram.com/s2useoul/p/Ddc_uWumsPq/",
+            "title": "@s2useoul 게시물 · 2026.09.18",
+            "source_type": "instagram",
+            "publisher": "s2useoul",
+            "relation": "자체 게시물",
+            "tags_s2u": true,
+            "approved": true,
+            "id": "source-7422cce0363b"
+          },
+          {
+            "url": "https://www.instagram.com/s2useoul/reel/DdaC1z8vzU3/",
+            "title": "@s2useoul 릴스 · 2026.09.17",
+            "source_type": "instagram",
+            "publisher": "s2useoul",
+            "relation": "자체 게시물",
+            "tags_s2u": true,
+            "approved": true,
+            "id": "source-c2980685432e"
+          },
+          {
+            "url": "https://www.instagram.com/s2useoul/reel/DdX_va7A-9p/",
+            "title": "@s2useoul 릴스 · 2026.09.16",
+            "source_type": "instagram",
+            "publisher": "s2useoul",
+            "relation": "자체 게시물",
+            "tags_s2u": true,
+            "approved": true,
+            "id": "source-572d5a3e6bdb"
+          }
+        ]
+      },
+      {
+        "heading": "FYF 커뮤니티",
+        "items": [
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DUVsjXDEhyx/",
+            "title": "@findurflow__ 게시물 · 2026.02.04",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-bcee157cc65c"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DUMqAtAElcR/",
+            "title": "@findurflow__ 게시물 · 2026.01.31",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-c8717466a556"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/reel/DUEyO1LEuQF/",
+            "title": "@findurflow__ 릴스 · 2026.01.28",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-211cfd6e5c05"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DUDnkPCEioc/",
+            "title": "@findurflow__ 게시물 · 2026.01.28",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-ca8a1e4d32ff"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/reel/DTyyRiJEszy/",
+            "title": "@findurflow__ 릴스 · 2026.01.21",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-f8beccd8732a"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DTywYbKEtJc/",
+            "title": "@findurflow__ 게시물 · 2026.01.21",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-1cec7859d20e"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DTpvzpsktFb/",
+            "title": "@findurflow__ 게시물 · 2026.01.18",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-a58f6b945127"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DTgx7oBkjPw/",
+            "title": "@findurflow__ 게시물 · 2026.01.14",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-ccdc1b21dfb6"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DTaD1IGEvDt/",
+            "title": "BANDITRUNNING 트라이얼 세션 기록 (@findurflow__ · 2026.01.12)",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-e88f36ece7bd"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DTX9YHnkjMQ/",
+            "title": "@findurflow__ 게시물 · 2026.01.11",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-92a8cb74270a"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DTO2HFqkvlS/",
+            "title": "@findurflow__ 게시물 · 2026.01.07",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-4e9705a982c3"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DTE8ETYkgyl/",
+            "title": "@findurflow__ 게시물 · 2026.01.03",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-0a704bbd9621"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DS-GbJjElDM/",
+            "title": "@findurflow__ 게시물 · 2026.01.01",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-65ed5ef86a86"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DSpp0tIEkP2/",
+            "title": "@findurflow__ 게시물 · 2025.12.24",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-d95cbf8dd83b"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DSXvY-nEvbI/",
+            "title": "@findurflow__ 게시물 · 2025.12.17",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-b55792d9a4f3"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DSPTzXSkl83/",
+            "title": "@findurflow__ 게시물 · 2025.12.14",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-075a5747719b"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DR7N4b3kuf7/",
+            "title": "@findurflow__ 게시물 · 2025.12.06",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-ba4303a9b9ba"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DRimTrtkhXE/",
+            "title": "@findurflow__ 게시물 · 2025.11.26",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-95a6e44fbf1f"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/reel/DRUU7S2ktw9/",
+            "title": "@findurflow__ 릴스 · 2025.11.21",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-b6fff8bf0d1c"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DRTlPFUksgA/",
+            "title": "nothing.kr 러닝 세션 기록 (@findurflow__ · 2025.11.20)",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-0637ab22a7a6"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DRTWGc0EiSD/",
+            "title": "@findurflow__ 게시물 · 2025.11.20",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-d2c21fe3ea0f"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DQeQ3sbEsvQ/",
+            "title": "@findurflow__ 게시물 · 2025.10.31",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-5e265ba30458"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DQRNJhyEtHj/",
+            "title": "@findurflow__ 게시물 · 2025.10.26",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-54485195a9de"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DP_UKLRkW-u/",
+            "title": "@findurflow__ 게시물 · 2025.10.19",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-29827f3daead"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/reel/DPlt-mdkq0S/",
+            "title": "@findurflow__ 릴스 · 2025.10.09",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-44941d828393"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DPjWDowkkmp/",
+            "title": "@findurflow__ 게시물 · 2025.10.08",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-e7220d9c7a91"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DPgimSjEs_2/",
+            "title": "@findurflow__ 게시물 · 2025.10.07",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-cd34daf234bb"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/reel/DPa7XkngFok/",
+            "title": "@findurflow__ 릴스 · 2025.10.05",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-933ac1b12087"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DPOrH-DEhha/",
+            "title": "PAPER SEOUL 일요 미니록스 기록 (@findurflow__ · 2025.09.30)",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-f637e9256541"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DPA9onkkmQS/",
+            "title": "@findurflow__ 게시물 · 2025.09.24",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-f5dec6eba295"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DOvBPenkmap/",
+            "title": "@findurflow__ 게시물 · 2025.09.18",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-124682e0b812"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DOkpwHIkgyu/",
+            "title": "@findurflow__ 게시물 · 2025.09.13",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-5f8ffe31c2f7"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DObQY_skppx/",
+            "title": "@findurflow__ 게시물 · 2025.09.10",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-d3854e8c8a86"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DOSj3hJACqV/",
+            "title": "발란사 × 온유어마크 협업 티셔츠 안내 (@findurflow__ · 2025.09.06)",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-7691575678a9"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DOSP_prkgbY/",
+            "title": "@findurflow__ 게시물 · 2025.09.06",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-853eabd1a320"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/reel/DOAQznHEVr-/",
+            "title": "Sunday Morning · @yoaakim 필름 (@findurflow__ · 2025.08.30)",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-30cbbe02bd4e"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DOAQZqmkTQ2/",
+            "title": "@findurflow__ 게시물 · 2025.08.30",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-0e5c852c1179"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DN7eFJcgPUC/",
+            "title": "Sunday Morning 모닝 세션 안내 (@findurflow__ · 2025.08.28)",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-d7bcb1225d7e"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DN4qHq4kqRI/",
+            "title": "@findurflow__ 게시물 · 2025.08.27",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-0c4d9a3f3f79"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DN4TphBkkki/",
+            "title": "@findurflow__ 게시물 · 2025.08.27",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-b2345690e98b"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DNuoDTVQMmF/",
+            "title": "@findurflow__ 게시물 · 2025.08.23",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-8141d5f1f06c"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DNsg-qD5E_e/",
+            "title": "@findurflow__ 게시물 · 2025.08.23",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-327dcb2534b5"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DNmaHbTSLXt/",
+            "title": "@findurflow__ 게시물 · 2025.08.20",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-03c670a2322d"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DNc5H40Sbka/",
+            "title": "@findurflow__ 게시물 · 2025.08.17",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-45da5f1ea4c0"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DNcrl1Ug9r_/",
+            "title": "@findurflow__ 게시물 · 2025.08.17",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-3db607746179"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DNKprNdyCUa/",
+            "title": "@findurflow__ 게시물 · 2025.08.10",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-8d6f324324b9"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DM7UBykSV5N/",
+            "title": "@findurflow__ 게시물 · 2025.08.04",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-9e7d364c50ba"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DMvFy_HywG6/",
+            "title": "@findurflow__ 게시물 · 2025.07.30",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-d173d58076d3"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DMt8C-DSOPi/",
+            "title": "@findurflow__ 게시물 · 2025.07.29",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-437ded78118f"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DMmpo8JPnyl/",
+            "title": "@findurflow__ 게시물 · 2025.07.27",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-52dcb1c4e4b1"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DMhD02qSeR7/",
+            "title": "@findurflow__ 게시물 · 2025.07.24",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-1d2b624e7df5"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DMUAqIbSydH/",
+            "title": "@findurflow__ 게시물 · 2025.07.19",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-39edb486723a"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DMCVZKfPMKF/",
+            "title": "@findurflow__ 게시물 · 2025.07.12",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-66445027ef7e"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DLoyPi0PhtF/",
+            "title": "@findurflow__ 게시물 · 2025.07.03",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-d8cfeca55f7e"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DLU56Scy0uH/",
+            "title": "@findurflow__ 게시물 · 2025.06.25",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-9999abaa0e94"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DI8korOyaxj/",
+            "title": "@findurflow__ 게시물 · 2025.04.27",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-a96cf1f0b64e"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DILdkqIyswO/",
+            "title": "@findurflow__ 게시물 · 2025.04.08",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-95d17df85597"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/reel/DHN0BpWSFoz/",
+            "title": "@findurflow__ 릴스 · 2025.03.15",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-a5b8babadd82"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/reel/DGVZteeyVTT/",
+            "title": "@findurflow__ 릴스 · 2025.02.21",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-2149621e1a86"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/reel/DGS02UtSIQp/",
+            "title": "@findurflow__ 릴스 · 2025.02.20",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-bdd32f506fa8"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/reel/DGQZZZGyLNE/",
+            "title": "@findurflow__ 릴스 · 2025.02.19",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-2e6394786cbb"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/reel/DGN5U8BSs8C/",
+            "title": "@findurflow__ 릴스 · 2025.02.18",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-d0760d611c48"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/reel/DGLYqmAyk51/",
+            "title": "@findurflow__ 릴스 · 2025.02.17",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-76731628f593"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/reel/DGIr4VWyqAW/",
+            "title": "@findurflow__ 릴스 · 2025.02.16",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-5a52dc7e13e8"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/reel/DGGLzJYvhly/",
+            "title": "@findurflow__ 릴스 · 2025.02.15",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-d119a0d88b40"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/reel/DGDU-L-y0Gb/",
+            "title": "@findurflow__ 릴스 · 2025.02.14",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-a6cc7f079453"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/reel/DGA7fB-Seyp/",
+            "title": "@findurflow__ 릴스 · 2025.02.13",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-371d1f6ab5a3"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/reel/DF-Fm3IvhCF/",
+            "title": "@findurflow__ 릴스 · 2025.02.12",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-3337cde3bab3"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/reel/DF7z2WPyAWH/",
+            "title": "@findurflow__ 릴스 · 2025.02.11",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-74dd635e331e"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/reel/DF5Vq_fym-Y/",
+            "title": "@findurflow__ 릴스 · 2025.02.10",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-ba45b5398af7"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/reel/DF1pBTGPkfw/",
+            "title": "@findurflow__ 릴스 · 2025.02.08",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-3c8006e35f3c"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/reel/DFzS_ASSCyz/",
+            "title": "@findurflow__ 릴스 · 2025.02.07",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-5bfbc034b5a9"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/reel/DFxnXMuvivn/",
+            "title": "@findurflow__ 릴스 · 2025.02.07",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-9c8565e7104c"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/reel/DFuwYRKyGkM/",
+            "title": "@findurflow__ 릴스 · 2025.02.06",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-886b4dcaf005"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/reel/DFsYwtzSjvj/",
+            "title": "@findurflow__ 릴스 · 2025.02.05",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-e1dd84681fd8"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/reel/DFprk4byUyG/",
+            "title": "@findurflow__ 릴스 · 2025.02.04",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-ceb40efe5840"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/reel/DFnMyURyLwh/",
+            "title": "@findurflow__ 릴스 · 2025.02.03",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-f6c060d44033"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/reel/DFki7RlyzWX/",
+            "title": "@findurflow__ 릴스 · 2025.02.02",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-54a9e7b33bf3"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/reel/DFhodAySfpD/",
+            "title": "@findurflow__ 릴스 · 2025.02.01",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-071ccdda32a2"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/reel/DFfWomZSata/",
+            "title": "@findurflow__ 릴스 · 2025.01.31",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-6033e92a6999"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DFcb0ckyAHJ/",
+            "title": "3 WEEKS EVERYDAY 21일 프로젝트 시작 안내 (@findurflow__ · 2025.01.30)",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-91a3b4381f75"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/reel/DFcaLiKSqba/",
+            "title": "@findurflow__ 릴스 · 2025.01.30",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-d76746bdd604"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/Dc5hOqan-X-/",
+            "title": "@findurflow__ 게시물 · 2026.09.05",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-d5ca632b7b2c"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/reel/DcnMirQAvAI/",
+            "title": "@findurflow__ 릴스 · 2026.08.28",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-5cc0b221b8e6"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DcSoXJsn_la/",
+            "title": "@findurflow__ 게시물 · 2026.08.20",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-8f77c8ef3f37"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DcBYMNygByE/",
+            "title": "@findurflow__ 게시물 · 2026.08.14",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-6f547e74a9d6"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DbqNj_-n0Q2/",
+            "title": "@findurflow__ 게시물 · 2026.08.05",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-d64452b7988b"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/Dbkv6S1HyOZ/",
+            "title": "@findurflow__ 게시물 · 2026.08.03",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-518d0239ffc0"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DbiS3YFgON5/",
+            "title": "@findurflow__ 게시물 · 2026.08.02",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-66bf9f4ea6d7"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/reel/Dbc6RBpgc41/",
+            "title": "@findurflow__ 릴스 · 2026.07.31",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-8d90d93df45f"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DbXGZ8VAzyF/",
+            "title": "@findurflow__ 게시물 · 2026.07.28",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-ad76bfa6dfbd"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/reel/DbVK_VSAiG-/",
+            "title": "@findurflow__ 릴스 · 2026.07.28",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-8e510801ffd2"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DbA-wNQn7UG/",
+            "title": "가민 브랜드샵 이태원 오픈 러닝 기록 (@findurflow__ · 2026.07.20)",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-6e4f4f6b75c8"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/reel/Da5OSyCggqE/",
+            "title": "@findurflow__ 릴스 · 2026.07.17",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-b7a85871fa67"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/Da4rETugKz6/",
+            "title": "가민 이태원 러닝 리딩 안내 (@findurflow__ · 2026.07.17)",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-27747fe39668"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/Dabuav3n6Ql/",
+            "title": "@findurflow__ 게시물 · 2026.07.05",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-d3648bbb389c"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DaPhYJAH2z3/",
+            "title": "@findurflow__ 게시물 · 2026.07.01",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-a253c40b02b1"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/reel/DZ6fHCERy_E/",
+            "title": "@findurflow__ 릴스 · 2026.06.22",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-c52e33783d35"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DY6nUnQg-rQ/",
+            "title": "@findurflow__ 게시물 · 2026.05.29",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-d29ffa4017b1"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DYJosGWH_QZ/",
+            "title": "@findurflow__ 게시물 · 2026.05.10",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-031f7bbef5c7"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DX3OEfYn05r/",
+            "title": "@findurflow__ 게시물 · 2026.05.02",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-d9ea5cf5d755"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/reel/DXtZR8GAEi0/",
+            "title": "@findurflow__ 릴스 · 2026.04.29",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-c5fd9977ffc7"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DXrKbZUH2l8/",
+            "title": "@findurflow__ 게시물 · 2026.04.28",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-f67e6fe03e93"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DXon94CHxPv/",
+            "title": "@findurflow__ 게시물 · 2026.04.27",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-26dbaa0fadfa"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DXoURbmnxAj/",
+            "title": "FILA × ARC FLOAT TR9 발매 세션 기록 (@findurflow__ · 2026.04.27)",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-0d50ab05d70b"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/reel/DXdkRz9gOPH/",
+            "title": "@findurflow__ 릴스 · 2026.04.22",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-75b0249f7ea7"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DXTkBBvH11k/",
+            "title": "@findurflow__ 게시물 · 2026.04.19",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-4b66c95db2ce"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DXLGvtwn6St/",
+            "title": "@findurflow__ 게시물 · 2026.04.15",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-464dddfb0534"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DWvtZ5cjz_j/",
+            "title": "@findurflow__ 게시물 · 2026.04.05",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-d6be79526dd9"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DWc7kDWD6Ic/",
+            "title": "@findurflow__ 게시물 · 2026.03.28",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-78c8e8042a4d"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DWQbhlSAI9r/",
+            "title": "@findurflow__ 게시물 · 2026.03.23",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-0c428944a090"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DWLKQ-BgGpj/",
+            "title": "@findurflow__ 게시물 · 2026.03.21",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-364a2926741b"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DWB2NFyjwoh/",
+            "title": "@findurflow__ 게시물 · 2026.03.18",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-58507752fc9a"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DV5wviCjx55/",
+            "title": "@findurflow__ 게시물 · 2026.03.15",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-0a83e06795a6"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DVnC-7hj8CA/",
+            "title": "@findurflow__ 게시물 · 2026.03.07",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-e5c3b665a44f"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DVL6ZFLklki/",
+            "title": "@findurflow__ 게시물 · 2026.02.25",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-4a8ee7c069e3"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DVC_PTLEqjE/",
+            "title": "@findurflow__ 게시물 · 2026.02.21",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-a61c3be0dbda"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DU8g3D-Ell7/",
+            "title": "@findurflow__ 게시물 · 2026.02.19",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-40b406f8730d"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DUohAhrE2uN/",
+            "title": "@findurflow__ 게시물 · 2026.02.11",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-18c90f9e59ad"
+          },
+          {
+            "url": "https://www.instagram.com/findurflow__/p/DUhThYJkgCX/",
+            "title": "@findurflow__ 게시물 · 2026.02.08",
+            "source_type": "instagram",
+            "publisher": "findurflow__",
+            "relation": "FYF 커뮤니티",
+            "tags_s2u": false,
+            "approved": true,
+            "id": "source-aacec63ee536"
+          }
+        ],
+        "summary": "Find Your Flow 커뮤니티 계정에 올라온 기록입니다."
+      }
+    ],
+    "program_records": [
+      {
+        "id": "program-record-01",
+        "meta": "정규 프로그램 안내",
+        "title": "MOBILITY",
+        "note": "발에서 시작해 코어까지 — Animal Flow 기반 모빌리티 & 코어 세션."
+      },
+      {
+        "id": "program-record-02",
+        "meta": "정규 프로그램 안내",
+        "title": "BUILD & POWER",
+        "note": "무게를 다루는 근력 세션. 매주 기준을 새로 세우는 시간."
+      },
+      {
+        "id": "program-record-03",
+        "meta": "정규 프로그램 안내",
+        "title": "ENGINE"
+      },
+      {
+        "id": "program-record-04",
+        "meta": "정규 프로그램 안내",
+        "title": "HYBRID DAY",
+        "note": "Movement와 Recovery를 한 세션에 — 다 한 번에 오는 날."
+      },
+      {
+        "id": "photo-record-01",
+        "meta": "사진 목록 원문",
+        "title": "S2: MOVE BETTER CLASS",
+        "note": "발에서 시작해 코어까지 — Animal Flow 기반 모빌리티 & 코어 클래스."
+      },
+      {
+        "id": "photo-record-02",
+        "meta": "사진 목록 원문",
+        "title": "S2: 심쿵",
+        "note": "S2:U 정규 프로그램."
+      },
+      {
+        "id": "photo-record-03",
+        "meta": "사진 목록 원문",
+        "title": "Garmin × S2:U CrossFit",
+        "note": "가민 브랜드샵 이태원 B2에서 진행한 크로스핏 세션."
+      }
+    ]
+  }
+}

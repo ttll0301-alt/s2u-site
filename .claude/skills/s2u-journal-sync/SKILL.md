@@ -12,7 +12,7 @@ description: 노션 '외부 언급(UGC) 수집' DB의 기사·유튜브·인스�
 
 - 홈 `index.html` 의 `const WORKS` 배열 = **자동 생성**. 직접 편집 금지. `profile/index.html` → `scripts/sync-journal.py` 가 생성.
 - 저널 상세 페이지 = `journal/sessions/<slug>/index.html`, `journal/projects/<slug>/index.html`.
-  새 디자인 이후에는 **상세 HTML이 원본**이다. `scripts/build-blog.py` 는 예전 디자인 생성기라 실행하면 `journal/index.html`·세션·`llms.txt`·`sitemap.xml` 이 예전 내용으로 덮인다. **실행 금지.**
+  새 디자인 이후에는 **상세 HTML이 원본**이다. `scripts/build-blog.py` 는 2027-01-01에 현재 디자인(r7 + 저널 상단 프로그램 선택)과 똑같이 나오도록 맞췄다. 원본 데이터는 `scripts/journal-posts.json`·`scripts/journal-citations.json`. 실행 전후로 `git diff` 를 확인하고, 의도하지 않은 변경이 있으면 되돌린다.
 - 인스타 임베드는 `index.html` 의 동적 `caseEmbed` iframe 한 곳에서만 쓰며, 이미 정규화 함수를 거친다.
   저널 상세의 `instagram.com/<계정>/...` 는 **출처/인용 링크**이므로 계정명을 그대로 둔다(임베드 아님).
 - `scripts/check-site.py` (기존), `scripts/verify-journal.mjs` (포맷 게이트), `scripts/journal-baseline.json` (기준선).
@@ -39,7 +39,7 @@ description: 노션 '외부 언급(UGC) 수집' DB의 기사·유튜브·인스�
   - **C** 제외: `news.google.com` 중계 URL, 깨진 URL(4xx/5xx), 중복.
 
 ### 2. 최소 범위 반영 (포맷 불변)
-- **A**: 해당 사례의 상세 HTML에 출처 링크와 JSON-LD `citation` 을 함께 최소 추가. `build-blog.py` 는 실행하지 않는다.
+- **A**: 해당 사례의 상세 HTML에 출처 링크와 JSON-LD `citation` 을 함께 최소 추가. 상세 HTML을 직접 고쳤으면 데이터 파일에도 같은 내용을 넣어 `build-blog.py` 결과와 어긋나지 않게 한다.
 - **B1**: 윤형이 이번 턴에 명시 지정한 항목만 A와 동일 처리.
 - **B2**: 승인 + (일시·장소·역할·공식 출처 1건 이상·포스터 근거) 전부 확보 시에만 기존 템플릿 복제 생성. 재료 누락 시 생성 금지·보류·누락 재료 요청.
 - JSON-LD(`citation`·`BlogPosting`)·`sitemap.xml`·`llms.txt` 함께 갱신. 인스타 임베드 URL은 정규화 형식만.
