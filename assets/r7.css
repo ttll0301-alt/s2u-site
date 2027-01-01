@@ -957,3 +957,32 @@ body {
 .r6-detail .case-gallery img[src$="sunn-1.jpg"] {
   object-position: 4% 50%;
 }
+
+/* 저널 상단 프로그램 선택 */
+.r6-index .programs { margin-bottom: clamp(64px, 8vw, 112px); word-break: keep-all; }
+.r6-index #archive { scroll-margin-top: 184px; }
+.r6-index .program-lede { max-width: 640px; margin: 20px 0 0; font-size: 16px; line-height: 1.8; color: var(--bone-dim); }
+.r6-index .program-lede strong { color: var(--bone); }
+.r6-index .program-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; margin-top: 40px; background: var(--line); border: 1px solid var(--line); }
+.r6-index .program-card { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: clamp(20px, 2.4vw, 32px); border: 0; border-radius: 0; background: var(--black-2); color: var(--bone); font: inherit; text-align: left; cursor: pointer; box-shadow: inset 0 3px 0 transparent; --sig: var(--move-red); }
+.r6-index .program-card.is-recovery { --sig: #5b93d6; }
+.r6-index .program-card:hover, .r6-index .program-card[aria-pressed="true"] { background: #1c1c1f; box-shadow: inset 0 3px 0 var(--sig); }
+.r6-index .program-no { font-family: 'Bebas Neue', sans-serif; font-size: clamp(40px, 4.6vw, 60px); line-height: .9; color: var(--sig); }
+.r6-index .program-name { margin-top: 10px; font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: .08em; }
+.r6-index .program-sub { margin-top: 14px; font-size: 14.5px; font-weight: 600; line-height: 1.5; }
+.r6-index .program-desc { margin-top: 10px; font-size: 14px; line-height: 1.75; color: var(--bone-dim); }
+.r6-index .program-tag { margin-top: 16px; font-size: 11.5px; font-weight: 700; letter-spacing: .1em; line-height: 1.5; color: var(--sig); }
+.r6-index .program-go { margin-top: auto; padding-top: 22px; font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.r6-index .program-card[aria-pressed="true"] .program-go { color: var(--sig); }
+@media (max-width: 960px) {
+  .r6-index .program-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .r6-index .program-card { padding: 18px 16px; }
+  .r6-index .program-desc, .r6-index .program-tag { display: none; }
+  .r6-index .program-sub { font-size: 13.5px; }
+  .r6-index .program-go { padding-top: 16px; }
+}
+.r6-index .program-all { padding: 8px 0; border: 0; background: none; color: var(--bone); font: inherit; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.r6-index .program-all[aria-pressed="true"] { display: none; }
+.r6-index .programs { scroll-margin-top: 184px; }

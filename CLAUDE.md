@@ -25,7 +25,7 @@ Copy an existing entry's shape exactly when adding one; keep date format `YYYY.M
 
 ### 홈 메뉴 (2026-12-29 윤형 결정)
 
-ABOUT · FOR BRANDS · COMMUNITY · PLAYLIST · JOURNAL. PRODUCT는 메뉴에서만 숨김(화면과 `#product` 주소는 유지, 다시 켜려면 주석 해제). PROGRAMS는 ABOUT 안(`#programs`)으로 합침. 메뉴를 바꾸면 `index.html`과 `journal/index.html`(탭 바 + 오버레이 메뉴)을 함께 고친다. 결제하기 버튼은 FOR BRANDS 탭에서 숨김. 머천다이즈의 "글로벌 스포츠 브랜드" 문구는 그대로 유지.
+ABOUT · FOR BRANDS · COMMUNITY · PLAYLIST · JOURNAL. PRODUCT는 메뉴에서만 숨김(화면과 `#product` 주소는 유지, 다시 켜려면 주석 해제). PROGRAMS는 ABOUT 안(`#programs`)으로 합침. **2027-01-01 윤형 결정:** 네 프로그램 카드(BUILD · ENGINE · MOVEMENT · RECOVERY)는 `journal/index.html` 맨 위(`/journal/#programs`)로 옮겨 기록 필터로 쓰고, ABOUT에는 소개 문구와 이동 버튼만 둔다. 사례 분류는 카드의 `data-program`(`|`로 여러 개). 메뉴를 바꾸면 `index.html`과 `journal/index.html`(탭 바 + 오버레이 메뉴)을 함께 고친다. 결제하기 버튼은 FOR BRANDS 탭에서 숨김. 머천다이즈의 "글로벌 스포츠 브랜드" 문구는 그대로 유지.
 
 ## Media
 

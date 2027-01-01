@@ -2,6 +2,7 @@
   'use strict';
   const root = new URL('../', document.currentScript.src);
   const axes = {
+    program: ['build', 'engine', 'movement', 'recovery'],
     purpose: ['experience', 'space', 'community', 'recovery'],
     way: document.querySelector('[data-inquiry-form]') ? ['directing', 'production', 'promotion', 'merchandise', 'content', 'talent'] : ['directing', 'production', 'promotion', 'merchandise', 'content', 'talent']
   };
@@ -11,7 +12,7 @@
   const filterPanel = document.querySelector('#experience-filter');
   const inquiry = document.querySelector('[data-inquiry-form]');
   const videos = [...document.querySelectorAll('video')];
-  const state = { purpose: [], way: [], category: '', expanded: false };
+  const state = { program: [], purpose: [], way: [], category: '', expanded: false };
 
   const route = path => {
     const url = new URL(path, root);
@@ -89,6 +90,7 @@
     const cards = [...grid.querySelectorAll('[data-case]')].map(node => ({
       node,
       links: node.querySelectorAll('[data-case-link]'),
+      program: (node.dataset.program || '').split('|'),
       purpose: node.dataset.purpose.split('|'),
       way: node.dataset.way.split('|'),
       category: node.dataset.category.split('|')
@@ -97,7 +99,7 @@
     const more = document.querySelector('[data-more-action]');
     const toggle = more.querySelector('button');
     const separateFilm = document.querySelector('[data-separate-film]');
-    const axisButtons = form.querySelectorAll('[data-axis]');
+    const axisButtons = document.querySelectorAll('#journal [data-axis]');
     const countLabel = document.querySelector('[data-count]');
     const empty = document.querySelector('[data-empty]');
 
@@ -129,7 +131,8 @@
         const value = button.dataset.value;
         button.setAttribute('aria-pressed', String(value ? selected.includes(value) : selected.length === 0));
       }
-      countLabel.textContent = filtered ? '선택한 사례 ' + count + '개'
+      countLabel.textContent = state.program.length ? state.program[0].toUpperCase() + ' 기록 ' + count + '개'
+        : filtered ? '선택한 사례 ' + count + '개'
         : state.expanded ? '사례 ' + count + '개' : '사례 ' + count + '개 중 ' + firstCount + '개';
       empty.hidden = count > 0;
       document.dispatchEvent(new Event('s2u:results'));
@@ -140,13 +143,16 @@
       button.addEventListener('click', () => {
         const { axis, value } = button.dataset;
         state[axis] = !value ? [] : state[axis].includes(value)
-          ? state[axis].filter(item => item !== value) : [...state[axis], value];
+          ? state[axis].filter(item => item !== value) : axis === 'program' ? [value] : [...state[axis], value];
         apply();
+        if (axis === 'program' && state.program.length) {
+          document.querySelector('#archive').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+        }
       });
     }
     for (const button of document.querySelectorAll('[data-reset]')) {
       button.addEventListener('click', () => {
-        Object.assign(state, { purpose: [], way: [], category: '', expanded: true });
+        Object.assign(state, { program: [], purpose: [], way: [], category: '', expanded: true });
         apply();
       });
     }
@@ -187,7 +193,7 @@
     const explicit = current.size > 0 || initialParams.has('view') || initialParams.has('page');
     let target = current;
     if (saved && inquiry) {
-      const sameFilters = ['purpose', 'way', 'category'].every(axis => current.get(axis) === saved.params.get(axis));
+      const sameFilters = ['program', 'purpose', 'way', 'category'].every(axis => current.get(axis) === saved.params.get(axis));
       if (sameFilters) target = saved.params;
     } else if (saved && !explicit) {
       target = saved.params;
