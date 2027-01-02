@@ -139,7 +139,7 @@
   }
   .segment-thumb{
     position:absolute; top:4px; bottom:4px; left:4px;
-    width:calc(25% - 4px); background:var(--bone); border-radius:10px;
+    width:calc(33.333% - 4px); background:var(--bone); border-radius:10px;
     transition:transform 0.35s cubic-bezier(.4,0,.2,1); z-index:0;
     box-shadow:0 2px 10px rgba(0,0,0,0.3);
   }
@@ -1249,8 +1249,6 @@
       <span class="flow-arr">→</span>
       <button class="flow-w" data-flow="service" type="button">Recovery</button>
       <span class="flow-arr">→</span>
-      <button class="flow-w" data-flow="events" type="button">Community</button>
-      <span class="flow-arr">→</span>
       <button class="flow-w" data-flow="photo" type="button">You</button>
     </div>
     <div class="scroll-cue"><i></i>SCROLL</div>
@@ -1325,7 +1323,7 @@
       <div class="segment-thumb" id="segThumb"></div>
       <button class="seg-btn active" data-view="join">MOVEMENT<small>세션 참여</small></button>
       <button class="seg-btn" data-view="service">RECOVERY<small>러닝 코스</small></button>
-      <button class="seg-btn" data-view="events">COMMUNITY<small>이벤트 기록</small></button>
+      <!-- 숨김 2027-01-02: 이벤트 기록(브랜드·커뮤니티 세션) → JOURNAL(/journal/)로 일원화. 패널/데이터는 아래 그대로 보존(도달 불가), 되돌리려면 이 버튼과 panels 맵의 events 복원 -->
       <button class="seg-btn" data-view="photo">YOU<small>내 기록 · 사진</small></button>
     </div>
   </div>
@@ -1808,7 +1806,7 @@
 
   const segBtns = [...document.querySelectorAll('.seg-btn')];
   const segThumb = document.getElementById('segThumb');
-  const panels = {join:'panelJoin', events:'panelEvents', service:'panelService', photo:'panelPhoto'};
+  const panels = {join:'panelJoin', service:'panelService', photo:'panelPhoto'}; /* events 탭 숨김 2027-01-02: 저널로 일원화 */
 
   function setSeg(view, idx){
     segBtns.forEach(b => b.classList.toggle('active', b.dataset.view === view));
