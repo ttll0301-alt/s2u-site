@@ -25,7 +25,7 @@ Copy an existing entry's shape exactly when adding one; keep date format `YYYY.M
 
 ### 홈 메뉴 (2026-12-29 윤형 결정)
 
-ABOUT · FOR BRANDS · COMMUNITY · PLAYLIST · JOURNAL. PRODUCT는 메뉴에서만 숨김(화면과 `#product` 주소는 유지, 다시 켜려면 주석 해제). PROGRAMS는 ABOUT 안(`#programs`)으로 합침. **2027-01-01 윤형 결정:** 네 프로그램 카드(BUILD · ENGINE · MOVEMENT · RECOVERY)는 `journal/index.html` 맨 위(`/journal/#programs`)로 옮겨 기록 필터로 쓰고, ABOUT에는 소개 문구와 이동 버튼만 둔다. 사례 분류는 카드의 `data-program`(`|`로 여러 개). 메뉴를 바꾸면 `index.html`과 `journal/index.html`(탭 바 + 오버레이 메뉴)을 함께 고친다. 결제하기 버튼은 FOR BRANDS 탭에서 숨김. 머천다이즈의 "글로벌 스포츠 브랜드" 문구는 그대로 유지.
+ABOUT · COMMUNITY · PLAYLIST · JOURNAL. PRODUCT는 메뉴에서만 숨김(화면과 `#product` 주소는 유지, 다시 켜려면 주석 해제). **2027-01-02 윤형 결정:** FOR BRANDS는 메뉴(홈·저널 오버레이+viewbar)에서 숨김. 내용('여섯 가지 방식')은 `journal/index.html`의 `#for-brands` 섹션(production-shell.css `.fb-*` 재사용)으로 옮겨 일원화했고, 옛 `#for-brands` 주소는 `/journal/#for-brands`로 리다이렉트. 홈 `index.html`의 FOR BRANDS 섹션(`data-view="brands"`)은 비활성 보존(도달 불가). 커뮤니티 '이벤트 기록' 탭도 같은 날 숨김(기록은 저널로 일원화, panelEvents 비활성 보존). PROGRAMS는 ABOUT 안(`#programs`)으로 합침. **2027-01-01 윤형 결정:** 네 프로그램 카드(BUILD · ENGINE · MOVEMENT · RECOVERY)는 `journal/index.html` 맨 위(`/journal/#programs`)로 옮겨 기록 필터로 쓰고, ABOUT에는 소개 문구와 이동 버튼만 둔다. 사례 분류는 카드의 `data-program`(`|`로 여러 개). 메뉴를 바꾸면 `index.html`과 `journal/index.html`(탭 바 + 오버레이 메뉴)을 함께 고친다. 결제하기 버튼은 FOR BRANDS 탭에서 숨김. 머천다이즈의 "글로벌 스포츠 브랜드" 문구는 그대로 유지.
 
 ## Media
 
