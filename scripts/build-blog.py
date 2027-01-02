@@ -1115,7 +1115,7 @@ def sitemap():
 JARGON = r"AI 직답|Answer Capsule|JSON-?LD|정적 HTML|Tier\s*[AB]\b|llms\.txt|\b(?:GEO|AEO|SEO)\b|크롤러"
 COACH_RULES = {
     "정다움": ("S2:U 대표 코치",),
-    "임창현": ("S2:U 퍼포먼스 디렉터", "나이키 트레이닝 코치"),
+    "임창현": ("S2:U 퍼포먼스 디렉터",),
 }
 
 
