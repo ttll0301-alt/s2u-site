@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <script>/* RSVP 운영: 초대·로그인 메일 링크가 홈으로 열리면 운영 화면으로 넘긴다 */if(/access_token=|error_code=/.test(location.hash))location.replace("/admin/"+location.hash);</script>
-<script>/* 저널은 /journal/ 한 곳에서만 보여준다 */if(location.hash==="#journal")location.replace("/journal/#journal");</script>
+<script>/* 저널은 /journal/ 한 곳에서만 보여준다 */if(location.hash==="#journal"||location.hash==="#for-brands")location.replace("/journal/#journal");</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="dark">
@@ -1216,7 +1216,7 @@
     <button class="close-btn" id="menuClose">CLOSE ✕</button>
     <ul class="nav-list">
       <li><a href="#about"><span class="num">01</span>ABOUT</a></li>
-      <li><a href="#for-brands"><span class="num">02</span>FOR BRANDS</a></li>
+      <li><a href="/journal/#journal"><span class="num">02</span>FOR BRANDS</a></li>
       <li><a href="#club"><span class="num">03</span>COMMUNITY</a></li>
       <!-- 숨김 2026-12-29(윤형): 멤버십 <li><a href="#membership"><span class="num">04</span>MEMBERSHIP</a></li> -->
       <!-- 숨김 2026-12-29(윤형): 센터 <li><a href="#location"><span class="num">05</span>CENTER</a></li> -->
@@ -1296,6 +1296,7 @@
     </div>
   </section>
 
+  <!-- 숨김 2027-01-02: FOR BRANDS → 저널로 일원화. 메뉴·viewbar·옛 #for-brands 주소 모두 /journal/로 보냄. 이 섹션(여섯 가지 방식+협업문의)은 비활성(도달 불가)으로 보존 — 되돌리려면 네비를 data-go="brands"/#for-brands로 복원하고 MAP에 'for-brands':'brands' 추가 -->
   <section class="brand view" data-view="brands" id="for-brands">
     <div class="brand-sec" style="border-top:none;">
       <div class="eyebrow">02 · FOR BRANDS</div>
@@ -3348,7 +3349,7 @@ ${pts}
     document.getElementById('viewbar').addEventListener('click', function(e){
       const b = e.target.closest('button[data-go]');
       if(!b) return;
-      if(b.dataset.go === 'journal'){ location.href = '/journal/#journal'; return; }
+      if(b.dataset.go === 'journal' || b.dataset.go === 'brands'){ location.href = '/journal/#journal'; return; }
       setView(b.dataset.go);
       const bar = document.getElementById('viewbar');
       // 고른 탭의 첫 화면으로: 탭 바 바로 아래에서 내용이 시작되게 (아래쪽에서 눌러도 위로 올라옴)
@@ -3359,7 +3360,7 @@ ${pts}
     });
 
     // 메뉴·히어로 링크도 뷰 전환에 연결
-    const MAP = {programs:'about', about:'about', 'for-brands':'brands', club:'club', membership:'membership', location:'location', product:'product',
+    const MAP = {programs:'about', about:'about', club:'club', membership:'membership', location:'location', product:'product',
                  lifestyle:'playlist', cadence:'play', journal:'journal'};
     document.querySelectorAll('a[href^="#"]').forEach(function(a){
       const id = a.getAttribute('href').slice(1);
